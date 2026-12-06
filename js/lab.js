@@ -1,7 +1,7 @@
 /* ===== Laboratorio: diseñador de KPI, mapa estratégico, taller, portafolio, evaluación ===== */
 const Lab = {};
 
-/* ---------- Caso Café Andino ---------- */
+/* ---------- Caso Nubalia ---------- */
 const CASE = {
   meses: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
   series: {
@@ -17,10 +17,11 @@ const CASE = {
 const CASE_HTML = `
 <div class="grid g2">
 <div>
-<p><strong>Café Andino S.A.S.</strong> es una empresa familiar fundada en 2012 en Medellín. Compra café verde a 140 caficultores del suroeste antioqueño, lo tuesta en su planta de Itagüí y lo vende por tres canales: <strong>6 tiendas propias</strong> (bebidas y café empacado), <strong>tienda en línea</strong> con despachos a todo el país y <strong>clientes corporativos</strong> (oficinas y hoteles). Tiene 118 empleados y vendió cerca de $8.400 millones en 2025.</p>
-<p>La junta directiva aprobó para 2026 la estrategia <em>“Del grano a la taza, cerca de ti”</em>: crecer en el canal en línea con un modelo de suscripción, fortalecer la experiencia en tiendas y proteger la rentabilidad, mientras se mantiene la relación de comercio justo con los caficultores.</p>
+<div class="callout small" style="margin-top:0"><strong>Caso ficticio con fines académicos</strong>Nubalia Tostadores S.A.S., sus cifras y su estrategia fueron creados para este curso. No representan a ninguna empresa real; cualquier parecido es coincidencia. Los datos mensuales son simulados.</div>
+<p><strong>Nubalia Tostadores S.A.S.</strong> es una empresa familiar fundada en 2012 en Medellín. Compra café verde a 140 caficultores del suroeste antioqueño, lo tuesta en su planta de Itagüí y lo vende por tres canales: <strong>6 tiendas propias</strong> (bebidas y café empacado), <strong>tienda en línea</strong> con despachos a todo el país y <strong>clientes corporativos</strong> (oficinas y hoteles). Tiene 118 empleados y vendió cerca de $8.400 millones en 2025.</p>
+<p>La junta directiva aprobó para 2026 una estrategia de tres frentes: crecer en el canal en línea con un modelo de suscripción, fortalecer la experiencia en tiendas y proteger la rentabilidad, mientras se mantiene la relación de comercio justo con los caficultores.</p>
 </div>
-<div class="card" style="background:var(--warn-l);border-color:#e6d6a8">
+<div class="card" style="background:rgba(176,108,255,.10);border-color:rgba(176,108,255,.35)">
 <h3>Situación que preocupa a la gerencia</h3>
 <ul class="small">
 <li>El canal en línea crece rápido, pero el <strong>OTIF</strong> cae y aumentan los reclamos.</li>
@@ -36,7 +37,7 @@ const CASE_HTML = `
 /* ---------- Diseñador de KPI ---------- */
 const KPI_STEPS = [
   { t: '1. Contexto', f: [
-    ['empresa', 'Empresa / unidad de negocio', 'text', 'Café Andino S.A.S.'],
+    ['empresa', 'Empresa / unidad de negocio', 'text', 'Nubalia Tostadores S.A.S.'],
     ['objetivo', 'Objetivo estratégico al que responde', 'text', 'Ej.: Garantizar una entrega confiable en el canal en línea'],
     ['persp', 'Perspectiva (CMI)', 'select', ['Financiera', 'Clientes', 'Procesos internos', 'Aprendizaje y crecimiento']],
     ['fce', 'Factor crítico de éxito', 'text', 'Ej.: Cumplir la promesa de entrega'],
@@ -82,7 +83,7 @@ const KPI_STEPS = [
   ]},
   { t: '7. Prueba', f: [] },
 ];
-const KPI_EXAMPLE = { empresa: 'Café Andino S.A.S.', objetivo: 'Garantizar una entrega confiable en el canal en línea', persp: 'Procesos internos', fce: 'Cumplir la promesa de entrega al cliente', proceso: 'Logística y despachos', nombre: 'Porcentaje de pedidos en línea entregados a tiempo y completos (OTIF)', codigo: 'LOG-01', desc: 'Mide la proporción de pedidos del canal en línea que llegan en la fecha prometida y con la totalidad de los productos, para mejorar la experiencia del cliente y la recompra.', dim: 'Calidad', temp: 'Rezagado (resultado)', nivel: 'Táctico', num: 'Pedidos en línea entregados a tiempo y completos en el mes', den: 'Pedidos en línea despachados en el mes', mult: '× 100 (porcentaje)', unidad: '%', sentido: 'Creciente (más es mejor)', base: 88, basef: 'Promedio 2025', meta: 96, metaf: '31/12/2026', verde: 96, rojo: 90, frecm: 'Semanal', frecr: 'Mensual', fuente: 'Plataforma e-commerce (pedidos) + reporte de entregas de la transportadora', respm: 'Analista de logística', respa: 'Jefe de logística', usuarios: 'Gerencia general, comercial, servicio al cliente', efectos: 'Ampliar la fecha prometida para cumplir más fácil; enviar pedidos incompletos como “completos” fraccionando.', pareado: 'Tiempo de entrega prometido promedio (días) y tasa de reclamos por entrega', costo: 'Bajo (sistemas existentes)', verif: 'Sí', obs: 'Analizar por ciudad y transportadora. Revisar en el check-in semanal de logística.', test: '1650,1820\n1590,1760\n1787,1990\n1857,2050\n1973,2240\n1905,2180' };
+const KPI_EXAMPLE = { empresa: 'Nubalia Tostadores S.A.S.', objetivo: 'Garantizar una entrega confiable en el canal en línea', persp: 'Procesos internos', fce: 'Cumplir la promesa de entrega al cliente', proceso: 'Logística y despachos', nombre: 'Porcentaje de pedidos en línea entregados a tiempo y completos (OTIF)', codigo: 'LOG-01', desc: 'Mide la proporción de pedidos del canal en línea que llegan en la fecha prometida y con la totalidad de los productos, para mejorar la experiencia del cliente y la recompra.', dim: 'Calidad', temp: 'Rezagado (resultado)', nivel: 'Táctico', num: 'Pedidos en línea entregados a tiempo y completos en el mes', den: 'Pedidos en línea despachados en el mes', mult: '× 100 (porcentaje)', unidad: '%', sentido: 'Creciente (más es mejor)', base: 88, basef: 'Promedio 2025', meta: 96, metaf: '31/12/2026', verde: 96, rojo: 90, frecm: 'Semanal', frecr: 'Mensual', fuente: 'Plataforma e-commerce (pedidos) + reporte de entregas de la transportadora', respm: 'Analista de logística', respa: 'Jefe de logística', usuarios: 'Gerencia general, comercial, servicio al cliente', efectos: 'Ampliar la fecha prometida para cumplir más fácil; enviar pedidos incompletos como “completos” fraccionando.', pareado: 'Tiempo de entrega prometido promedio (días) y tasa de reclamos por entrega', costo: 'Bajo (sistemas existentes)', verif: 'Sí', obs: 'Analizar por ciudad y transportadora. Revisar en el check-in semanal de logística.', test: '1650,1820\n1590,1760\n1787,1990\n1857,2050\n1973,2240\n1905,2180' };
 
 function kpiChecks(k) {
   const filled = (x) => x != null && String(x).trim() !== '';
@@ -129,10 +130,10 @@ Lab.designer = (el) => {
   let k = Store.get('kpi_draft', {}); let step = 0;
   el.innerHTML = `<div class="kicker">Laboratorio</div><h1>🧪 Diseñador de KPI</h1>
   <p>Construye un indicador paso a paso. A la derecha verás, en tiempo real, la evaluación de calidad (SMART, CREMA y operación) y la ficha técnica generada. Al final, prueba el indicador con datos y guárdalo en tu portafolio.</p>
-  <div class="card no-print" style="margin-bottom:12px"><div class="row"><div style="flex:3"><label>✨ Partir de una plantilla <span class="hint">(${KPI_TEMPLATES.length} KPI frecuentes del sector privado; luego ajústala a tu caso)</span></label><select id="kTpl"><option value="">— Elegir plantilla —</option>${KPI_TEMPLATES.map((t, i) => `<option value="${i}">${t.persp} · ${t.nombre}</option>`).join('')}</select></div>
+  <div class="card no-print" style="margin-bottom:12px"><div class="row"><div style="flex:3"><label>Partir de una plantilla <span class="hint">(${KPI_TEMPLATES.length} KPI frecuentes del sector privado; luego ajústala a tu caso)</span></label><select id="kTpl"><option value="">— Elegir plantilla —</option>${KPI_TEMPLATES.map((t, i) => `<option value="${i}">${t.persp} · ${t.nombre}</option>`).join('')}</select></div>
   <div><label>Autocompletado</label><select id="kAuto"><option value="on">Activado</option><option value="off">Desactivado</option></select></div></div>
   <p class="small muted" id="kAutoMsg" style="margin:6px 0 0">El autocompletado sugiere código, unidad, umbrales del semáforo, frecuencia de reporte, indicador pareado y descripción a partir de lo que escribes (solo llena campos vacíos).</p></div>
-  <div class="btns no-print"><button class="btn ghost sm" id="kEx">Cargar ejemplo (Café Andino · OTIF)</button><button class="btn ghost sm" id="kNew">Nuevo indicador</button><a class="btn ghost sm" href="#/portafolio">Ver mis KPI guardados</a></div>
+  <div class="btns no-print"><button class="btn ghost sm" id="kEx">Cargar ejemplo (Nubalia · OTIF)</button><button class="btn ghost sm" id="kNew">Nuevo indicador</button><a class="btn ghost sm" href="#/portafolio">Ver mis KPI guardados</a></div>
   <div class="steps no-print" id="kSteps"></div>
   <div class="wiz"><div class="card no-print" id="kForm"></div><div><div class="card" id="kEval"></div></div></div>
   <h2>Vista previa de la ficha técnica</h2><div id="kFicha"></div>
@@ -182,7 +183,7 @@ Lab.designer = (el) => {
     if (e.target.id === 'kTest') { k.test = e.target.value; Store.set('kpi_draft', k); testRun(); drawSteps(); }
   };
   let autoOn = Store.get('kpi_auto', 'on') === 'on', autoT = null;
-  const runAuto = () => { const f = Auto.fillKPI(k); if (f.length) { Store.set('kpi_draft', k); const keep = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.n : null; drawForm(); drawEval(); drawSteps(); if (keep) { const n = el.querySelector(`[data-n="${keep}"]`); if (n) { n.focus(); if (n.setSelectionRange && n.type === 'text') n.setSelectionRange(n.value.length, n.value.length); } } const lab = { codigo: 'código', unidad: 'unidad', pareado: 'indicador pareado', verde: 'umbral verde', rojo: 'umbral rojo', frecr: 'frecuencia de reporte', verif: 'verificabilidad', costo: 'costo del dato', desc: 'descripción' }; $('#kAutoMsg', el).innerHTML = '✨ Autocompletado: ' + f.map(x => lab[x] || x).join(', ') + '. Revisa y ajusta si es necesario.'; } };
+  const runAuto = () => { const f = Auto.fillKPI(k); if (f.length) { Store.set('kpi_draft', k); const keep = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.n : null; drawForm(); drawEval(); drawSteps(); if (keep) { const n = el.querySelector(`[data-n="${keep}"]`); if (n) { n.focus(); if (n.setSelectionRange && n.type === 'text') n.setSelectionRange(n.value.length, n.value.length); } } const lab = { codigo: 'código', unidad: 'unidad', pareado: 'indicador pareado', verde: 'umbral verde', rojo: 'umbral rojo', frecr: 'frecuencia de reporte', verif: 'verificabilidad', costo: 'costo del dato', desc: 'descripción' }; $('#kAutoMsg', el).innerHTML = 'Autocompletado: ' + f.map(x => lab[x] || x).join(', ') + '. Revisa y ajusta si es necesario.'; } };
   const scheduleAuto = () => { clearTimeout(autoT); autoT = setTimeout(runAuto, 900); };
   el.onchange = (e) => {
     if (e.target.id === 'kAuto') { autoOn = e.target.value === 'on'; Store.set('kpi_auto', e.target.value); return; }
@@ -231,7 +232,7 @@ Lab.strategyMap = (el) => {
   let st = Store.get('smap', JSON.parse(JSON.stringify(SMAP_DEFAULT)));
   let sel = null, mode = 'sel';
   el.innerHTML = `<h2>Constructor de mapa estratégico</h2>
-  <p class="small muted">Precargado con el caso Café Andino. Agrega objetivos, asígnales un KPI y conéctalos con relaciones causa-efecto (de abajo hacia arriba). Activa “Conectar”, haz clic en el objetivo causa y luego en el objetivo efecto.</p>
+  <p class="small muted">Precargado con el caso Nubalia. Agrega objetivos, asígnales un KPI y conéctalos con relaciones causa-efecto (de abajo hacia arriba). Activa “Conectar”, haz clic en el objetivo causa y luego en el objetivo efecto.</p>
   <div class="card no-print"><div class="row">
     <div><label>Perspectiva</label><select id="smP">${PERSPS.map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
     <div style="flex:2"><label>Objetivo estratégico</label><input type="text" id="smT" placeholder="Verbo + resultado"></div>
@@ -298,10 +299,10 @@ Lab.taller = (el) => {
     { t: 'Análisis de datos del caso (XmR) redactado', ok: (notes.xmr || '').length > 60 },
     { t: 'Plan de conversaciones CFR redactado', ok: (notes.cfr || '').length > 60 },
   ];
-  el.innerHTML = `<div class="kicker">Laboratorio</div><h1>☕ Taller integrador: Café Andino S.A.S.</h1>
+  el.innerHTML = `<div class="kicker">Laboratorio</div><h1>☕ Taller integrador: Nubalia Tostadores S.A.S.</h1>
   <p>Aplica todo lo aprendido en un caso del sector privado colombiano. Tus avances se guardan automáticamente en este navegador y alimentan tu <a href="#/portafolio">portafolio</a>.</p>
   <div class="card">${CASE_HTML}</div>
-  <h2>Datos 2025 del caso</h2>
+  <h2>Datos 2025 del caso <span class="tag">simulados</span></h2>
   <div class="table-wrap"><table class="small"><tr><th>Indicador</th>${CASE.meses.map(m => `<th>${m}</th>`).join('')}</tr>${Object.entries(CASE.series).map(([n, d]) => `<tr><td><strong>${n}</strong></td>${d.map(v => `<td>${fmt(v, 1)}</td>`).join('')}</tr>`).join('')}</table></div>
   <div class="btns no-print"><button class="btn ghost sm" id="tCsv">⬇️ Descargar datos (CSV)</button></div>
 
@@ -345,7 +346,7 @@ Lab.taller = (el) => {
   el.addEventListener('input', (e) => { const n = e.target.dataset.note; if (n) { notes[n] = e.target.value; Store.set('taller', notes); clearTimeout(gT); gT = setTimeout(() => { $('#tGrade', el).innerHTML = Auto.gradeHTML(); }, 700); } });
   el.addEventListener('click', (e) => { if (e.target.closest('#tMap')) setTimeout(() => { $('#tGrade', el).innerHTML = Auto.gradeHTML(); }, 100); });
   el.addEventListener('click', (e) => {
-    if (e.target.id === 'tCsv') { const rows = [['Indicador', ...CASE.meses], ...Object.entries(CASE.series).map(([n, d]) => [n, ...d])]; download('cafe_andino_2025.csv', '﻿' + rows.map(r => r.map(c => `"${String(c).replace('.', ',')}"`).join(';')).join('\n'), 'text/csv'); }
+    if (e.target.id === 'tCsv') { const rows = [['Indicador', ...CASE.meses], ...Object.entries(CASE.series).map(([n, d]) => [n, ...d])]; download('nubalia_2025.csv', '﻿' + rows.map(r => r.map(c => `"${String(c).replace('.', ',')}"`).join(';')).join('\n'), 'text/csv'); }
     if (e.target.id === 'tVerify') { const n = el.cloneNode(false); el.replaceWith(n); Lab.taller(n); el = n; const done = $$('#tChecks li.ok', el).length; if (done === 6) { Progress.mark('taller'); toast('¡Taller completo! 🎉'); } else toast(`Entregables completos: ${done}/6`); }
   });
 };
@@ -387,8 +388,8 @@ Lab.portfolio = (el) => {
 
 /* ---------- Evaluación final ---------- */
 const EXTRA_Q = [
-  { q: 'Café Andino quiere aumentar la recompra. ¿Cuál es un indicador ADELANTADO útil?', o: ['Recompra a 90 días del trimestre', '% de clientes nuevos que se inscriben al programa de fidelización en su primera compra', 'Ventas anuales', 'Utilidad neta'], a: 1, e: 'La inscripción temprana anticipa la recompra y el equipo puede influirla hoy.' },
-  { q: 'El OTIF en línea de Café Andino cae mes a mes durante todo 2025. En una carta XmR esto aparecería como:', o: ['Variación común', 'Una tendencia / cambio de nivel: señal de causa especial', 'Un error de captura', 'Un proceso estable'], a: 1, e: 'Una caída sostenida activa las reglas de tendencia o de puntos del mismo lado del promedio.' },
+  { q: 'Nubalia quiere aumentar la recompra. ¿Cuál es un indicador ADELANTADO útil?', o: ['Recompra a 90 días del trimestre', '% de clientes nuevos que se inscriben al programa de fidelización en su primera compra', 'Ventas anuales', 'Utilidad neta'], a: 1, e: 'La inscripción temprana anticipa la recompra y el equipo puede influirla hoy.' },
+  { q: 'El OTIF en línea de Nubalia cae mes a mes durante todo 2025. En una carta XmR esto aparecería como:', o: ['Variación común', 'Una tendencia / cambio de nivel: señal de causa especial', 'Un error de captura', 'Un proceso estable'], a: 1, e: 'Una caída sostenida activa las reglas de tendencia o de puntos del mismo lado del promedio.' },
   { q: 'Una gerente pide 45 indicadores “clave” para su área. Según Parmenter, lo más recomendable es:', o: ['Aceptar, más es mejor', 'Seleccionar pocos KPI realmente críticos y dejar el resto como indicadores de desempeño o resultado', 'Eliminar todos los indicadores', 'Reportarlos solo una vez al año'], a: 1, e: 'Lo “clave” exige escasez: unos 10 KPI para toda la organización.' },
   { q: 'Al elaborar la ficha técnica, el “sentido” del indicador permite:', o: ['Definir el responsable', 'Saber si un valor más alto o más bajo es mejor, y configurar el semáforo', 'Calcular el costo del dato', 'Elegir el color del tablero'], a: 1, e: 'Sin sentido definido, el semáforo puede interpretarse al revés.' },
 ];
@@ -404,10 +405,10 @@ Lab.evaluacion = (el) => {
     const best = Store.get('quiz_final', 0); if (best < 0.7) return;
     const p = Progress.get(); const done = Progress.items().filter(i => p[i]).length;
     $('#evCert', el).innerHTML = `<div class="card" style="margin-top:24px;border:3px double var(--ink);text-align:center;padding:36px">
-      <div class="kicker">Constancia de participación</div><h2 style="margin-top:8px">Laboratorio de Indicadores de Gestión · Sector privado</h2>
+      <div class="kicker">Constancia de participación</div><h2 style="margin-top:8px">PULSO · Indicadores de gestión para empresas</h2>
       <p>Se deja constancia de que</p><h1 style="font-size:2rem">${esc(Store.get('nombre', '') || '(escribe tu nombre arriba)')}</h1>
       <p>aprobó la evaluación final con un resultado de <strong>${Math.round(best * 100)} %</strong> y completó ${done} de ${Progress.items().length} actividades del laboratorio.</p>
-      <p class="small muted">${new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })} · Documento de autoevaluación sin valor académico oficial.</p>
+      <p class="small muted">${new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })} · Constancia de autoevaluación.</p>
       <div class="btns no-print" style="justify-content:center"><button class="btn" onclick="window.print()">🖨️ Imprimir constancia</button></div></div>`;
   };
   renderQuiz($('#evQ', el), 'final', pool(), { progressId: 'evaluacion', reshuffle: pool, onGrade: cert });
