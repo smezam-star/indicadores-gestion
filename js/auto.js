@@ -111,7 +111,7 @@ Auto.dashboard = (el) => {
     const allAlerts = list.flatMap(o => o.a.alerts.filter(a => a.lvl === 'r' || a.lvl === 'y').map(a => ({ ...a, k: o.k })));
     el.innerHTML = `<div class="kicker">Laboratorio</div><h1>📊 Tablero automático de KPI</h1>
     <p>Se construye solo a partir de los KPI que guardas en el <a href="#/disenador">Diseñador</a>. Pega o importa las mediciones de cada KPI y el tablero calcula el valor, el semáforo, la tendencia, las señales estadísticas (XmR) y las alertas.</p>
-    <div class="btns no-print"><button class="btn ghost sm" id="dDemo">✨ Generar KPI de demostración (caso Café Andino)</button><label class="btn ghost sm" style="margin:0">⬆️ Importar mediciones (CSV)<input type="file" id="dCsv" accept=".csv,.txt" hidden></label><button class="btn ghost sm" id="dExp">⬇️ Exportar tablero (CSV)</button><button class="btn ghost sm" onclick="window.print()">🖨️ Imprimir</button></div>
+    <div class="btns no-print"><button class="btn ghost sm" id="dDemo">Generar KPI de demostración (caso Nubalia)</button><label class="btn ghost sm" style="margin:0">⬆️ Importar mediciones (CSV)<input type="file" id="dCsv" accept=".csv,.txt" hidden></label><button class="btn ghost sm" id="dExp">⬇️ Exportar tablero (CSV)</button><button class="btn ghost sm" onclick="window.print()">🖨️ Imprimir</button></div>
     <div class="pill-tabs no-print">${['Todas', ...Object.keys(PERSP_CODE)].map(p => `<button data-f="${p}" class="${p === filtro ? 'active' : ''}">${p}</button>`).join('')}</div>
     ${kpis.length ? `<div class="grid g4">
       <div class="card"><div class="small muted">KPI en tablero</div><div class="kpi-big">${list.length}</div></div>
@@ -165,7 +165,7 @@ Auto.importCSV = (txt) => {
 };
 Auto.demo = () => {
   const kp = Store.get('kpis', []); const M = CASE.meses;
-  const mk = (tpl, extra, data) => ({ ...KPI_TEMPLATES.find(t => t.nombre.startsWith(tpl)), empresa: 'Café Andino S.A.S.', fuente: 'Sistema POS y plataforma e-commerce', respm: 'Analista de datos', respa: 'Gerente del área', usuarios: 'Comité de gerencia', costo: 'Bajo (sistemas existentes)', verif: 'Sí', metaf: '31/12/2026', basef: 'Promedio 2025', nivel: 'Táctico', _id: 'demo' + Math.random().toString(36).slice(2, 8), ...extra, test: data.map((d, i) => `${M[i]}; ${Array.isArray(d) ? d.join('; ') : d}`).join('\n') });
+  const mk = (tpl, extra, data) => ({ ...KPI_TEMPLATES.find(t => t.nombre.startsWith(tpl)), empresa: 'Nubalia Tostadores S.A.S.', fuente: 'Sistema POS y plataforma e-commerce', respm: 'Analista de datos', respa: 'Gerente del área', usuarios: 'Comité de gerencia', costo: 'Bajo (sistemas existentes)', verif: 'Sí', metaf: '31/12/2026', basef: 'Promedio 2025', nivel: 'Táctico', _id: 'demo' + Math.random().toString(36).slice(2, 8), ...extra, test: data.map((d, i) => `${M[i]}; ${Array.isArray(d) ? d.join('; ') : d}`).join('\n') });
   const s = CASE.series;
   const add = [
     mk('Porcentaje de pedidos', { codigo: 'PRO-D1', objetivo: 'Experiencia en línea confiable', fce: 'Cumplir la promesa de entrega', base: 88, meta: 96, verde: 96, rojo: 90 }, s['OTIF en línea (%)'].map((v, i) => [Math.round(s['Pedidos en línea'][i] * v / 100), s['Pedidos en línea'][i]])),
@@ -207,7 +207,7 @@ Auto.gradeTaller = () => {
 };
 Auto.gradeHTML = () => {
   const g = Auto.gradeTaller();
-  return `<div class="card"><div class="flex-between"><h3 style="margin:0">🤖 Calificación automática estimada</h3><div style="text-align:right"><span class="kpi-big">${fmt(g.total, 0)}/100</span><div class="small muted">Nota estimada: <strong>${fmt(g.nota, 1)} / 5,0</strong></div></div></div>
+  return `<div class="card"><div class="flex-between"><h3 style="margin:0">Calificación automática estimada</h3><div style="text-align:right"><span class="kpi-big">${fmt(g.total, 0)}/100</span><div class="small muted">Nota estimada: <strong>${fmt(g.nota, 1)} / 5,0</strong></div></div></div>
   <div class="table-wrap"><table class="small"><tr><th>Criterio</th><th>Peso</th><th>Logro</th><th>Puntos</th><th>Sugerencia</th></tr>${g.rows.map(r => `<tr><td>${r.n}</td><td>${r.w} %</td><td><div class="meter" style="width:90px"><span style="width:${r.v * 100}%;background:${r.v >= .8 ? 'var(--ok)' : r.v >= .5 ? 'var(--warn)' : 'var(--bad)'}"></span></div></td><td>${fmt(r.v * r.w, 1)}</td><td>${r.tip}</td></tr>`).join('')}</table></div>
   <p class="small muted">Estimación automática basada en la rúbrica (completitud, calidad de fichas y palabras clave). Los KPI de demostración no cuentan. La nota definitiva la asigna el docente.</p></div>`;
 };
