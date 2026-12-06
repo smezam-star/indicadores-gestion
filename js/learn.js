@@ -195,7 +195,7 @@ Learn.map = (el) => {
   });
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="route-map" role="img" aria-label="Mapa de ruta del curso">
     <defs><marker id="arrM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#5f86c4"/></marker>
-    <marker id="arrML" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#2fe0f5"/></marker></defs>${g}</svg>`;
+    <marker id="arrML" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#0a9fc0"/></marker></defs>${g}</svg>`;
 };
 
 /* ===== Tablero de avance con medidores ===== */
@@ -220,9 +220,9 @@ Learn.dashboard = (el) => {
     <div class="dash-head"><div><div class="kicker" style="color:var(--accent-d)">Tu tablero de aprendizaje</div><h2 style="margin:.1em 0 0">Así vas, medido con indicadores</h2></div>
     <p class="small muted" style="max-width:420px;margin:0">Cada tarjeta muestra lo que debe tener un buen KPI: valor, meta, estado y fuente. Tu propio avance es el primer tablero que aprendes a leer.</p></div>
     <div class="dash-grid">
-      <div class="dash-card">${Learn.gauge(plan, '#2fe0f5', 'Avance del plan', { n: Math.round(plan * 100), s: ' %' }, `${done} de ${ids.length} actividades`)}<div class="dash-foot">${semHTML(plan >= 1 ? { c: 'g', t: 'Completo' } : { c: 'n', t: 'En curso' })}<span>Meta: 100 %</span></div></div>
-      <div class="dash-card">${Learn.gauge(dom, '#b06cff', 'Dominio en autoevaluaciones', { n: isFinite(dom) ? Math.round(dom * 100) : 0, s: ' %' }, `${qs.length} de 7 módulos evaluados`)}<div class="dash-foot">${semHTML(sem(dom, .7))}<span>Meta: ≥ 70 %</span></div></div>
-      <div class="dash-card">${Learn.gauge(Math.min(1, kpis.length / 3), '#5cc8ff', 'KPI diseñados', { n: kpis.length, s: ' / 3' }, isFinite(kq) ? `Calidad promedio ${Math.round(kq * 100)} %` : 'Aún sin fichas')}<div class="dash-foot">${semHTML(sem(kpis.length / 3, 1))}<span>Meta: 3 fichas</span></div></div>
+      <div class="dash-card">${Learn.gauge(plan, '#0a9fc0', 'Avance del plan', { n: Math.round(plan * 100), s: ' %' }, `${done} de ${ids.length} actividades`)}<div class="dash-foot">${semHTML(plan >= 1 ? { c: 'g', t: 'Completo' } : { c: 'n', t: 'En curso' })}<span>Meta: 100 %</span></div></div>
+      <div class="dash-card">${Learn.gauge(dom, '#7048e8', 'Dominio en autoevaluaciones', { n: isFinite(dom) ? Math.round(dom * 100) : 0, s: ' %' }, `${qs.length} de 7 módulos evaluados`)}<div class="dash-foot">${semHTML(sem(dom, .7))}<span>Meta: ≥ 70 %</span></div></div>
+      <div class="dash-card">${Learn.gauge(Math.min(1, kpis.length / 3), '#e08a00', 'KPI diseñados', { n: kpis.length, s: ' / 3' }, isFinite(kq) ? `Calidad promedio ${Math.round(kq * 100)} %` : 'Aún sin fichas')}<div class="dash-foot">${semHTML(sem(kpis.length / 3, 1))}<span>Meta: 3 fichas</span></div></div>
       <div class="dash-card"><div class="gauge"><div style="height:84px;display:flex;align-items:flex-end;justify-content:center">${spark}</div><div class="g-val" data-count="${week}">0</div><div class="g-lbl">Actividades esta semana</div><div class="g-sub">Últimos 14 días (en color: esta semana)</div></div><div class="dash-foot">${semHTML(week >= 3 ? { c: 'g', t: 'Constante' } : week ? { c: 'y', t: 'Retomar' } : { c: 'n', t: 'Empieza hoy' })}<span>Meta: 3 / semana</span></div></div>
     </div>`;
   Learn.animate(el);
