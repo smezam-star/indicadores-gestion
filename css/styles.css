@@ -504,3 +504,4 @@ details.deep .deep-h{color:var(--accent);border-color:var(--accent)}
 .info-x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--ink);font-size:1.2rem;cursor:pointer}
 @media(max-width:860px){.hero .layer.l1{opacity:.18;width:90%;right:-20%}.info-btn{margin:8px 0 0;display:flex;width:max-content}}
 @media print{body{background:#fff;color:#000}}
+.layout>*{min-width:0}main{min-width:0}
