@@ -3,8 +3,8 @@ const Asistente = (() => {
   const AVATAR = `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#13315c" stroke="#b8912f" stroke-width="2"/><circle cx="24" cy="19" r="8" fill="#f3f5f8"/><path d="M10 40c2.5-7 8-10.5 14-10.5S35.5 33 38 40" fill="#f3f5f8"/><path d="M15 34l5-4 4 3 7-6" stroke="#b8912f" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="18.5" r="1.1" fill="#0b1f3a"/><circle cx="27" cy="18.5" r="1.1" fill="#0b1f3a"/><path d="M21 22c1.8 1.4 4.2 1.4 6 0" stroke="#0b1f3a" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>`;
 
   const HELP = {
-    inicio: { t: 'la página de inicio', d: 'Aquí ves el propósito del curso, los resultados de aprendizaje y la ruta de 7 módulos.', s: ['Empieza por el <a href="#/m1">Módulo 1</a> si es tu primera vez.', 'Las etiquetas 0/3, 1/3… muestran tu avance en cada módulo.', 'La barra dorada de arriba resume tu progreso total.'] },
-    m1: { t: 'el Módulo 1 · Naturaleza de los indicadores', d: 'Aprendes qué es un indicador, de dónde viene la medición (Taylor → Industria 4.0) y la diferencia entre eficacia, eficiencia y efectividad.', s: ['Lee la pestaña <b>Lectura</b> y márcala como completada.', 'En <b>Práctica</b> explora la línea de tiempo y usa la calculadora E/E/E.', 'Cierra con la <b>Autoevaluación</b> (mínimo 70 %).'] },
+    inicio: { t: 'la página de inicio', d: 'Aquí ves el propósito del curso, los resultados de aprendizaje y la ruta de 7 módulos.', s: ['Sigue el nodo dorado del mapa: es tu siguiente paso.', 'Tu tablero de aprendizaje muestra avance, dominio y KPI diseñados.', 'Los anillos de cada módulo marcan lectura, práctica y autoevaluación.'] },
+    m1: { t: 'el Módulo 1 · Naturaleza de los indicadores', d: 'Aprendes qué es un indicador, de dónde viene la medición (Taylor → Industria 4.0) y la diferencia entre eficacia, eficiencia y efectividad.', s: ['Avanza por los pasos de <b>Aprende</b> y responde las comprobaciones rápidas.', 'En <b>Práctica</b> explora la línea de tiempo y usa la calculadora E/E/E.', 'Cierra con la <b>Autoevaluación</b> (mínimo 70 %).'] },
     m2: { t: 'el Módulo 2 · OKR', d: 'Objetivo cualitativo + 2 a 5 resultados clave medibles, con valor inicial, objetivo y fecha.', s: ['En <b>Práctica</b>, clasifica objetivos, KR y tareas.', 'Usa el constructor: revisa en vivo la redacción y calcula el avance.', 'Guarda tu OKR en el portafolio: la pide el taller.'] },
     m3: { t: 'el Módulo 3 · ¿Qué se mide y para qué?', d: 'Propósitos de la medición (Behn), factores críticos de éxito y las CFR: conversaciones, feedback y reconocimiento.', s: ['Prueba el planificador de conversaciones CFR e imprime la agenda.', 'Completa el árbol de alineación empresa → área → equipo.'] },
     m4: { t: 'el Módulo 4 · KPI', d: 'Tipos de Parmenter (KRI, RI, PI, KPI), adelantados vs. rezagados, criterios SMART y CREMA, y la ficha técnica.', s: ['Haz los clasificadores y el ejercicio “detecta el error”.', 'Luego ve al <a href="#/disenador">Diseñador de KPI</a> para crear tu primera ficha.'] },
@@ -98,8 +98,9 @@ const Asistente = (() => {
   /* ---- Recorrido guiado ---- */
   const TOUR = [
     { sel: '.sidebar', txt: 'Este es el <b>menú del curso</b>: 7 módulos, el laboratorio (diseñador, tablero, taller, portafolio, evaluación) y material de consulta. El ✓ verde marca lo completado.' },
+    { sel: '#routeMap', txt: 'Tu <b>mapa de ruta</b>: el nodo dorado que pulsa es tu siguiente paso. Haz clic en cualquier módulo para entrar.' },
     { sel: '.progress-pill', txt: 'Tu <b>avance general</b>. Sube automáticamente al completar lecturas, prácticas y autoevaluaciones.' },
-    { sel: '.hero, .mod-head, main h1', txt: 'Cada página empieza con su propósito. En los módulos verás tres pestañas: <b>Lectura, Práctica y Autoevaluación</b>.' },
+    { sel: '.hero, .mod-head, main h1', txt: 'Cada página empieza con su propósito. En los módulos verás tres pestañas: <b>Aprende</b> (pasos cortos), <b>Practica</b> y <b>Evalúate</b>.' },
     { sel: '#asstFab', txt: 'Y aquí estoy yo 🙂. Pregúntame lo que necesites en cualquier momento.' },
   ];
   let tstep = -1, ring = null, card = null;
@@ -143,12 +144,14 @@ const Asistente = (() => {
     const r = route(); if (r === lastRoute) return; lastRoute = r;
     endTour();
     if (open) { say(contextMsg(), 'bot', 250); return; }
-    if (!seen[r]) {
-      seen[r] = 1; Store.set('asst_seen', seen);
-      const h = help();
-      setTimeout(() => bubble(r === 'inicio' && !Store.get('asst_toured', 0) ? '👋 ¡Hola! Soy Ana. ¿Quieres un <b>recorrido guiado</b> de 30 segundos? Haz clic aquí.' : `💡 Estás en <b>${h.t}</b>. ${h.s[0]}`), 900);
-    }
+    // Ana discreta: solo saluda una vez; luego aparece si hay inactividad o errores repetidos
+    if (r === 'inicio' && !seen.inicio && !Store.get('asst_toured', 0)) { seen.inicio = 1; Store.set('asst_seen', seen); setTimeout(() => bubble('👋 ¡Hola! Soy Ana. ¿Quieres un <b>recorrido guiado</b> de 30 segundos? Haz clic aquí.'), 1200); }
+    wrong = 0; armIdle();
   }
+  let wrong = 0, idleT = null; const tipped = {};
+  function armIdle() { clearTimeout(idleT); idleT = setTimeout(() => { const r = route(); if (open || tipped[r] || tstep >= 0) return; tipped[r] = 1; const h = help(); bubble(`💡 ¿Te ayudo? Estás en <b>${h.t}</b>. ${h.s[0]}`); }, 90000); }
+  ['click', 'keydown', 'scroll', 'mousemove'].forEach(ev => window.addEventListener(ev, () => { if (idleT) armIdle(); }, { passive: true }));
+  document.addEventListener('learn-wrong', () => { wrong++; if (wrong >= 2 && !open) { wrong = 0; bubble('🤝 Parece que esto cuesta un poco. ¿Quieres que te explique un concepto? Haz clic y pregúntame, por ejemplo: <i>“¿qué es un KR?”</i>'); } });
   $b('asstFab').onclick = () => toggle();
   $b('asstClose').onclick = () => toggle(false);
   $b('asstForm').onsubmit = (e) => { e.preventDefault(); const v = $b('asstIn').value.trim(); if (!v) return; $b('asstIn').value = ''; say(v, 'me'); answer(v); };
