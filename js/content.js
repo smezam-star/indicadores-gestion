@@ -1,11 +1,11 @@
 /* ===== Contenido académico de los módulos ===== */
 const MODULES = {
 m1: {
-  num: 1, title: 'La naturaleza de los indicadores de gestión',
-  sub: 'Por qué medimos, de dónde viene la práctica y qué competencias exige.',
-  outcomes: ['Identificar la naturaleza de los indicadores para la gestión del desempeño en las organizaciones.'],
+  num: 1, title: 'El sentido de medir: origen y naturaleza de los indicadores',
+  sub: 'Por qué las empresas miden, cómo evolucionó la medición y qué se necesita para usarla bien.',
+  outcomes: ['Explicar qué es un indicador, para qué sirve y en qué se diferencia de un dato o de una meta.'],
   lectura: `
-<h2>1.1 ¿Por qué surge la necesidad de utilizar indicadores de gestión?</h2>
+<h2>1.1 Por qué una empresa necesita indicadores</h2>
 <p>Toda organización privada persigue resultados —rentabilidad, crecimiento, clientes leales, operación confiable— en un entorno que cambia rápido. Sin mediciones, la dirección decide con base en percepciones, anécdotas o en el último dato que llegó a la mesa. Un <strong>indicador de gestión</strong> es una expresión cuantitativa (o cualitativa estructurada) del comportamiento de una variable de un proceso que, <em>al compararse con un referente</em> (meta, línea base, estándar o competidor), permite detectar desviaciones y orientar decisiones.</p>
 <div class="callout"><strong>Idea clave</strong>Beltrán Jaramillo describe los indicadores como los “signos vitales” de la organización: su seguimiento continuo permite reconocer síntomas antes de que se conviertan en crisis.</div>
 <p>Medir cumple, al menos, cinco funciones en la empresa privada:</p>
@@ -29,7 +29,7 @@ m1: {
 <tr><td>Índice</td><td>Combinación ponderada de varios indicadores.</td><td>Índice de servicio = 50 % OTIF + 30 % NPS + 20 % reclamos.</td></tr>
 </table></div>
 
-<h2>1.3 Del modelo de Taylor a la cuarta revolución industrial</h2>
+<h2>1.3 Un siglo de medición: de la administración científica a los datos en tiempo real</h2>
 <p>La medición del desempeño no nació con los tableros digitales. A comienzos del siglo XX, <strong>Frederick W. Taylor</strong> (1911) propuso estudiar científicamente tiempos y movimientos para estandarizar el trabajo y pagar por productividad. Le siguieron Fayol con la función de control, el modelo de rentabilidad de DuPont (descomposición del ROI), las cartas de control de <strong>Shewhart</strong> y la gestión de calidad de <strong>Deming</strong> y <strong>Juran</strong>. En 1954, <strong>Peter Drucker</strong> popularizó la dirección por objetivos (APO/MBO); en Francia se difundía el <em>tableau de bord</em>; y en Intel, <strong>Andy Grove</strong> adaptó la APO en lo que hoy conocemos como OKR. En 1992 <strong>Kaplan y Norton</strong> presentaron el Cuadro de Mando Integral (Balanced Scorecard), que equilibra indicadores financieros con indicadores de clientes, procesos y aprendizaje. Hoy, en la llamada <strong>cuarta revolución industrial</strong>, sensores, plataformas en la nube, inteligencia de negocios e inteligencia artificial permiten medir casi en tiempo real; el reto ya no es conseguir datos, sino elegir pocos indicadores que importen y usarlos bien.</p>
 <p class="small muted">👉 Explora la línea de tiempo interactiva en la pestaña <em>Práctica</em>.</p>
 
@@ -40,10 +40,10 @@ m1: {
 <li><strong>Efectividad</strong>: lograr el resultado correcto, con buen uso de recursos y generando el impacto esperado (combina eficacia, eficiencia y satisfacción/impacto).</li>
 <li><strong>Productividad</strong>: salidas / entradas (unidades por hora-hombre, ventas por empleado).</li>
 </ul>
-<span class="formula">Eficiencia (índice) = (Resultado alcanzado / Costo real) ÷ (Resultado programado / Costo programado)</span>
-<p>Un índice de eficiencia &gt; 1 indica que cada peso invertido rindió más de lo planeado.</p>
+<span class="formula">Eficiencia = [Logrado ÷ (Costo real × Tiempo real)] ÷ [Programado ÷ (Costo programado × Tiempo programado)]</span>
+<p>Un resultado mayor que 1 indica que el dinero y el tiempo rindieron más de lo planeado (Función Pública, 2018).</p>
 
-<h2>1.5 Competencias necesarias para aplicar indicadores</h2>
+<h2>1.5 Habilidades para trabajar con indicadores</h2>
 <div class="grid g3">
 <div class="card"><h3>🧠 Pensamiento sistémico</h3><p class="small">Ver relaciones causa-efecto entre procesos, áreas y resultados; evitar optimizar una parte a costa del todo.</p></div>
 <div class="card"><h3>📊 Alfabetización de datos</h3><p class="small">Saber de dónde viene un dato, su calidad, cómo se calcula y qué limitaciones tiene.</p></div>
@@ -52,7 +52,7 @@ m1: {
 <div class="card"><h3>🗣️ Comunicación y visualización</h3><p class="small">Contar lo que dicen los datos con claridad y provocar conversaciones útiles.</p></div>
 <div class="card"><h3>⚖️ Juicio ético</h3><p class="small">Anticipar efectos perversos, manipulación de cifras y uso indebido de datos personales.</p></div>
 </div>
-<p class="cite">Referencias: Beltrán Jaramillo (2000/2010); Taylor (1911); Drucker (1954); Kaplan y Norton (1992); Schwab (2016). Ver <a href="#/biblioteca">Literatura base</a>.</p>`,
+<p class="cite">Referencias: Beltrán Jaramillo (2000/2010); Función Pública (2018); Taylor (1911); Drucker (1954); Kaplan y Norton (1992); Schwab (2016). Ver <a href="#/biblioteca">Literatura base</a>.</p>`,
   quiz: [
     { q: '¿Qué convierte una simple medida en un indicador de gestión?', o: ['Que se calcule en Excel', 'Que se compare con un referente (meta, línea base o estándar) para valorar el desempeño', 'Que sea un valor monetario', 'Que lo apruebe la gerencia'], a: 1, e: 'Una medida describe; el indicador valora al compararse con un referente y orientar decisiones.' },
     { q: 'Una empresa programó 1.000 unidades y produjo 900 con un costo 5 % menor al presupuestado. Su eficacia es:', o: ['90 %', '95 %', '105 %', '85,5 %'], a: 0, e: 'Eficacia = logrado / programado = 900/1.000 = 90 %. El ahorro de costos habla de eficiencia, no de eficacia.' },
@@ -64,9 +64,9 @@ m1: {
 },
 
 m2: {
-  num: 2, title: '¿Qué son las OKR?',
-  sub: 'Objetivos y Resultados Clave: foco, alineación y ambición.',
-  outcomes: ['Distinguir la importancia del uso de OKR (Objectives and Key Results) para el liderazgo organizacional.'],
+  num: 2, title: 'OKR: objetivos que movilizan a la organización',
+  sub: 'Cómo se redactan, se califican y se combinan los objetivos y resultados clave.',
+  outcomes: ['Redactar y calificar OKR, y distinguirlas de los KPI.'],
   lectura: `
 <h2>2.1 Definición</h2>
 <p>Las <strong>OKR</strong> (<em>Objectives and Key Results</em>) son un método de definición y seguimiento de metas creado por Andy Grove en Intel en los años setenta y llevado a Google por John Doerr en 1999. Una OKR tiene dos partes:</p>
@@ -126,11 +126,11 @@ m2: {
 },
 
 m3: {
-  num: 3, title: '¿Qué se mide y para qué se mide?',
-  sub: 'Propósitos de la medición, diseño de OKR y CFR (Conversaciones, Feedback y Reconocimiento).',
-  outcomes: ['Distinguir la importancia del uso de OKR para el liderazgo organizacional.', 'Relacionar el uso de métricas con la gestión del desempeño y el liderazgo.'],
+  num: 3, title: 'Propósitos de la medición y conversaciones de desempeño',
+  sub: 'Para qué medir, qué priorizar y cómo convertir los datos en conversaciones útiles (CFR).',
+  outcomes: ['Elegir qué medir según el propósito y planear conversaciones de seguimiento.'],
   lectura: `
-<h2>3.1 ¿Para qué se mide? Propósitos distintos, indicadores distintos</h2>
+<h2>3.1 Propósitos distintos, indicadores distintos</h2>
 <p>Robert Behn (2003) advirtió que no existe “el” indicador perfecto: cada propósito exige medidas diferentes. Adaptado al sector privado:</p>
 <div class="table-wrap"><table>
 <tr><th>Propósito</th><th>Pregunta que responde</th><th>Ejemplo</th></tr>
@@ -144,7 +144,7 @@ m3: {
 <tr><td>Mejorar</td><td>¿Qué acción cambia el resultado?</td><td>Tiempo de ciclo por etapa del proceso</td></tr>
 </table></div>
 
-<h2>3.2 ¿Qué se mide? De la estrategia a los factores críticos de éxito</h2>
+<h2>3.2 De la estrategia a los factores críticos de éxito</h2>
 <p>La metodología clásica para el contexto latinoamericano (Beltrán Jaramillo) parte de los <strong>objetivos y estrategias</strong>, identifica los <strong>factores críticos de éxito</strong> (aquello que, si sale bien, asegura el resultado) y solo entonces define indicadores para cada factor. Medir “lo que es fácil de medir” en lugar de lo que importa es el error más común.</p>
 <ol>
 <li>Contar con objetivos y estrategias claras.</li>
@@ -188,9 +188,9 @@ m3: {
 },
 
 m4: {
-  num: 4, title: 'Conociendo los KPI',
-  sub: 'Qué son, cómo se diseñan y qué tipos existen.',
-  outcomes: ['Analizar el proceso de diseño de los KPI (Key Performance Indicators).', 'Formular indicadores para la gestión del desempeño.'],
+  num: 4, title: 'KPI: tipos, criterios de calidad y ficha técnica',
+  sub: 'Cómo seleccionar, clasificar y documentar los indicadores clave.',
+  outcomes: ['Diseñar KPI con criterios SMART y CREMA y documentarlos en una ficha técnica.'],
   lectura: `
 <h2>4.1 ¿Qué es un KPI?</h2>
 <p>Un <strong>KPI</strong> (<em>Key Performance Indicator</em>) es un indicador que se considera <strong>clave</strong> porque refleja el desempeño en un factor crítico de éxito para la estrategia. No todo indicador es KPI: la palabra “clave” exige escasez. David Parmenter sugiere que una organización necesita alrededor de 10 KPI, 10 indicadores clave de resultado y hasta 80 indicadores de resultado y de desempeño.</p>
@@ -251,9 +251,9 @@ m4: {
 },
 
 m5: {
-  num: 5, title: 'Calcular lo que importa',
-  sub: 'Métricas financieras, operativas, comerciales, de marketing y de TI.',
-  outcomes: ['Aplicar métricas de indicadores para evaluar la gestión del desempeño en una organización.'],
+  num: 5, title: 'Métricas esenciales de la empresa',
+  sub: 'Indicadores financieros, operativos, comerciales, de clientes y de tecnología.',
+  outcomes: ['Calcular e interpretar métricas de uso frecuente en la empresa.'],
   lectura: `
 <h2>5.1 Antes de calcular: tres preguntas</h2>
 <ol>
@@ -262,21 +262,21 @@ m5: {
 <li><strong>¿El dato es confiable?</strong> Fuente única, definición estable, corte de fechas claro.</li>
 </ol>
 
-<h2>5.2 Métricas de gestión financiera</h2>
+<h2>5.2 Rentabilidad, liquidez y endeudamiento</h2>
 <p>Miden la capacidad de la empresa para generar valor y mantenerse solvente. Se agrupan en rentabilidad (márgenes, ROA, ROE), liquidez (razón corriente, prueba ácida), endeudamiento y actividad (rotación de cartera e inventario). El <strong>modelo DuPont</strong> descompone el ROE en tres palancas:</p>
 <span class="formula">ROE = Margen neto × Rotación de activos × Apalancamiento = (UN/Ventas) × (Ventas/Activos) × (Activos/Patrimonio)</span>
 <p>Así, una gerencia puede saber si su rentabilidad depende del precio, de la eficiencia en el uso de activos o de la deuda.</p>
 
-<h2>5.3 Métricas para la operación</h2>
+<h2>5.3 Operación y logística</h2>
 <p>Miden eficiencia, calidad y confiabilidad de los procesos: <strong>OEE</strong> (eficiencia global de equipos = disponibilidad × rendimiento × calidad), <strong>OTIF</strong> (entregas a tiempo y completas), rotación de inventarios, tasa de defectos, tiempo de ciclo y productividad laboral.</p>
 
-<h2>5.4 Métricas comerciales</h2>
+<h2>5.4 Ventas</h2>
 <p>Cumplimiento de cuota, crecimiento de ventas, ticket promedio, tasa de conversión del embudo, tasa de cierre, ciclo de venta, participación de mercado.</p>
 
-<h2>5.5 Métricas de marketing y cliente</h2>
+<h2>5.5 Clientes y mercadeo</h2>
 <p>Costo de adquisición de clientes (<strong>CAC</strong>), valor del ciclo de vida (<strong>LTV/CLV</strong>), relación LTV/CAC (referencia frecuente: ≥ 3), <strong>churn</strong> o tasa de abandono, <strong>NPS</strong> (Net Promoter Score, Reichheld 2003) y retorno de la inversión en marketing (ROMI).</p>
 
-<h2>5.6 Métricas de TI</h2>
+<h2>5.6 Tecnología</h2>
 <p>Disponibilidad de servicios, tiempo medio de recuperación (MTTR), tiempo medio entre fallas (MTBF), cumplimiento de ANS/SLA, y las métricas DORA para equipos de software: frecuencia de despliegue, tiempo de entrega de cambios, tasa de fallas en cambios y tiempo de restauración.</p>
 
 <div class="callout amber"><strong>Cuidado con la “métrica de vanidad”</strong>Seguidores en redes, visitas al sitio o número de reuniones suenan bien pero rara vez se traducen en decisiones. Prefiere métricas que conecten con ingresos, costos, riesgo o experiencia del cliente.</div>
@@ -293,11 +293,11 @@ m5: {
 },
 
 m6: {
-  num: 6, title: 'Contexto relacional para aplicar indicadores',
-  sub: 'Desafíos globales, efectos perversos de la medición y feedback basado en indicadores.',
-  outcomes: ['Relacionar el uso de métricas de indicadores con la gestión del desempeño y el liderazgo organizacional.'],
+  num: 6, title: 'Personas, contexto y efectos de la medición',
+  sub: 'Tendencias del entorno, efectos no deseados de las métricas y feedback apoyado en datos.',
+  outcomes: ['Anticipar efectos no deseados de un indicador y dar feedback apoyado en datos.'],
   lectura: `
-<h2>6.1 Desafíos globales que cambian lo que medimos</h2>
+<h2>6.1 Tendencias que cambian lo que medimos</h2>
 <ul>
 <li><strong>Entornos VUCA/BANI</strong>: volatilidad e incertidumbre obligan a revisar metas con más frecuencia y a usar escenarios.</li>
 <li><strong>Sostenibilidad y ESG</strong>: inversionistas, bancos y grandes clientes piden datos ambientales, sociales y de gobierno corporativo; las normas NIIF S1 y S2 del ISSB (2023) impulsan reportes de sostenibilidad y clima comparables.</li>
@@ -306,7 +306,7 @@ m6: {
 <li><strong>Protección de datos</strong>: en Colombia, la Ley 1581 de 2012 (habeas data) limita el uso de datos personales en mediciones de clientes y colaboradores.</li>
 </ul>
 
-<h2>6.2 El contexto relacional: los indicadores se interpretan entre personas</h2>
+<h2>6.2 Los indicadores se interpretan entre personas</h2>
 <p>Un indicador no habla solo; lo interpretan personas con intereses, emociones y relaciones de poder. El mismo 92 % puede leerse como éxito (subió) o fracaso (no llegó a 95 %). Por eso la medición necesita un <strong>contexto de confianza</strong>: <em>seguridad psicológica</em> (Edmondson, 1999) para reportar malas noticias sin miedo, criterios conocidos de antemano y espacios para discutir causas.</p>
 
 <h2>6.3 Ley de Goodhart y efectos perversos</h2>
@@ -321,7 +321,7 @@ m6: {
 <li>Separa los indicadores de aprendizaje de los de compensación.</li>
 </ol>
 
-<h2>6.4 Feedback de desempeño basado en indicadores</h2>
+<h2>6.4 Feedback apoyado en datos</h2>
 <p>El modelo <strong>SCI</strong> (Situación – Comportamiento – Impacto, del Center for Creative Leadership) ayuda a dar feedback específico y basado en hechos:</p>
 <ol>
 <li><strong>Situación</strong>: cuándo y dónde, con el dato del indicador.</li>
@@ -341,11 +341,11 @@ m6: {
 },
 
 m7: {
-  num: 7, title: 'Medir para liderar',
-  sub: 'Ciclo de medir e interpretar, despliegue, escenarios, mapas estratégicos y mediciones de equipos.',
-  outcomes: ['Formular indicadores para la gestión del desempeño con foco en el liderazgo de una organización.', 'Aplicar métricas para evaluar la gestión del desempeño.'],
+  num: 7, title: 'Interpretar, desplegar y decidir con indicadores',
+  sub: 'Variación, despliegue, escenarios, mapas estratégicos y medición de equipos.',
+  outcomes: ['Interpretar series de datos, simular escenarios y alinear indicadores con la estrategia.'],
   lectura: `
-<h2>7.1 El ciclo de medir e interpretar</h2>
+<h2>7.1 Del dato a la acción: el ciclo de mejora</h2>
 <p>Medir sin interpretar es acumular datos; interpretar sin actuar es hacer informes. El ciclo PHVA de Deming —y el numeral 9.1 de la norma ISO 9001:2015 sobre seguimiento, medición, análisis y evaluación— ordenan el proceso:</p>
 <ol>
 <li><strong>Planear</strong>: qué medir, cómo, cuándo y quién (ficha técnica).</li>
@@ -358,7 +358,7 @@ m7: {
 <span class="formula">Límites = Promedio ± 2,66 × (Promedio de rangos móviles)</span>
 <p>Señales típicas: un punto fuera de los límites; 8 puntos seguidos del mismo lado del promedio; 6 puntos seguidos subiendo o bajando. Si no hay señales, reaccionar a cada variación (“¡bajó 2 puntos, hay que hacer algo!”) solo agrega ruido.</p>
 
-<h2>7.2 Despliegue de mediciones</h2>
+<h2>7.2 Llevar la estrategia a cada equipo</h2>
 <p>El despliegue (o “cascada”) conecta los indicadores estratégicos con los de áreas, procesos y equipos, de modo que cada persona vea cómo su trabajo mueve la aguja. En la tradición japonesa se llama <em>hoshin kanri</em>. Ejemplo:</p>
 <ul>
 <li><strong>Empresa</strong>: Margen EBITDA ≥ 18 %.</li>
@@ -367,10 +367,10 @@ m7: {
 </ul>
 <p>Un buen despliegue mantiene la lógica causa-efecto y evita que cada nivel invente indicadores desconectados.</p>
 
-<h2>7.3 Sensibilización de variables y escenarios</h2>
+<h2>7.3 Sensibilidad y escenarios</h2>
 <p>El análisis de sensibilidad pregunta: <em>si cambio una variable un X %, ¿cuánto cambia el resultado?</em> Ayuda a identificar las palancas más poderosas (por lo general precio, volumen y costo variable) y a construir escenarios pesimista, base y optimista. El gráfico de tornado ordena las variables según su impacto.</p>
 
-<h2>7.4 Mapas estratégicos de indicadores</h2>
+<h2>7.4 Mapas estratégicos</h2>
 <p>El mapa estratégico (Kaplan y Norton, 2000, 2004) representa en una página los objetivos estratégicos organizados en cuatro perspectivas y unidos por relaciones causa-efecto, de abajo hacia arriba:</p>
 <ol>
 <li><strong>Aprendizaje y crecimiento</strong>: personas, sistemas y cultura.</li>
@@ -380,7 +380,7 @@ m7: {
 </ol>
 <p>Cada objetivo del mapa tiene uno o dos indicadores, metas e iniciativas: esto es el Cuadro de Mando Integral.</p>
 
-<h2>7.5 Mediciones de equipos</h2>
+<h2>7.5 Medir el desempeño de equipos</h2>
 <ul>
 <li>Mide <strong>resultados del equipo</strong> (no solo individuales) para promover colaboración.</li>
 <li>Usa <strong>índices compuestos ponderados</strong> cuando un equipo tiene varios objetivos; normaliza cada indicador (cumplimiento frente a meta) antes de ponderar.</li>
@@ -408,6 +408,8 @@ const BIBLIO = [
     { r: 'Taylor, F. W. (1911). <em>The Principles of Scientific Management</em>. Harper & Brothers.', w: 'Origen de la medición sistemática del trabajo (tiempos, movimientos, estándares).' },
     { r: 'Drucker, P. F. (1954). <em>The Practice of Management</em>. Harper & Row.', w: 'Introduce la dirección por objetivos (APO/MBO), antecedente directo de las OKR.' },
     { r: 'Schwab, K. (2016). <em>The Fourth Industrial Revolution</em>. World Economic Forum.', w: 'Marco para entender la medición en tiempo real, IoT, IA y datos masivos.' },
+    { r: 'Departamento Administrativo de la Función Pública (2018). <em>Guía para la construcción y análisis de indicadores de gestión</em> (versión 4). Bogotá.', w: 'Guía colombiana con definiciones y fórmulas de eficiencia, eficacia y efectividad; útil también en la empresa privada.', u: 'https://funcionpublica.gov.co/eva/admon/files/empresas/ZW1wcmVzYV83Ng==/archivos/1525712077_6572b9cffc94df5d480a1977aded480c.pdf' },
+    { r: 'Shewhart, W. A. (1931). <em>Economic Control of Quality of Manufactured Product</em>. Van Nostrand.', w: 'Origen de las cartas de control y de la distinción entre variación común y especial.' },
   ]},
   { g: 'OKR y gestión continua del desempeño (CFR)', items: [
     { r: 'Doerr, J. (2018). <em>Measure What Matters: How Google, Bono, and the Gates Foundation Rock the World with OKRs</em>. Portfolio/Penguin. (Ed. en español: <em>Mide lo que importa</em>, Conecta, 2019).', w: 'Texto central del curso: OKR, sus cuatro superpoderes y las CFR (Conversaciones, Feedback y Reconocimiento).', u: 'https://www.whatmatters.com/' },
@@ -427,6 +429,7 @@ const BIBLIO = [
     { r: 'Departamento Nacional de Planeación – DNP (s. f.). <em>Instructivo para el diligenciamiento de la ficha técnica de indicadores</em>. Bogotá.', w: 'Formato colombiano de ficha técnica: línea base, tipo de acumulación, metas, fuentes.', u: 'https://colaboracion.dnp.gov.co/CDT/Desarrollo%20Territorial/Portal%20Territorial/KitSeguimiento/unidad%203/Instructivo%20Ficha%20Tecnica.pdf' },
   ]},
   { g: 'Métricas especializadas', items: [
+    { r: 'Gitman, L. J. y Zutter, C. J. (2016). <em>Principios de administración financiera</em> (14.ª ed.). Pearson.', w: 'Razones financieras de rentabilidad, liquidez, endeudamiento y actividad.' },
     { r: 'Nakajima, S. (1988). <em>Introduction to TPM: Total Productive Maintenance</em>. Productivity Press.', w: 'Origen del indicador OEE.' },
     { r: 'Reichheld, F. F. (2003). The one number you need to grow. <em>Harvard Business Review, 81</em>(12), 46–54.', w: 'Presenta el Net Promoter Score (NPS).' },
     { r: 'Forsgren, N., Humble, J. y Kim, G. (2018). <em>Accelerate: The Science of Lean Software and DevOps</em>. IT Revolution.', w: 'Métricas DORA para equipos de tecnología.' },
@@ -440,6 +443,10 @@ const BIBLIO = [
     { r: 'Wheeler, D. J. (2000). <em>Understanding Variation: The Key to Managing Chaos</em> (2.ª ed.). SPC Press.', w: 'Carta XmR y lectura estadística de indicadores de gestión.' },
     { r: 'Deming, W. E. (1986). <em>Out of the Crisis</em>. MIT Press.', w: 'Ciclo PHVA, variación y críticas a la gestión por números.' },
     { r: 'ICONTEC (2015). <em>NTC-ISO 9001:2015 Sistemas de gestión de la calidad. Requisitos</em> (numeral 9.1).', w: 'Requisito de seguimiento, medición, análisis y evaluación.' },
+    { r: 'Akao, Y. (Ed.). (1991). <em>Hoshin Kanri: Policy Deployment for Successful TQM</em>. Productivity Press.', w: 'Despliegue de objetivos e indicadores en cascada.' },
+    { r: 'Center for Creative Leadership (s. f.). <em>Use Situation-Behavior-Impact (SBI) to understand intent</em>. CCL.', w: 'Modelo de feedback situación–comportamiento–impacto.' },
+    { r: 'IFRS Foundation (2023). <em>NIIF S1 Requerimientos generales para la información financiera a revelar relacionada con la sostenibilidad</em> y <em>NIIF S2 Información a revelar relacionada con el clima</em>. ISSB.', w: 'Marco internacional de reportes de sostenibilidad.' },
+    { r: 'Congreso de la República de Colombia (2012). <em>Ley Estatutaria 1581 de 2012</em>, por la cual se dictan disposiciones generales para la protección de datos personales.', w: 'Límites al uso de datos personales en mediciones de clientes y colaboradores.' },
   ]},
 ];
 
