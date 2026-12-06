@@ -1,11 +1,11 @@
-# Laboratorio de Indicadores de Gestión · Sector privado
+# PULSO · Indicadores de gestión para empresas
 
 Plataforma web interactiva para aprender a **formular indicadores para la gestión del desempeño** (OKR, KPI, CFR, Cuadro de Mando Integral) con enfoque en el sector privado.
 
 - 7 módulos (lectura + práctica interactiva + autoevaluación) alineados con el programa del curso.
 - Diseñador de KPI con ficha técnica automática y evaluación SMART/CREMA.
 - Constructor de OKR, planificador CFR, calculadora de 28 métricas, carta XmR, simulador de sensibilidad, mapa estratégico e índice de equipo.
-- Taller integrador (caso Café Andino S.A.S.), portafolio exportable (PDF/JSON/CSV), evaluación final con constancia.
+- Taller integrador (caso Nubalia Tostadores S.A.S.), portafolio exportable (PDF/JSON/CSV), evaluación final con constancia.
 - 100 % estática: sin servidor, sin base de datos y sin cuentas. El avance se guarda en el navegador de cada estudiante (localStorage).
 
 ## Publicar gratis en GitHub Pages
