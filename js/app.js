@@ -6,7 +6,7 @@ Pages.inicio = (el) => {
   const modState = (i) => ['lectura', 'practica', 'quiz'].filter(s => p[`m${i}:${s}`]).length;
   el.innerHTML = `
   <section class="hero">
-    <svg class="spark" viewBox="0 0 200 120" aria-hidden="true"><path d="M5 110 L45 70 L80 85 L120 40 L160 55 L195 10" stroke="#f2b134" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="layer l1" data-depth="26" viewBox="0 0 200 120" aria-hidden="true"><path d="M5 110 L45 70 L80 85 L120 40 L160 55 L195 10" stroke="#b8912f" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g fill="#e0c271"><circle cx="45" cy="70" r="5"/><circle cx="80" cy="85" r="5"/><circle cx="120" cy="40" r="5"/><circle cx="160" cy="55" r="5"/></g></svg><span class="layer l2" data-depth="14"></span><span class="layer l3" data-depth="-18"></span><span class="layer l4" data-depth="10"></span>
     <div class="kicker">Laboratorio interactivo · Sector privado</div>
     <h1>Formulación de indicadores para la gestión del desempeño</h1>
     <p>Aprende a diseñar, calcular, interpretar y conversar con indicadores de gestión: desde la naturaleza de la medición hasta OKR, KPI, CFR, mapas estratégicos y tableros. Cada módulo combina <strong>lectura</strong>, <strong>práctica interactiva</strong> y <strong>autoevaluación</strong>.</p>
@@ -43,8 +43,9 @@ Pages.module = (el, id, tab) => {
   const keys = Object.keys(MODULES); const i = keys.indexOf(id);
   const chk = (s) => Progress.has(`${id}:${s}`) ? '<span class="chk">✓</span>' : '';
   el.innerHTML = `
-  <div class="mod-head"><span class="mod-num">${m.num}</span><div><div class="kicker">Módulo ${m.num} de 7</div><h1 style="margin:0">${m.title}</h1><p class="muted" style="margin:.3em 0 0">${m.sub}</p></div></div>
-  <div class="small">${m.outcomes.map(o => `<span class="tag">🎯 ${o}</span>`).join(' ')}</div>
+  <section class="hero mod-hero"><span class="layer l2" data-depth="14"></span><span class="layer l3" data-depth="-18"></span><span class="layer l4" data-depth="10"></span>
+  <div class="mod-head"><span class="mod-num" style="color:#e0c271">${m.num}</span><div><div class="kicker">Módulo ${m.num} de 7</div><h1 style="margin:0;color:#fff">${m.title}</h1><p style="margin:.3em 0 0;color:#d6deea">${m.sub}</p></div></div>
+  <div class="small" style="margin-top:10px">${m.outcomes.map(o => `<span class="tag" style="background:rgba(255,255,255,.12);color:#f3f5f8">🎯 ${o}</span>`).join(' ')}</div></section>
   <div class="tabs" role="tablist">
     <button data-tab="lectura" class="${tab === 'lectura' ? 'active' : ''}">📖 Lectura${chk('lectura')}</button>
     <button data-tab="practica" class="${tab === 'practica' ? 'active' : ''}">🖱️ Práctica${chk('practica')}</button>
