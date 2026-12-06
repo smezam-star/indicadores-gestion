@@ -26,11 +26,12 @@ Tools.m1 = (el) => {
   <div id="sort1"></div>
 
   <h2>Actividad 3 · Calculadora de eficacia, eficiencia y efectividad</h2>
+  <p class="small muted">Compara lo programado con lo logrado. Usa el botón “¿Cómo se desarrolla?” para ver el propósito, las fórmulas y un ejemplo resuelto.</p>
   <div class="grid g2">
   <div class="card">
     <div class="row"><div><label>Resultado programado</label><input type="number" id="e_p" value="1000"></div><div><label>Resultado logrado</label><input type="number" id="e_l" value="920"></div></div>
     <div class="row"><div><label>Costo programado ($)</label><input type="number" id="e_cp" value="50000000"></div><div><label>Costo real ($)</label><input type="number" id="e_cr" value="47000000"></div></div>
-    <label>Satisfacción del cliente / impacto (%) <span class="hint">opcional</span></label><input type="number" id="e_s" value="85">
+    <div class="row"><div><label>Tiempo programado</label><input type="number" id="e_tp" value="6"></div><div><label>Tiempo real <span class="hint">misma unidad</span></label><input type="number" id="e_tr" value="6"></div></div>
   </div>
   <div class="card" id="eOut"></div>
   </div>
@@ -54,17 +55,18 @@ Tools.m1 = (el) => {
     ]
   });
   const calc = () => {
-    const P = +$('#e_p', el).value, L = +$('#e_l', el).value, CP = +$('#e_cp', el).value, CR = +$('#e_cr', el).value, S = $('#e_s', el).value === '' ? NaN : +$('#e_s', el).value / 100;
-    const eficacia = L / P; const eficiencia = (L / CR) / (P / CP);
-    const parts = [Math.min(eficacia, 1.2), Math.min(eficiencia, 1.2)]; if (isFinite(S)) parts.push(S);
-    const efect = parts.reduce((a, b) => a + b, 0) / parts.length;
+    const P = +$('#e_p', el).value, L = +$('#e_l', el).value, CP = +$('#e_cp', el).value, CR = +$('#e_cr', el).value, TP = +$('#e_tp', el).value || 1, TR = +$('#e_tr', el).value || 1;
+    const eficacia = L / P; const eficiencia = (L / (CR * TR)) / (P / (CP * TP));
+    const efect = (Math.min(eficacia, 1) + Math.min(eficiencia, 1)) / 2;
     const lab = (v) => v >= 1 ? semHTML({ c: 'g', t: 'Satisfactorio' }) : v >= .9 ? semHTML({ c: 'y', t: 'Aceptable' }) : semHTML({ c: 'r', t: 'Deficiente' });
+    const labE = (v) => v >= .95 ? semHTML({ c: 'g', t: 'Alta' }) : v >= .85 ? semHTML({ c: 'y', t: 'Media' }) : semHTML({ c: 'r', t: 'Baja' });
     $('#eOut', el).innerHTML = `
       <div class="grid g3">
       <div><div class="small muted">Eficacia</div><div class="kpi-big">${pct(eficacia)}</div>${lab(eficacia)}</div>
-      <div><div class="small muted">Índice de eficiencia</div><div class="kpi-big">${fmt(eficiencia, 2)}</div>${lab(eficiencia)}</div>
-      <div><div class="small muted">Efectividad*</div><div class="kpi-big">${pct(efect)}</div>${lab(efect)}</div></div>
-      <div class="result small"><strong>Lectura:</strong> se logró el ${pct(eficacia, 0)} de lo programado. Cada peso rindió ${fmt(eficiencia, 2)} veces lo previsto (${eficiencia >= 1 ? 'mejor' : 'peor'} uso de recursos que el plan). ${eficacia < 1 && eficiencia >= 1 ? 'Ojo: ahorrar costos sin lograr la meta puede ser una falsa eficiencia.' : ''}<br><span class="muted">*Aproximación didáctica: promedio de eficacia, eficiencia (tope 120 %) y satisfacción.</span></div>`;
+      <div><div class="small muted">Eficiencia</div><div class="kpi-big">${fmt(eficiencia, 2)}</div>${lab(eficiencia)}</div>
+      <div><div class="small muted">Efectividad</div><div class="kpi-big">${pct(efect)}</div>${labE(efect)}</div></div>
+      <div class="result small"><strong>Lectura:</strong> se logró el ${pct(eficacia, 0)} de lo programado. Los recursos (dinero y tiempo) rindieron ${fmt(eficiencia, 2)} veces lo previsto: ${eficiencia >= 1 ? 'mejor' : 'peor'} uso de recursos que el plan. ${eficacia < 1 && eficiencia >= 1 ? 'Ojo: ahorrar costos sin lograr la meta puede ser una falsa eficiencia.' : ''}
+      <br><span class="muted">Fórmulas según Función Pública (2018) y Beltrán Jaramillo (2000). La efectividad se presenta como promedio de eficacia y eficiencia (tope 100 %), una simplificación con fines de práctica.</span></div>`;
   };
   $$('input', el).forEach(i => i.addEventListener('input', calc)); calc();
 };
@@ -119,7 +121,7 @@ Tools.m2 = (el) => {
       <div class="row"><div style="flex:3"><label>🎯 Objetivo</label><input type="text" id="okO" value="${esc(st.o)}"></div>
       <div><label>Tipo</label><select id="okT"><option value="aspiracional" ${st.tipo === 'aspiracional' ? 'selected' : ''}>Aspiracional</option><option value="comprometida" ${st.tipo === 'comprometida' ? 'selected' : ''}>Comprometida</option></select></div></div>
       <ul class="checks" id="okOChk"></ul>
-      ${st.krs.map((k, i) => `<div class="card" style="margin-top:12px;background:#fcfbf8" data-kr="${i}">
+      ${st.krs.map((k, i) => `<div class="card" style="margin-top:12px" data-kr="${i}">
         <div class="flex-between"><strong>KR ${i + 1}</strong><button class="btn ghost sm" data-del="${i}">Eliminar</button></div>
         <input type="text" data-f="t" value="${esc(k.t)}" placeholder="Verbo de resultado + métrica + de X a Y + fecha">
         <div class="row"><div><label>Valor inicial</label><input type="number" data-f="ini" value="${k.ini}"></div><div><label>Valor objetivo</label><input type="number" data-f="obj" value="${k.obj}"></div><div><label>Valor actual</label><input type="number" data-f="act" value="${k.act}"></div><div><label>Avance</label><div class="kr-score kpi-big" style="font-size:1.4rem">—</div></div></div>
@@ -318,7 +320,7 @@ function fmtU(v, u) { if (!isFinite(v)) return '—'; if (u === '%') return pct(
 Tools.m5 = (el) => {
   let cat = 'fin', idx = 0;
   el.innerHTML = `<h2>Calculadora de métricas de gestión</h2>
-  <p class="small muted">Elige una familia y una métrica. Los valores de ejemplo corresponden a una empresa mediana; reemplázalos por los de tu caso. Para metas en %, escribe el valor como porcentaje (ej. 40).</p>
+  <p class="small muted">Elige una familia y una métrica. Los valores de ejemplo son ilustrativos (no corresponden a una empresa real); reemplázalos por los de tu caso. Para metas en %, escribe el valor como porcentaje (ej. 40).</p>
   <div class="pill-tabs" id="mCats">${Object.entries(CATS).map(([k, v]) => `<button data-c="${k}">${v}</button>`).join('')}</div>
   <div class="grid" style="grid-template-columns:280px 1fr;align-items:start" id="mGrid">
     <div class="card" id="mList" style="padding:8px"></div>
@@ -332,13 +334,14 @@ Tools.m5 = (el) => {
   };
   const drawCalc = () => {
     const m = METRICS[idx]; const metaShow = m.u === '%' ? m.m * 100 : m.m;
+    const src = m.c === 'fin' ? 'Gitman y Zutter (2016); Marr (2012)' : /OEE/.test(m.n) ? 'Nakajima (1988)' : /NPS/.test(m.n) ? 'Reichheld (2003)' : m.c === 'ti' ? 'Forsgren, Humble y Kim (2018); Marr (2012)' : 'Marr (2012)';
     $('#mCalc', el).innerHTML = `<h3>${m.n}</h3><span class="formula">${m.fx}</span>
       <div class="row">${m.i.map(([k, l, d]) => `<div><label>${l}</label><input type="number" data-k="${k}" value="${d}"></div>`).join('')}</div>
       <div class="row"><div><label>Meta ${m.u === '%' ? '(%)' : '(' + m.u + ')'}</label><input type="number" id="mMeta" value="${+metaShow.toFixed(4)}"></div>
       <div><label>Sentido</label><select id="mSent"><option value="up" ${m.s === 'up' ? 'selected' : ''}>Creciente (más es mejor)</option><option value="down" ${m.s === 'down' ? 'selected' : ''}>Decreciente (menos es mejor)</option></select></div>
       <div><label>Tolerancia amarillo (%)</label><input type="number" id="mTol" value="10"></div></div>
       <div class="result" id="mRes"></div>
-      <p class="small"><strong>Interpretación:</strong> ${m.d}</p>`;
+      <p class="small"><strong>Interpretación:</strong> ${m.d}</p><p class="cite">Fuente: ${src}.</p>`;
     compute();
   };
   const compute = () => {
@@ -469,7 +472,7 @@ function drawSens(b) {
   const v = { p: 18000, q: 9000, cv: 9500, cf: 52000000 };
   const names = { p: 'Precio unitario ($)', q: 'Volumen (unidades/mes)', cv: 'Costo variable unitario ($)', cf: 'Costos fijos mensuales ($)' };
   b.innerHTML = `<h2>Simulador de sensibilidad y escenarios</h2>
-  <p class="small muted">Caso: línea de café empacado de Café Andino. Mueve las variables y observa cómo cambia la utilidad operativa. El tornado muestra el impacto de una variación de ±10 % en cada variable.</p>
+  <p class="small muted">Caso: línea de café empacado de Nubalia. Mueve las variables y observa cómo cambia la utilidad operativa. El tornado muestra el impacto de una variación de ±10 % en cada variable.</p>
   <div class="grid g2"><div class="card" id="sIn"></div><div class="card" id="sOut"></div></div>
   <div class="card" style="margin-top:16px"><h3>Gráfico de tornado (±10 %)</h3><div id="sTor"></div></div>
   <div class="card" style="margin-top:16px"><h3>Escenarios</h3><div class="table-wrap" id="sEsc"></div></div>`;
@@ -515,7 +518,7 @@ function drawTeam(b) {
     b.innerHTML = `<h2>Índice compuesto de desempeño del equipo</h2>
     <p class="small muted">Cada indicador se normaliza como % de cumplimiento (tope 120 %) y se pondera. Edita la tabla con los indicadores de tu equipo.</p>
     <div class="table-wrap"><table><tr><th>Indicador</th><th>Peso</th><th>Meta</th><th>Real</th><th>Sentido</th><th>Cumpl.</th><th>Estado</th><th></th></tr>${rows}</table></div>
-    <div class="btns"><button class="btn ghost sm" id="tAdd">+ Indicador</button><button class="btn ghost sm" id="tImp">✨ Importar desde mis KPI (último valor automático)</button><button class="btn ghost sm" id="tEq">⚖️ Repartir pesos por igual</button></div>
+    <div class="btns"><button class="btn ghost sm" id="tAdd">+ Indicador</button><button class="btn ghost sm" id="tImp">Importar desde mis KPI (último valor automático)</button><button class="btn ghost sm" id="tEq">⚖️ Repartir pesos por igual</button></div>
     <div class="result flex-between"><div><div class="small muted">Índice del equipo</div><div class="kpi-big">${pct(idx, 1)}</div></div><div>${semHTML(idx >= 1 ? { c: 'g', t: 'En meta' } : idx >= .9 ? { c: 'y', t: 'Alerta' } : { c: 'r', t: 'Crítico' })}<div class="small ${wsum === 100 ? 'muted' : ''}" style="color:${wsum === 100 ? '' : 'var(--bad)'}">Suma de pesos: ${wsum} ${wsum === 100 ? '✔' : '(debería ser 100)'}</div></div></div>
     <div class="callout small"><strong>Reflexión</strong>¿El índice esconde un indicador en rojo detrás de otros en verde? Los índices resumen, pero la conversación debe revisar cada componente. Incluye al menos un indicador de salud del equipo (clima, 1:1, rotación).</div>`;
   };
