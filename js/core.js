@@ -84,6 +84,7 @@ function renderQuiz(container, quizId, questions, opts = {}) {
       const best = Math.max(Store.get('quiz_' + quizId, 0), score); Store.set('quiz_' + quizId, best);
       const pass = score >= (opts.pass ?? 0.7);
       if (pass && opts.progressId) Progress.mark(opts.progressId);
+      if (pass && window.Learn) Learn.celebrate(); else if (!pass) document.dispatchEvent(new CustomEvent('learn-wrong'));
       container.querySelector('.score-holder').innerHTML = `<div class="score-box">Resultado: <strong>${ok}/${questions.length}</strong> (${Math.round(score * 100)} %) · ${pass ? '✅ ¡Aprobado! Revisa las explicaciones para afianzar.' : '🔁 Te recomendamos repasar la lectura y reintentar (mínimo 70 %).'}</div>`;
       if (opts.onGrade) opts.onGrade(score, ok);
       container.querySelector('.score-holder').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -123,7 +124,7 @@ function renderSorter(container, cfg) {
           container.dispatchEvent(new CustomEvent('activity-done', { bubbles: true }));
         }
       } else {
-        errors++; const id = sel; draw();
+        errors++; const id = sel; draw(); document.dispatchEvent(new CustomEvent('learn-wrong'));
         const c = container.querySelector(`.chip[data-id="${id}"]`); if (c) { c.classList.add('no', 'sel'); }
         sel = id;
         container.querySelector('.sorter-msg').innerHTML = `<div class="callout red"><strong>Revisa</strong>“${it.t}” no pertenece a esa categoría. Piensa de nuevo en la definición.</div>`;
