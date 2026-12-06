@@ -37,5 +37,3 @@ Edita el archivo directamente en GitHub (ícono del lápiz) y haz *commit*; la p
 python3 -m http.server 8000
 # abrir http://localhost:8000
 ```
-# indicadores-gestion
-Laboratorio interactivo de indicadores de gestión (OKR, KPI, CFR) para el sector privado
