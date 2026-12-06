@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indicadores de Gestión · Laboratorio de práctica (sector privado)</title>
+<meta name="description" content="Plataforma interactiva para aprender a formular indicadores de gestión, OKR y KPI para el sector privado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314213d'/><path d='M7 23l6-7 5 4 7-10' stroke='%23f2b134' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+  <a href="#/inicio" class="brand">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14213d"/><path d="M7 23l6-7 5 4 7-10" stroke="#f2b134" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span><strong>Indicadores de Gestión</strong><small>Laboratorio · sector privado</small></span>
+  </a>
+  <div class="progress-pill" title="Avance general">
+    <div class="bar"><span id="globalBar"></span></div>
+    <span id="globalPct">0%</span>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Navegación del curso">
+    <div class="nav-group">Inicio</div>
+    <a href="#/inicio" data-route="inicio">🏁 Bienvenida y ruta</a>
+    <div class="nav-group">Módulos</div>
+    <a href="#/m1" data-route="m1"><b>1</b> Naturaleza de los indicadores</a>
+    <a href="#/m2" data-route="m2"><b>2</b> ¿Qué son las OKR?</a>
+    <a href="#/m3" data-route="m3"><b>3</b> ¿Qué se mide y para qué?</a>
+    <a href="#/m4" data-route="m4"><b>4</b> Conociendo los KPI</a>
+    <a href="#/m5" data-route="m5"><b>5</b> Calcular lo que importa</a>
+    <a href="#/m6" data-route="m6"><b>6</b> Contexto relacional</a>
+    <a href="#/m7" data-route="m7"><b>7</b> Medir para liderar</a>
+    <div class="nav-group">Laboratorio</div>
+    <a href="#/disenador" data-route="disenador">🧪 Diseñador de KPI</a>
+    <a href="#/tablero" data-route="tablero">📊 Tablero automático</a>
+    <a href="#/taller" data-route="taller">☕ Taller integrador</a>
+    <a href="#/portafolio" data-route="portafolio">📁 Mi portafolio</a>
+    <a href="#/evaluacion" data-route="evaluacion">🎓 Evaluación final</a>
+    <div class="nav-group">Consulta</div>
+    <a href="#/biblioteca" data-route="biblioteca">📚 Literatura base</a>
+    <a href="#/glosario" data-route="glosario">🔤 Glosario</a>
+    <a href="#/docente" data-route="docente">🧭 Guía docente</a>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/core.js"></script>
+<script src="js/content.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/lab.js"></script>
+<script src="js/auto.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
