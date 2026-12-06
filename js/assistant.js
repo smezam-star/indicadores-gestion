@@ -45,10 +45,10 @@ const Asistente = (() => {
   el.innerHTML = `
     <button class="asst-fab ping" id="asstFab" aria-label="Abrir asistente virtual" title="Asistente virtual">${AVATAR}<span class="dot"></span></button>
     <div class="asst-panel" id="asstPanel" role="dialog" aria-label="Asistente virtual">
-      <div class="asst-head">${AVATAR}<div><strong>Indi · Asistente de PULSO</strong><small>Te guío por el curso y sus herramientas</small></div><button id="asstClose" aria-label="Cerrar">✕</button></div>
+      <div class="asst-head">${AVATAR}<div><strong>Indi · Asistente de PULSO</strong><small>Respondo con el curso y Wikipedia, siempre con fuente</small></div><button id="asstClose" aria-label="Cerrar">✕</button></div>
       <div class="asst-body" id="asstBody" aria-live="polite"></div>
       <div class="asst-chips" id="asstChips"></div>
-      <form class="asst-form" id="asstForm"><input type="text" id="asstIn" placeholder="Pregúntame: ¿qué es un KPI?, ir al taller…" autocomplete="off"><button>Enviar</button></form>
+      <form class="asst-form" id="asstForm"><input type="text" id="asstIn" placeholder="Pregunta lo que quieras del curso…" autocomplete="off"><button>Enviar</button></form>
     </div>`;
   document.body.append(...el.children);
   const $b = (s) => document.getElementById(s);
@@ -76,23 +76,50 @@ const Asistente = (() => {
   }
   function contextMsg() { const h = help(); return `Estás en <b>${h.t}</b>. ${h.d}<ul>${h.s.map(x => `<li>${x}</li>`).join('')}</ul>`; }
   function chips() {
-    $b('asstChips').innerHTML = [['ctx', '¿Qué hago aquí?'], ['next', 'Siguiente paso'], ['prog', 'Mi avance'], ['tour', 'Recorrido guiado'], ['kpi', 'Crear un KPI'], ['term', '¿Qué es un KPI?']].map(([k, l]) => `<button data-a="${k}">${l}</button>`).join('');
+    $b('asstChips').innerHTML = [['ctx', '¿Qué hago aquí?'], ['next', 'Siguiente paso'], ['prog', 'Mi avance'], ['tour', 'Recorrido guiado'], ['kpi', 'Crear un KPI'], ['term', '¿Qué es un KPI?'], ['web', '¿Cómo respondo?']].map(([k, l]) => `<button data-a="${k}">${l}</button>`).join('');
   }
-  function answer(q) {
+  /* Respuesta fundamentada: navegación → curso (búsqueda local) → Wikipedia (extracto literal) → "no tengo información verificada" */
+  const NAV_VERB = /^(ir|ll[eé]vame|abre|abrir|mu[eé]strame|quiero ir|navegar|ve a|vamos a)\b/;
+  let lastQ = '';
+  function courseLink(d) { return d.kind === 'curso' ? `<a href="#/${d.mod}" data-step-go="${d.mod}:${d.step}">Abrir ${esc(d.title)} →</a>` : d.href ? `<a href="${d.href}">Ver ${esc(d.kind === 'glos' ? 'glosario' : 'más')} →</a>` : ''; }
+  function courseAnswer(r) {
+    const d = r.d;
+    const label = d.kind === 'glos' ? 'Glosario del curso' : d.kind === 'act' ? 'Guía de actividades' : `Del curso · ${esc(d.title)}`;
+    return `<div class="src-badge course">📘 ${label}</div><blockquote class="asst-quote">${esc(Know.cut(d.text))}</blockquote>${d.src ? `<div class="asst-src">Fuente: ${esc(d.src)}</div>` : ''}${courseLink(d)}`;
+  }
+  async function webAnswer(q, prefix = '') {
+    const w = await Know.wiki(q);
+    if (!w) return say(prefix + 'No encontré en Wikipedia un artículo que corresponda claramente a tu pregunta, así que prefiero no responder algo que no pueda verificar. Prueba con otras palabras clave o revisa la <a href="#/biblioteca">literatura base</a>.');
+    if (w.error) return say(prefix + 'No pude conectarme a la web en este momento (¿estás sin conexión?). Puedo responderte solo con el contenido del curso.');
+    return say(`${prefix}<div class="src-badge web">🌐 Wikipedia (español) · consulta en vivo</div><blockquote class="asst-quote">${esc(Know.cut(w.extract, 420))}</blockquote><div class="asst-src">Fuente: <a href="${w.url}" target="_blank" rel="noopener">${esc(w.title)}</a> — Wikipedia, licencia CC BY-SA. Es un extracto literal: contrástalo con la literatura del curso.</div>`, 'bot', 200);
+  }
+  async function answer(q) {
     const t = q.toLowerCase().trim();
     if (!t) return;
-    if (/hola|buen(os|as)/.test(t) && t.length < 25) return say('¡Hola! 👋 Soy Indi. Puedo explicarte la página en la que estás, recomendarte el siguiente paso, llevarte a una herramienta o definir un término.');
+    lastQ = q;
+    if (/^(hola|buen(os|as)( d[ií]as| tardes| noches)?)\b/.test(t) && t.length < 25) return say('¡Hola! Soy Indi. Puedo explicarte la página en la que estás, recomendarte el siguiente paso, llevarte a una herramienta o buscar respuestas en el curso y en la web, siempre con su fuente.');
     if (/avance|progreso|c[oó]mo voy|qu[eé] me falta/.test(t)) return say(progressMsg());
-    if (/siguiente|qu[eé] sigue|por d[oó]nde (empiezo|sigo)|empezar/.test(t)) { const n = nextStep(); return say(n ? `Te recomiendo ${n.txt}. <a href="${n.href}">Ir ahora →</a>` : progressMsg()); }
-    if (/recorrido|tour|gu[ií]a(me)?|c[oó]mo funciona/.test(t)) { tour(); return say('Iniciemos el recorrido guiado 👇'); }
-    if (/aqu[ií]|esta p[aá]gina|qu[eé] hago/.test(t)) return say(contextMsg());
-    // definiciones del glosario
-    const W = 'a-z0-9áéíóúñü'; const term = GLOSARIO.find(([k]) => k.toLowerCase().split(/\s*\/\s*/).some(x => { x = x.replace(/[()]/g, '').trim(); return x.length > 1 && new RegExp(`(^|[^${W}])${x.replace(/[.*+?^${}|[\]\\]/g, '\\$&')}([^${W}]|$)`).test(t); }));
+    if (/siguiente paso|qu[eé] sigue|por d[oó]nde (empiezo|sigo)/.test(t)) { const n = nextStep(); return say(n ? `Te recomiendo ${n.txt}. <a href="${n.href}">Ir ahora →</a>` : progressMsg()); }
+    if (/recorrido|tour/.test(t)) { tour(); return say('Iniciemos el recorrido guiado.'); }
+    if (/qu[eé] hago aqu[ií]|esta p[aá]gina/.test(t)) return say(contextMsg());
     const intent = INTENTS.find(([re]) => re.test(t));
-    if (/qu[eé] (es|son|significa)|define|definici[oó]n|explica/.test(t) && term) return say(`<b>${term[0]}</b>: ${term[1]}${intent ? `<br>Se trabaja en ${intent[2]}: <a href="#/${intent[1]}">ver</a>.` : ''}`);
-    if (intent) return say(`Te llevo ${intent[2].startsWith('el ') ? 'al ' + intent[2].slice(3) : 'a ' + intent[2]}. <a href="#/${intent[1]}">Abrir →</a>${term ? `<br><small><b>${term[0]}</b>: ${term[1]}</small>` : ''}`);
-    if (term) return say(`<b>${term[0]}</b>: ${term[1]}`);
-    return say('No estoy segura de haber entendido 🤔. Prueba con: “¿qué es OTIF?”, “quiero crear un KPI”, “ir al taller”, “¿cómo voy?” o “recorrido guiado”. También tienes el <a href="#/glosario">glosario</a> completo.');
+    if (intent && (NAV_VERB.test(t) || t.split(/\s+/).length <= 2)) return say(`Te llevo ${intent[2].startsWith('el ') ? 'al ' + intent[2].slice(3) : 'a ' + intent[2]}. <a href="#/${intent[1]}">Abrir →</a>`);
+    if (/^(busca|buscar|en la web|wikipedia)\b/.test(t)) return webAnswer(q.replace(/^(busca(r)?( en la web| en wikipedia)?|en la web|wikipedia)\s*:?/i, ''));
+    const res = Know.search(q, 3);
+    const best = res[0];
+    if (best && best.s > 2.2 && best.cover >= .5) {
+      const more = res.slice(1).filter(r => r.s > best.s * .7 && r.d.kind === 'curso');
+      await say(courseAnswer(best) + (more.length ? `<div class="asst-more">También relacionado: ${more.map(r => courseLink(r.d)).join(' · ')}</div>` : ''));
+      showWebChip(); return;
+    }
+    // Sin respaldo suficiente en el curso: consulta la web
+    await say('<span class="small muted">No encontré esto en el curso. Consulto Wikipedia…</span>', 'bot', 150);
+    return webAnswer(q);
+  }
+  function showWebChip() {
+    const c = document.createElement('div'); c.className = 'asst-msg bot'; c.innerHTML = `<button class="asst-webbtn">🌐 Ampliar con Wikipedia</button>`;
+    c.querySelector('button').onclick = () => { c.remove(); say('Ampliar con Wikipedia', 'me'); webAnswer(lastQ); };
+    body.appendChild(c); body.scrollTop = body.scrollHeight;
   }
 
   /* ---- Recorrido guiado ---- */
@@ -164,8 +191,9 @@ const Asistente = (() => {
     if (a === 'tour') { say('¡Vamos! 👇'); setTimeout(tour, 600); }
     if (a === 'kpi') say('Para crear un KPI: 1) elige una plantilla o empieza de cero, 2) vincúlalo a un objetivo y factor crítico, 3) define fórmula, línea base, meta y umbrales, 4) guárdalo. <a href="#/disenador">Abrir el Diseñador →</a>');
     if (a === 'term') answer('qué es un KPI');
+    if (a === 'web') say('Busco primero en las lecturas, el glosario y las guías del curso y te muestro el fragmento exacto con su fuente y un enlace al paso. Si el curso no lo cubre, consulto Wikipedia en español y te muestro un extracto literal con su enlace. No redacto respuestas propias: si no encuentro una fuente pertinente, te lo digo.');
   };
-  body.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a && window.innerWidth < 700) toggle(false); });
+  body.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (!a) return; if (a.dataset.stepGo) { const [m, st] = a.dataset.stepGo.split(':'); Store.set('step_' + m, +st); if ((location.hash.replace(/^#\/?/, '').split('/')[0]) === m) { e.preventDefault(); window.route(); } } if (window.innerWidth < 700) toggle(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (tstep >= 0) endTour(); else if (open) toggle(false); } });
   window.addEventListener('hashchange', onRoute);
   window.addEventListener('resize', () => { if (tstep >= 0) showStep(); });
