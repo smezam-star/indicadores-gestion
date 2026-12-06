@@ -58,7 +58,8 @@ const Know = (() => {
   }
   async function academic(q) {
     const qt = toks(q); if (!qt.length) return null;
-    const terms = qt.join(' ');
+    // la búsqueda se envía con las palabras completas (sin recortar), solo sin signos ni palabras vacías
+    const terms = q.toLowerCase().replace(/[¿?¡!.,;:()"']/g, ' ').split(/\s+/).filter(w => w.length > 1 && !STOP.has(norm(w))).join(' ') || q;
     const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 9000);
     try {
       const url = 'https://api.openalex.org/works?search=' + encodeURIComponent(terms) +
