@@ -45,7 +45,7 @@ const Asistente = (() => {
   el.innerHTML = `
     <button class="asst-fab ping" id="asstFab" aria-label="Abrir asistente virtual" title="Asistente virtual">${AVATAR}<span class="dot"></span></button>
     <div class="asst-panel" id="asstPanel" role="dialog" aria-label="Asistente virtual">
-      <div class="asst-head">${AVATAR}<div><strong>Indi · Asistente de PULSO</strong><small>Respondo con el curso y Wikipedia, siempre con fuente</small></div><button id="asstClose" aria-label="Cerrar">✕</button></div>
+      <div class="asst-head">${AVATAR}<div><strong>Indi · Asistente de PULSO</strong><small>Respondo con el curso y fuentes académicas, siempre citadas</small></div><button id="asstClose" aria-label="Cerrar">✕</button></div>
       <div class="asst-body" id="asstBody" aria-live="polite"></div>
       <div class="asst-chips" id="asstChips"></div>
       <form class="asst-form" id="asstForm"><input type="text" id="asstIn" placeholder="Pregunta lo que quieras del curso…" autocomplete="off"><button>Enviar</button></form>
@@ -78,33 +78,39 @@ const Asistente = (() => {
   function chips() {
     $b('asstChips').innerHTML = [['ctx', '¿Qué hago aquí?'], ['next', 'Siguiente paso'], ['prog', 'Mi avance'], ['tour', 'Recorrido guiado'], ['kpi', 'Crear un KPI'], ['term', '¿Qué es un KPI?'], ['web', '¿Cómo respondo?']].map(([k, l]) => `<button data-a="${k}">${l}</button>`).join('');
   }
-  /* Respuesta fundamentada: navegación → curso (búsqueda local) → Wikipedia (extracto literal) → "no tengo información verificada" */
+  /* Respuesta fundamentada: navegación → curso y bibliografía (búsqueda local) → artículos revisados por pares con DOI (resumen literal) → "no tengo información verificada" */
   const NAV_VERB = /^(ir|ll[eé]vame|abre|abrir|mu[eé]strame|quiero ir|navegar|ve a|vamos a)\b/;
   let lastQ = '';
   function courseLink(d) { return d.kind === 'curso' ? `<a href="#/${d.mod}" data-step-go="${d.mod}:${d.step}">Abrir ${esc(d.title)} →</a>` : d.href ? `<a href="${d.href}">Ver ${esc(d.kind === 'glos' ? 'glosario' : 'más')} →</a>` : ''; }
   function courseAnswer(r) {
     const d = r.d;
+    if (d.kind === 'bib') return `<div class="src-badge course">📚 Bibliografía del curso · ${esc(d.title)}</div><blockquote class="asst-quote">${esc(d.why)}</blockquote><div class="asst-src">Referencia: ${esc(d.ref)}${d.url ? ` <a href="${d.url}" target="_blank" rel="noopener">Abrir fuente original ↗</a>` : ''}</div><a href="#/biblioteca">Ver literatura base →</a>`;
     const label = d.kind === 'glos' ? 'Glosario del curso' : d.kind === 'act' ? 'Guía de actividades' : `Del curso · ${esc(d.title)}`;
     return `<div class="src-badge course">📘 ${label}</div><blockquote class="asst-quote">${esc(Know.cut(d.text))}</blockquote>${d.src ? `<div class="asst-src">Fuente: ${esc(d.src)}</div>` : ''}${courseLink(d)}`;
   }
   async function webAnswer(q, prefix = '') {
-    const w = await Know.wiki(q);
-    if (!w) return say(prefix + 'No encontré en Wikipedia un artículo que corresponda claramente a tu pregunta, así que prefiero no responder algo que no pueda verificar. Prueba con otras palabras clave o revisa la <a href="#/biblioteca">literatura base</a>.');
-    if (w.error) return say(prefix + 'No pude conectarme a la web en este momento (¿estás sin conexión?). Puedo responderte solo con el contenido del curso.');
-    return say(`${prefix}<div class="src-badge web">🌐 Wikipedia (español) · consulta en vivo</div><blockquote class="asst-quote">${esc(Know.cut(w.extract, 420))}</blockquote><div class="asst-src">Fuente: <a href="${w.url}" target="_blank" rel="noopener">${esc(w.title)}</a> — Wikipedia, licencia CC BY-SA. Es un extracto literal: contrástalo con la literatura del curso.</div>`, 'bot', 200);
+    const r = await Know.academic(q);
+    if (!r) return say(prefix + 'No encontré un artículo académico publicado que trate claramente tu pregunta, así que prefiero no responder algo que no pueda verificar. Prueba con otras palabras clave (también en inglés) o revisa la <a href="#/biblioteca">literatura base</a>.');
+    if (r.error) return say(prefix + 'No pude conectarme a la base académica en este momento (¿estás sin conexión?). Puedo responderte solo con el contenido y la bibliografía del curso.');
+    const m = r.main;
+    const cite = (x) => `${esc(x.authors || 'Autores no indicados')} (${x.year}). ${esc(x.title)}. <em>${esc(x.journal)}</em>. <a href="${x.doi}" target="_blank" rel="noopener">${esc(x.doi.replace('https://doi.org/', 'doi:'))}</a>`;
+    return say(`${prefix}<div class="src-badge web">🎓 Artículo académico publicado · consulta en vivo</div>` +
+      `<div class="asst-src">${cite(m)} · citado ${m.cites} veces</div>` +
+      (m.abstract ? `<blockquote class="asst-quote">${esc(Know.cut(m.abstract, 480))}</blockquote><div class="asst-src">Resumen publicado por los autores (texto literal, puede estar en inglés). Lee el artículo completo en la fuente antes de citarlo.</div>` : '') +
+      (r.more.length ? `<div class="asst-more">Otras publicaciones: ${r.more.map(x => `<a href="${x.doi}" target="_blank" rel="noopener">${esc(x.title)} (${x.year})</a>`).join(' · ')}</div>` : ''), 'bot', 200);
   }
   async function answer(q) {
     const t = q.toLowerCase().trim();
     if (!t) return;
     lastQ = q;
-    if (/^(hola|buen(os|as)( d[ií]as| tardes| noches)?)\b/.test(t) && t.length < 25) return say('¡Hola! Soy Indi. Puedo explicarte la página en la que estás, recomendarte el siguiente paso, llevarte a una herramienta o buscar respuestas en el curso y en la web, siempre con su fuente.');
+    if (/^(hola|buen(os|as)( d[ií]as| tardes| noches)?)\b/.test(t) && t.length < 25) return say('¡Hola! Soy Indi. Puedo explicarte la página en la que estás, recomendarte el siguiente paso, llevarte a una herramienta o buscar respuestas en el curso y en literatura académica publicada, siempre con su fuente.');
     if (/avance|progreso|c[oó]mo voy|qu[eé] me falta/.test(t)) return say(progressMsg());
     if (/siguiente paso|qu[eé] sigue|por d[oó]nde (empiezo|sigo)/.test(t)) { const n = nextStep(); return say(n ? `Te recomiendo ${n.txt}. <a href="${n.href}">Ir ahora →</a>` : progressMsg()); }
     if (/recorrido|tour/.test(t)) { tour(); return say('Iniciemos el recorrido guiado.'); }
     if (/qu[eé] hago aqu[ií]|esta p[aá]gina/.test(t)) return say(contextMsg());
     const intent = INTENTS.find(([re]) => re.test(t));
     if (intent && (NAV_VERB.test(t) || t.split(/\s+/).length <= 2)) return say(`Te llevo ${intent[2].startsWith('el ') ? 'al ' + intent[2].slice(3) : 'a ' + intent[2]}. <a href="#/${intent[1]}">Abrir →</a>`);
-    if (/^(busca|buscar|en la web|wikipedia)\b/.test(t)) return webAnswer(q.replace(/^(busca(r)?( en la web| en wikipedia)?|en la web|wikipedia)\s*:?/i, ''));
+    if (/^(busca|buscar|en la web|art[ií]culos?)\b/.test(t)) return webAnswer(q.replace(/^(busca(r)?( en la web| art[ií]culos?( sobre)?)?|en la web|art[ií]culos?( sobre)?)\s*:?/i, ''));
     const res = Know.search(q, 3);
     const best = res[0];
     if (best && best.s > 2.2 && best.cover >= .5) {
@@ -113,12 +119,12 @@ const Asistente = (() => {
       showWebChip(); return;
     }
     // Sin respaldo suficiente en el curso: consulta la web
-    await say('<span class="small muted">No encontré esto en el curso. Consulto Wikipedia…</span>', 'bot', 150);
+    await say('<span class="small muted">No encontré esto en el curso. Busco en la literatura académica publicada…</span>', 'bot', 150);
     return webAnswer(q);
   }
   function showWebChip() {
-    const c = document.createElement('div'); c.className = 'asst-msg bot'; c.innerHTML = `<button class="asst-webbtn">🌐 Ampliar con Wikipedia</button>`;
-    c.querySelector('button').onclick = () => { c.remove(); say('Ampliar con Wikipedia', 'me'); webAnswer(lastQ); };
+    const c = document.createElement('div'); c.className = 'asst-msg bot'; c.innerHTML = `<button class="asst-webbtn">🎓 Ampliar con artículos académicos</button>`;
+    c.querySelector('button').onclick = () => { c.remove(); say('Ampliar con artículos académicos', 'me'); webAnswer(lastQ); };
     body.appendChild(c); body.scrollTop = body.scrollHeight;
   }
 
@@ -191,7 +197,7 @@ const Asistente = (() => {
     if (a === 'tour') { say('¡Vamos! 👇'); setTimeout(tour, 600); }
     if (a === 'kpi') say('Para crear un KPI: 1) elige una plantilla o empieza de cero, 2) vincúlalo a un objetivo y factor crítico, 3) define fórmula, línea base, meta y umbrales, 4) guárdalo. <a href="#/disenador">Abrir el Diseñador →</a>');
     if (a === 'term') answer('qué es un KPI');
-    if (a === 'web') say('Busco primero en las lecturas, el glosario y las guías del curso y te muestro el fragmento exacto con su fuente y un enlace al paso. Si el curso no lo cubre, consulto Wikipedia en español y te muestro un extracto literal con su enlace. No redacto respuestas propias: si no encuentro una fuente pertinente, te lo digo.');
+    if (a === 'web') say('Busco primero en las lecturas, el glosario y las guías del curso y te muestro el fragmento exacto con su fuente y un enlace al paso. También busco en la bibliografía oficial del curso. Si nada de eso lo cubre, consulto artículos académicos publicados y revisados por pares (con DOI, revista y año) y te muestro su resumen literal con el enlace a la fuente. No uso Wikipedia ni blogs. No redacto respuestas propias: si no encuentro una fuente pertinente, te lo digo.');
   };
   body.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (!a) return; if (a.dataset.stepGo) { const [m, st] = a.dataset.stepGo.split(':'); Store.set('step_' + m, +st); if ((location.hash.replace(/^#\/?/, '').split('/')[0]) === m) { e.preventDefault(); window.route(); } } if (window.innerWidth < 700) toggle(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (tstep >= 0) endTour(); else if (open) toggle(false); } });
