@@ -7,7 +7,7 @@ const FX = (() => {
   let W = 0, H = 0, dpr = 1, nodes = [], raf = 0, running = true;
   const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false };
   const par = { x: 0, y: 0, tx: 0, ty: 0 };
-  const NAVY = [92, 200, 255], GOLD = [176, 108, 255], STEEL = [47, 224, 245];
+  const NAVY = [13, 45, 117], GOLD = [10, 159, 192], STEEL = [112, 72, 232];
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -59,7 +59,7 @@ const FX = (() => {
     }
     if (mouse.active) {
       const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, R);
-      g.addColorStop(0, 'rgba(47,224,245,.12)'); g.addColorStop(1, 'rgba(47,224,245,0)');
+      g.addColorStop(0, 'rgba(10,159,192,.10)'); g.addColorStop(1, 'rgba(10,159,192,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(mouse.x, mouse.y, R, 0, Math.PI * 2); ctx.fill();
     }
     raf = requestAnimationFrame(frame);
