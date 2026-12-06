@@ -1,0 +1,171 @@
+/* ===== Asistente virtual flotante "Ana" ===== */
+const Asistente = (() => {
+  const AVATAR = `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#13315c" stroke="#b8912f" stroke-width="2"/><circle cx="24" cy="19" r="8" fill="#f3f5f8"/><path d="M10 40c2.5-7 8-10.5 14-10.5S35.5 33 38 40" fill="#f3f5f8"/><path d="M15 34l5-4 4 3 7-6" stroke="#b8912f" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="18.5" r="1.1" fill="#0b1f3a"/><circle cx="27" cy="18.5" r="1.1" fill="#0b1f3a"/><path d="M21 22c1.8 1.4 4.2 1.4 6 0" stroke="#0b1f3a" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>`;
+
+  const HELP = {
+    inicio: { t: 'la página de inicio', d: 'Aquí ves el propósito del curso, los resultados de aprendizaje y la ruta de 7 módulos.', s: ['Empieza por el <a href="#/m1">Módulo 1</a> si es tu primera vez.', 'Las etiquetas 0/3, 1/3… muestran tu avance en cada módulo.', 'La barra dorada de arriba resume tu progreso total.'] },
+    m1: { t: 'el Módulo 1 · Naturaleza de los indicadores', d: 'Aprendes qué es un indicador, de dónde viene la medición (Taylor → Industria 4.0) y la diferencia entre eficacia, eficiencia y efectividad.', s: ['Lee la pestaña <b>Lectura</b> y márcala como completada.', 'En <b>Práctica</b> explora la línea de tiempo y usa la calculadora E/E/E.', 'Cierra con la <b>Autoevaluación</b> (mínimo 70 %).'] },
+    m2: { t: 'el Módulo 2 · OKR', d: 'Objetivo cualitativo + 2 a 5 resultados clave medibles, con valor inicial, objetivo y fecha.', s: ['En <b>Práctica</b>, clasifica objetivos, KR y tareas.', 'Usa el constructor: revisa en vivo la redacción y calcula el avance.', 'Guarda tu OKR en el portafolio: la pide el taller.'] },
+    m3: { t: 'el Módulo 3 · ¿Qué se mide y para qué?', d: 'Propósitos de la medición (Behn), factores críticos de éxito y las CFR: conversaciones, feedback y reconocimiento.', s: ['Prueba el planificador de conversaciones CFR e imprime la agenda.', 'Completa el árbol de alineación empresa → área → equipo.'] },
+    m4: { t: 'el Módulo 4 · KPI', d: 'Tipos de Parmenter (KRI, RI, PI, KPI), adelantados vs. rezagados, criterios SMART y CREMA, y la ficha técnica.', s: ['Haz los clasificadores y el ejercicio “detecta el error”.', 'Luego ve al <a href="#/disenador">Diseñador de KPI</a> para crear tu primera ficha.'] },
+    m5: { t: 'el Módulo 5 · Calcular lo que importa', d: 'Calculadora de 28 métricas financieras, operativas, comerciales, de marketing y TI, con semáforo.', s: ['Elige una familia arriba y una métrica a la izquierda.', 'Cambia los valores de ejemplo por los de tu empresa y define la meta.'] },
+    m6: { t: 'el Módulo 6 · Contexto relacional', d: 'Ley de Goodhart, indicadores pareados y feedback basado en datos (modelo SCI).', s: ['En el cazador de efectos perversos, piensa antes de abrir la respuesta.', 'Redacta un feedback SCI: el sistema te avisa si usas juicios sobre la persona.'] },
+    m7: { t: 'el Módulo 7 · Medir para liderar', d: 'Ruido vs. señal (carta XmR), sensibilidad y escenarios, mapa estratégico e índice de equipo.', s: ['Prueba los casos de ejemplo de la carta XmR.', 'Mueve los controles del simulador y mira el gráfico de tornado.', 'El índice de equipo puede importar tus KPI con su último valor.'] },
+    disenador: { t: 'el Diseñador de KPI', d: 'Construyes un indicador en 7 pasos y obtienes su ficha técnica, evaluada con SMART y CREMA.', s: ['Puedes partir de una <b>plantilla</b>: elige una y ajústala.', 'El autocompletado sugiere código, umbrales y el indicador pareado.', 'En el paso 7 pega datos (incluso desde Excel) y guarda en tu portafolio.'] },
+    tablero: { t: 'el Tablero automático', d: 'Se arma solo con tus KPI guardados y genera semáforos, tendencias y alertas.', s: ['Si aún no tienes KPI, pulsa “Generar KPI de demostración”.', 'Abre “Editar mediciones” en cada tarjeta para actualizar datos.', 'Lee las alertas: te dicen si la meta es alcanzable con el proceso actual.'] },
+    taller: { t: 'el Taller integrador', d: 'Aplicas todo al caso Café Andino S.A.S. y recibes una calificación estimada en tiempo real.', s: ['Sigue los 6 pasos en orden.', 'Pulsa “Verificar entregables” para ver qué te falta.', 'La tabla de resultado te da sugerencias para subir la nota.'] },
+    portafolio: { t: 'tu Portafolio', d: 'Reúne tus KPI, OKR, mapa, notas del taller y resultados.', s: ['Escribe tu nombre e imprime el informe en PDF para entregarlo.', 'Exporta un respaldo JSON si vas a cambiar de computador.'] },
+    evaluacion: { t: 'la Evaluación final', d: '15 preguntas al azar de todos los módulos; apruebas con 70 % y obtienes una constancia.', s: ['Escribe tu nombre completo antes de calificar.', 'Puedes reintentar: se guarda tu mejor resultado.'] },
+    biblioteca: { t: 'la Literatura base', d: 'Referencias en APA con una nota de por qué leer cada una.', s: ['Las marcadas con ★ son lectura central.', 'Usa el buscador por autor o tema.'] },
+    glosario: { t: 'el Glosario', d: 'Definiciones breves de los términos del curso.', s: ['También puedes preguntarme un término aquí mismo, por ejemplo “¿qué es OTIF?”.'] },
+    docente: { t: 'la Guía docente', d: 'Secuencia sugerida de sesiones, rúbrica y cómo editar el contenido.', s: ['La rúbrica es la misma que usa la calificación automática del taller.'] },
+  };
+  const LABELS = { 'disenador': 'el Diseñador de KPI', 'taller': 'el Taller integrador', 'evaluacion': 'la Evaluación final' };
+  const INTENTS = [
+    [/okr|resultado(s)? clave|objetivos? y resultados/i, 'm2', 'el Módulo 2 (OKR)'],
+    [/ficha|dise[ñn]a(r)? (un )?kpi|crear (un )?(kpi|indicador)|plantilla/i, 'disenador', 'el Diseñador de KPI'],
+    [/tablero|dashboard|alerta|sem[aá]foro/i, 'tablero', 'el Tablero automático'],
+    [/taller|caf[eé] andino|caso/i, 'taller', 'el Taller integrador'],
+    [/evaluaci[oó]n final|examen|constancia|certificad/i, 'evaluacion', 'la Evaluación final'],
+    [/literatura|bibliograf|libro|autor|referencia|leer/i, 'biblioteca', 'la Literatura base'],
+    [/portafolio|exportar|respaldo|pdf|imprimir/i, 'portafolio', 'tu Portafolio'],
+    [/xmr|carta de control|ruido|se[ñn]al|variaci[oó]n|sensibilidad|escenario|tornado|mapa estrat|cuadro de mando|balanced|equipo/i, 'm7', 'el Módulo 7 (Medir para liderar)'],
+    [/goodhart|perverso|pareado|feedback|sci|retroaliment/i, 'm6', 'el Módulo 6 (Contexto relacional)'],
+    [/cfr|conversaci|reconocimiento|para qu[eé] se mide|factor(es)? cr[ií]tico/i, 'm3', 'el Módulo 3'],
+    [/calcul|m[eé]trica|margen|roe|roa|oee|otif|nps|cac|ltv|churn|liquidez|punto de equilibrio/i, 'm5', 'el Módulo 5 (calculadora de métricas)'],
+    [/kpi|kri|smart|crema|adelantado|rezagado|parmenter/i, 'm4', 'el Módulo 4 (KPI)'],
+    [/taylor|historia|eficacia|eficiencia|efectividad|naturaleza/i, 'm1', 'el Módulo 1'],
+    [/glosario|t[eé]rmino/i, 'glosario', 'el Glosario'],
+  ];
+  const STEP_NAMES = { lectura: 'la lectura', practica: 'la práctica', quiz: 'la autoevaluación' };
+
+  let open = false, lastRoute = null;
+  const seen = Store.get('asst_seen', {});
+  const el = document.createElement('div');
+  el.innerHTML = `
+    <button class="asst-fab ping" id="asstFab" aria-label="Abrir asistente virtual" title="Asistente virtual">${AVATAR}<span class="dot"></span></button>
+    <div class="asst-panel" id="asstPanel" role="dialog" aria-label="Asistente virtual">
+      <div class="asst-head">${AVATAR}<div><strong>Ana · Asistente del laboratorio</strong><small>Te guío por el curso y sus herramientas</small></div><button id="asstClose" aria-label="Cerrar">✕</button></div>
+      <div class="asst-body" id="asstBody" aria-live="polite"></div>
+      <div class="asst-chips" id="asstChips"></div>
+      <form class="asst-form" id="asstForm"><input type="text" id="asstIn" placeholder="Pregúntame: ¿qué es un KPI?, ir al taller…" autocomplete="off"><button>Enviar</button></form>
+    </div>`;
+  document.body.append(...el.children);
+  const $b = (s) => document.getElementById(s);
+  const body = $b('asstBody');
+
+  const route = () => (location.hash.replace(/^#\/?/, '') || 'inicio').split('/')[0];
+  const help = () => HELP[route()] || HELP.inicio;
+  const say = (html, who = 'bot', delay = 350) => new Promise(res => {
+    if (who === 'bot') {
+      const t = document.createElement('div'); t.className = 'asst-msg bot'; t.innerHTML = '<span class="asst-typing"><i></i><i></i><i></i></span>'; body.appendChild(t); body.scrollTop = body.scrollHeight;
+      setTimeout(() => { t.innerHTML = html; body.scrollTop = body.scrollHeight; res(); }, delay);
+    } else { const m = document.createElement('div'); m.className = 'asst-msg me'; m.textContent = html; body.appendChild(m); body.scrollTop = body.scrollHeight; res(); }
+  });
+  function nextStep() {
+    const p = Progress.get();
+    for (let i = 1; i <= 7; i++) for (const s of ['lectura', 'practica', 'quiz']) if (!p[`m${i}:${s}`]) return { href: `#/m${i}${s === 'lectura' ? '' : '/' + s}`, txt: `${STEP_NAMES[s]} del <b>Módulo ${i}</b> (${MODULES['m' + i].title})` };
+    for (const r of ['disenador', 'taller', 'evaluacion']) if (!p[r]) return { href: '#/' + r, txt: LABELS[r] };
+    return null;
+  }
+  function progressMsg() {
+    const p = Progress.get(); const ids = Progress.items(); const done = ids.filter(i => p[i]).length;
+    const kpis = Store.get('kpis', []).length, okrs = Store.get('okrs', []).length;
+    const n = nextStep();
+    return `Llevas <b>${done} de ${ids.length}</b> actividades (${Math.round(done / ids.length * 100)} %). Tienes <b>${kpis}</b> KPI y <b>${okrs}</b> OKR guardados.<br>${n ? `👉 Te sugiero continuar con ${n.txt}: <a href="${n.href}">ir ahora</a>.` : '🎉 ¡Completaste todo el laboratorio! Imprime tu <a href="#/portafolio">portafolio</a> para entregarlo.'}`;
+  }
+  function contextMsg() { const h = help(); return `Estás en <b>${h.t}</b>. ${h.d}<ul>${h.s.map(x => `<li>${x}</li>`).join('')}</ul>`; }
+  function chips() {
+    $b('asstChips').innerHTML = [['ctx', '¿Qué hago aquí?'], ['next', 'Siguiente paso'], ['prog', 'Mi avance'], ['tour', 'Recorrido guiado'], ['kpi', 'Crear un KPI'], ['term', '¿Qué es un KPI?']].map(([k, l]) => `<button data-a="${k}">${l}</button>`).join('');
+  }
+  function answer(q) {
+    const t = q.toLowerCase().trim();
+    if (!t) return;
+    if (/hola|buen(os|as)/.test(t) && t.length < 25) return say('¡Hola! 👋 Soy Ana. Puedo explicarte la página en la que estás, recomendarte el siguiente paso, llevarte a una herramienta o definir un término.');
+    if (/avance|progreso|c[oó]mo voy|qu[eé] me falta/.test(t)) return say(progressMsg());
+    if (/siguiente|qu[eé] sigue|por d[oó]nde (empiezo|sigo)|empezar/.test(t)) { const n = nextStep(); return say(n ? `Te recomiendo ${n.txt}. <a href="${n.href}">Ir ahora →</a>` : progressMsg()); }
+    if (/recorrido|tour|gu[ií]a(me)?|c[oó]mo funciona/.test(t)) { tour(); return say('Iniciemos el recorrido guiado 👇'); }
+    if (/aqu[ií]|esta p[aá]gina|qu[eé] hago/.test(t)) return say(contextMsg());
+    // definiciones del glosario
+    const W = 'a-z0-9áéíóúñü'; const term = GLOSARIO.find(([k]) => k.toLowerCase().split(/\s*\/\s*/).some(x => { x = x.replace(/[()]/g, '').trim(); return x.length > 1 && new RegExp(`(^|[^${W}])${x.replace(/[.*+?^${}|[\]\\]/g, '\\$&')}([^${W}]|$)`).test(t); }));
+    const intent = INTENTS.find(([re]) => re.test(t));
+    if (/qu[eé] (es|son|significa)|define|definici[oó]n|explica/.test(t) && term) return say(`<b>${term[0]}</b>: ${term[1]}${intent ? `<br>Lo trabajamos en ${intent[2]}: <a href="#/${intent[1]}">ver</a>.` : ''}`);
+    if (intent) return say(`Te llevo ${intent[2].startsWith('el ') ? 'al ' + intent[2].slice(3) : 'a ' + intent[2]}. <a href="#/${intent[1]}">Abrir →</a>${term ? `<br><small><b>${term[0]}</b>: ${term[1]}</small>` : ''}`);
+    if (term) return say(`<b>${term[0]}</b>: ${term[1]}`);
+    return say('No estoy segura de haber entendido 🤔. Prueba con: “¿qué es OTIF?”, “quiero crear un KPI”, “ir al taller”, “¿cómo voy?” o “recorrido guiado”. También tienes el <a href="#/glosario">glosario</a> completo.');
+  }
+
+  /* ---- Recorrido guiado ---- */
+  const TOUR = [
+    { sel: '.sidebar', txt: 'Este es el <b>menú del curso</b>: 7 módulos, el laboratorio (diseñador, tablero, taller, portafolio, evaluación) y material de consulta. El ✓ verde marca lo completado.' },
+    { sel: '.progress-pill', txt: 'Tu <b>avance general</b>. Sube automáticamente al completar lecturas, prácticas y autoevaluaciones.' },
+    { sel: '.hero, .mod-head, main h1', txt: 'Cada página empieza con su propósito. En los módulos verás tres pestañas: <b>Lectura, Práctica y Autoevaluación</b>.' },
+    { sel: '#asstFab', txt: 'Y aquí estoy yo 🙂. Pregúntame lo que necesites en cualquier momento.' },
+  ];
+  let tstep = -1, ring = null, card = null;
+  function tour() { if (open) toggle(false); document.querySelector('.asst-bubble')?.remove(); tstep = 0; showStep(); }
+  function endTour() { tstep = -1; ring && ring.remove(); card && card.remove(); ring = card = null; }
+  function showStep() {
+    const st = TOUR[tstep]; if (!st) return endTour();
+    let target = null; for (const s of st.sel.split(',')) { const e = document.querySelector(s.trim()); if (e && e.getBoundingClientRect().width) { target = e; break; } }
+    if (!target) { tstep++; return showStep(); }
+    if (window.innerWidth <= 860 && st.sel === '.sidebar') $b('sidebar').classList.add('open');
+    target.scrollIntoView && target.scrollIntoView({ block: 'nearest' });
+    const r = target.getBoundingClientRect();
+    ring = ring || Object.assign(document.createElement('div'), { className: 'tour-ring' }); document.body.appendChild(ring);
+    Object.assign(ring.style, { left: r.left - 6 + 'px', top: r.top - 6 + 'px', width: r.width + 12 + 'px', height: Math.min(r.height, window.innerHeight - 20) + 12 + 'px' });
+    card = card || Object.assign(document.createElement('div'), { className: 'tour-card' }); document.body.appendChild(card);
+    card.innerHTML = `<div class="small muted">Paso ${tstep + 1} de ${TOUR.length}</div><div>${st.txt}</div><div class="btns"><button class="btn sm" data-t="next">${tstep === TOUR.length - 1 ? 'Terminar' : 'Siguiente →'}</button><button class="btn ghost sm" data-t="end">Salir</button></div>`;
+    const cw = 290, below = r.bottom + 16 + 170 < window.innerHeight;
+    let left = r.right + 16 + cw < window.innerWidth ? r.right + 16 : Math.max(12, Math.min(window.innerWidth - cw - 12, r.left));
+    let top = r.right + 16 + cw < window.innerWidth ? Math.max(12, Math.min(r.top, window.innerHeight - 200)) : (below ? r.bottom + 16 : Math.max(12, r.top - 190));
+    Object.assign(card.style, { left: left + 'px', top: top + 'px' });
+    card.onclick = (e) => { const b = e.target.closest('[data-t]'); if (!b) return; if (b.dataset.t === 'next') { tstep++; if (window.innerWidth <= 860) $b('sidebar').classList.remove('open'); showStep(); } else endTour(); };
+    Store.set('asst_toured', 1);
+  }
+
+  /* ---- Burbuja contextual ---- */
+  let bubbleT = null;
+  function bubble(html) {
+    document.querySelector('.asst-bubble')?.remove(); if (open) return;
+    const b = document.createElement('div'); b.className = 'asst-bubble'; b.innerHTML = html + '<button class="x" aria-label="Cerrar">✕</button>';
+    b.onclick = (e) => { b.remove(); if (!e.target.classList.contains('x')) toggle(true); };
+    document.body.appendChild(b); $b('asstFab').classList.add('ping');
+    clearTimeout(bubbleT); bubbleT = setTimeout(() => b.remove(), 9000);
+  }
+  function toggle(v) {
+    open = v ?? !open; $b('asstPanel').classList.toggle('open', open); document.querySelector('.asst-bubble')?.remove();
+    $b('asstFab').classList.remove('ping');
+    if (open && !body.children.length) { say(`¡Hola! Soy <b>Ana</b>, tu asistente del laboratorio. ${contextMsg()}`, 'bot', 200); chips(); }
+    if (open) setTimeout(() => $b('asstIn').focus(), 50);
+  }
+  function onRoute() {
+    const r = route(); if (r === lastRoute) return; lastRoute = r;
+    endTour();
+    if (open) { say(contextMsg(), 'bot', 250); return; }
+    if (!seen[r]) {
+      seen[r] = 1; Store.set('asst_seen', seen);
+      const h = help();
+      setTimeout(() => bubble(r === 'inicio' && !Store.get('asst_toured', 0) ? '👋 ¡Hola! Soy Ana. ¿Quieres un <b>recorrido guiado</b> de 30 segundos? Haz clic aquí.' : `💡 Estás en <b>${h.t}</b>. ${h.s[0]}`), 900);
+    }
+  }
+  $b('asstFab').onclick = () => toggle();
+  $b('asstClose').onclick = () => toggle(false);
+  $b('asstForm').onsubmit = (e) => { e.preventDefault(); const v = $b('asstIn').value.trim(); if (!v) return; $b('asstIn').value = ''; say(v, 'me'); answer(v); };
+  $b('asstChips').onclick = (e) => {
+    const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+    const lab = e.target.textContent; say(lab, 'me');
+    if (a === 'ctx') say(contextMsg());
+    if (a === 'next') answer('siguiente');
+    if (a === 'prog') say(progressMsg());
+    if (a === 'tour') { say('¡Vamos! 👇'); setTimeout(tour, 600); }
+    if (a === 'kpi') say('Para crear un KPI: 1) elige una plantilla o empieza de cero, 2) vincúlalo a un objetivo y factor crítico, 3) define fórmula, línea base, meta y umbrales, 4) guárdalo. <a href="#/disenador">Abrir el Diseñador →</a>');
+    if (a === 'term') answer('qué es un KPI');
+  };
+  body.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a && window.innerWidth < 700) toggle(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (tstep >= 0) endTour(); else if (open) toggle(false); } });
+  window.addEventListener('hashchange', onRoute);
+  window.addEventListener('resize', () => { if (tstep >= 0) showStep(); });
+  setTimeout(onRoute, 400);
+  return { toggle, tour, say };
+})();
