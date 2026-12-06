@@ -20,7 +20,7 @@ const CASE_HTML = `
 <p><strong>Café Andino S.A.S.</strong> es una empresa familiar fundada en 2012 en Medellín. Compra café verde a 140 caficultores del suroeste antioqueño, lo tuesta en su planta de Itagüí y lo vende por tres canales: <strong>6 tiendas propias</strong> (bebidas y café empacado), <strong>tienda en línea</strong> con despachos a todo el país y <strong>clientes corporativos</strong> (oficinas y hoteles). Tiene 118 empleados y vendió cerca de $8.400 millones en 2025.</p>
 <p>La junta directiva aprobó para 2026 la estrategia <em>“Del grano a la taza, cerca de ti”</em>: crecer en el canal en línea con un modelo de suscripción, fortalecer la experiencia en tiendas y proteger la rentabilidad, mientras se mantiene la relación de comercio justo con los caficultores.</p>
 </div>
-<div class="card" style="background:var(--warn-l);border-color:#ecd9a8">
+<div class="card" style="background:var(--warn-l);border-color:#e6d6a8">
 <h3>Situación que preocupa a la gerencia</h3>
 <ul class="small">
 <li>El canal en línea crece rápido, pero el <strong>OTIF</strong> cae y aumentan los reclamos.</li>
@@ -161,8 +161,8 @@ Lab.designer = (el) => {
     const ser = Auto.series(k); const vals = ser.values;
     if (!vals.length) { out.innerHTML = ''; return; }
     const up = !/Decrec/.test(k.sentido || ''); const meta = parseFloat(k.meta), verde = parseFloat(k.verde), rojo = parseFloat(k.rojo);
-    const col = (v) => { if (!isFinite(verde) || !isFinite(rojo)) return '#1f6f78'; if (up) return v >= verde ? '#2e9e5b' : v < rojo ? '#cf4436' : '#d99a0b'; return v <= verde ? '#2e9e5b' : v > rojo ? '#cf4436' : '#d99a0b'; };
-    out.innerHTML = lineChart({ labels: ser.labels, series: [{ name: k.codigo || 'Indicador', data: vals, color: '#1f6f78', pointColors: vals.map(col) }], hlines: [...(isFinite(meta) ? [{ y: meta, color: '#c98a0f', label: 'Meta' }] : []), ...(isFinite(rojo) ? [{ y: rojo, color: '#cf4436', label: 'Umbral rojo', dash: true }] : [])], h: 240 })
+    const col = (v) => { if (!isFinite(verde) || !isFinite(rojo)) return '#1f5f8b'; if (up) return v >= verde ? '#2e7d4f' : v < rojo ? '#b33a3a' : '#c08a12'; return v <= verde ? '#2e7d4f' : v > rojo ? '#b33a3a' : '#c08a12'; };
+    out.innerHTML = lineChart({ labels: ser.labels, series: [{ name: k.codigo || 'Indicador', data: vals, color: '#1f5f8b', pointColors: vals.map(col) }], hlines: [...(isFinite(meta) ? [{ y: meta, color: '#b8912f', label: 'Meta' }] : []), ...(isFinite(rojo) ? [{ y: rojo, color: '#b33a3a', label: 'Umbral rojo', dash: true }] : [])], h: 240 })
       + `<table class="small"><tr><th>Período</th>${ser.labels.map(l => `<th>${esc(l)}</th>`).join('')}</tr><tr><td>Valor</td>${vals.map(v => `<td style="color:${col(v)};font-weight:600">${fmt(v, 1)}</td>`).join('')}</tr></table>`;
   };
   const drawEval = () => {
@@ -242,7 +242,7 @@ Lab.strategyMap = (el) => {
   <div class="smap" id="smap"></div><div id="smInfo" class="result small"></div>`;
   const draw = () => {
     const box = $('#smap', el);
-    box.innerHTML = `<svg class="links"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f6f78"/></marker></defs></svg>` +
+    box.innerHTML = `<svg class="links"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5f8b"/></marker></defs></svg>` +
       PERSPS.map(([p, n]) => `<div class="lane" data-p="${p}"><div class="ln">${n}</div><div class="objs">${st.objs.filter(o => o.p === p).map(o => `<div class="obj ${sel === o.id ? 'sel' : ''}" data-id="${o.id}">${esc(o.t)}<span class="k">${esc(o.k || '')}</span><span class="x" data-delobj="${o.id}">✕</span></div>`).join('') || '<span class="small muted">Sin objetivos</span>'}</div></div>`).join('');
     requestAnimationFrame(lines);
     const o = st.objs.find(x => x.id === sel);
@@ -260,7 +260,7 @@ Lab.strategyMap = (el) => {
       const x1 = ra.left + ra.width / 2 - br.left, y1 = ra.top - br.top, x2 = rb.left + rb.width / 2 - br.left, y2 = rb.bottom - br.top;
       const up = y1 > y2; const sy = up ? y1 : ra.bottom - br.top; const ey = up ? y2 : rb.top - br.top;
       const my = (sy + ey) / 2;
-      paths += `<path d="M${x1},${sy} C${x1},${my} ${x2},${my} ${x2},${ey}" fill="none" stroke="#1f6f78" stroke-width="1.8" stroke-opacity=".75" marker-end="url(#arr)"/>`;
+      paths += `<path d="M${x1},${sy} C${x1},${my} ${x2},${my} ${x2},${ey}" fill="none" stroke="#1f5f8b" stroke-width="1.8" stroke-opacity=".75" marker-end="url(#arr)"/>`;
     });
     svg.innerHTML = svg.querySelector('defs').outerHTML + paths;
   };
@@ -336,7 +336,7 @@ Lab.taller = (el) => {
   Lab.strategyMap($('#tMap', el));
   const runX = () => {
     const name = $('#tSerie', el).value; const d = CASE.series[name]; const r = xmr(d); const meta = parseFloat($('#tMeta', el).value);
-    $('#tXmr', el).innerHTML = lineChart({ labels: CASE.meses, series: [{ name, data: d, color: '#1f6f78', pointColors: r.sig.map(s => s === 'out' ? '#cf4436' : s ? '#d99a0b' : '#1f6f78') }], hlines: [{ y: r.U, color: '#cf4436', label: 'LSN', dash: true }, { y: r.L, color: '#cf4436', label: 'LIN', dash: true }, { y: r.mean, color: '#33415c', label: 'Prom.' }, ...(isFinite(meta) ? [{ y: meta, color: '#c98a0f', label: 'Meta' }] : [])], h: 260 }) +
+    $('#tXmr', el).innerHTML = lineChart({ labels: CASE.meses, series: [{ name, data: d, color: '#1f5f8b', pointColors: r.sig.map(s => s === 'out' ? '#b33a3a' : s ? '#c08a12' : '#1f5f8b') }], hlines: [{ y: r.U, color: '#b33a3a', label: 'LSN', dash: true }, { y: r.L, color: '#b33a3a', label: 'LIN', dash: true }, { y: r.mean, color: '#33415c', label: 'Prom.' }, ...(isFinite(meta) ? [{ y: meta, color: '#b8912f', label: 'Meta' }] : [])], h: 260 }) +
       `<p class="small">${r.msgs.length ? '🚨 ' + r.msgs.join(' ') : '✅ Sin señales: variación común.'} Límites naturales: ${fmt(r.L, 1)} – ${fmt(r.U, 1)}.</p>`;
   };
   $('#tSerie', el).onchange = () => { const n = $('#tSerie', el).value; const m = { 'OTIF en línea (%)': 96, 'Recompra a 90 días (%)': 35, 'NPS tiendas': 50, 'Merma en tiendas (%)': 2, 'Margen bruto (%)': 41 }[n]; $('#tMeta', el).value = m ?? ''; runX(); };
