@@ -1,0 +1,155 @@
+/* ===== Aplicación: enrutador y páginas ===== */
+const Pages = {};
+
+Pages.inicio = (el) => {
+  const p = Progress.get();
+  const modState = (i) => ['lectura', 'practica', 'quiz'].filter(s => p[`m${i}:${s}`]).length;
+  el.innerHTML = `
+  <section class="hero">
+    <svg class="spark" viewBox="0 0 200 120" aria-hidden="true"><path d="M5 110 L45 70 L80 85 L120 40 L160 55 L195 10" stroke="#f2b134" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="kicker">Laboratorio interactivo · Sector privado</div>
+    <h1>Formulación de indicadores para la gestión del desempeño</h1>
+    <p>Aprende a diseñar, calcular, interpretar y conversar con indicadores de gestión: desde la naturaleza de la medición hasta OKR, KPI, CFR, mapas estratégicos y tableros. Cada módulo combina <strong>lectura</strong>, <strong>práctica interactiva</strong> y <strong>autoevaluación</strong>.</p>
+    <div class="btns"><a class="btn accent" href="#/m1">Comenzar el Módulo 1 →</a><a class="btn ghost" href="#/disenador">Ir directo al Diseñador de KPI</a></div>
+  </section>
+
+  <h2>Propósito del curso</h2>
+  <p class="reading">Que puedas <strong>diseñar KPI</strong> que midan el grado de cumplimiento de las <strong>OKR</strong>, entendiendo que medir y evaluar el desempeño son acciones complementarias que suelen confundirse. Un tablero de “semáforos” no basta: los indicadores cobran sentido cuando sustentan <strong>Conversaciones, Feedback y Reconocimiento (CFR)</strong> que construyen una cultura de compromiso y decisiones oportunas.</p>
+
+  <h2>Resultados de aprendizaje</h2>
+  <div class="grid g3">
+    ${['Identificar la naturaleza de los indicadores para la gestión del desempeño.', 'Distinguir la importancia de las OKR para el liderazgo organizacional.', 'Analizar el proceso de diseño de los KPI.', 'Relacionar las métricas con la gestión del desempeño y el liderazgo.', 'Aplicar métricas para evaluar la gestión del desempeño en una organización.', 'Formular indicadores para la gestión del desempeño con foco en el liderazgo.'].map((t, i) => `<div class="card"><div class="mod-num" style="font-size:1.4rem">RA${i + 1}</div><p class="small" style="margin:4px 0 0">${t}</p></div>`).join('')}
+  </div>
+
+  <h2>Ruta de aprendizaje</h2>
+  <div class="grid g3">
+    ${Object.entries(MODULES).map(([id, m]) => { const n = modState(m.num); return `<a class="card link" href="#/${id}"><div class="flex-between"><span class="mod-num">${m.num}</span><span class="tag ${n === 3 ? 'green' : n ? 'amber' : ''}">${n}/3</span></div><h3 style="margin-top:8px">${m.title}</h3><p class="small muted">${m.sub}</p></a>`; }).join('')}
+    <a class="card link" href="#/tablero"><span class="mod-num">📊</span><h3 style="margin-top:8px">Tablero automático</h3><p class="small muted">Tus KPI se convierten en un tablero con semáforos, tendencias, señales estadísticas y alertas generadas automáticamente.</p></a>
+    <a class="card link" href="#/taller" style="background:var(--ink);color:#fff"><span class="mod-num" style="color:var(--accent)">☕</span><h3 style="color:#fff;margin-top:8px">Taller integrador</h3><p class="small" style="color:#cfd6e4">Aplica todo en el caso Café Andino S.A.S.: mapa estratégico, OKR, fichas de KPI, análisis de datos y plan CFR.</p></a>
+  </div>
+
+  <h2>¿Cómo funciona?</h2>
+  <div class="grid g4">
+    <div class="card"><h3>📖 Lee</h3><p class="small">Conceptos con base en la literatura de referencia (Kaplan y Norton, Doerr, Parmenter, Beltrán, entre otros).</p></div>
+    <div class="card"><h3>🖱️ Practica</h3><p class="small">Clasificadores, calculadoras, simuladores, constructores de OKR, fichas técnicas y mapas estratégicos.</p></div>
+    <div class="card"><h3>✅ Evalúate</h3><p class="small">Quiz por módulo con retroalimentación inmediata y evaluación final con constancia.</p></div>
+    <div class="card"><h3>🤖 Automatiza</h3><p class="small">Plantillas y autocompletado de KPI, tablero y alertas automáticas, calificación estimada del taller. Funciona sin conexión.</p></div>
+  </div>
+  <div class="callout small"><strong>Privacidad</strong>Esta página no tiene servidor ni recolecta datos: todo lo que escribes se guarda solo en tu navegador (localStorage). Si cambias de equipo, usa “Exportar respaldo” en tu portafolio.</div>`;
+};
+
+Pages.module = (el, id, tab) => {
+  const m = MODULES[id]; tab = tab || 'lectura';
+  const keys = Object.keys(MODULES); const i = keys.indexOf(id);
+  const chk = (s) => Progress.has(`${id}:${s}`) ? '<span class="chk">✓</span>' : '';
+  el.innerHTML = `
+  <div class="mod-head"><span class="mod-num">${m.num}</span><div><div class="kicker">Módulo ${m.num} de 7</div><h1 style="margin:0">${m.title}</h1><p class="muted" style="margin:.3em 0 0">${m.sub}</p></div></div>
+  <div class="small">${m.outcomes.map(o => `<span class="tag">🎯 ${o}</span>`).join(' ')}</div>
+  <div class="tabs" role="tablist">
+    <button data-tab="lectura" class="${tab === 'lectura' ? 'active' : ''}">📖 Lectura${chk('lectura')}</button>
+    <button data-tab="practica" class="${tab === 'practica' ? 'active' : ''}">🖱️ Práctica${chk('practica')}</button>
+    <button data-tab="quiz" class="${tab === 'quiz' ? 'active' : ''}">✅ Autoevaluación${chk('quiz')}</button>
+  </div>
+  <div id="tabBody"></div>
+  <div class="next-row">
+    ${i > 0 ? `<a class="btn ghost" href="#/${keys[i - 1]}">← Módulo ${i}</a>` : '<span></span>'}
+    ${i < keys.length - 1 ? `<a class="btn" href="#/${keys[i + 1]}">Módulo ${i + 2} →</a>` : `<a class="btn accent" href="#/taller">Ir al taller integrador →</a>`}
+  </div>`;
+  const body = $('#tabBody', el);
+  if (tab === 'lectura') {
+    body.innerHTML = `<article class="reading">${m.lectura}</article><div class="btns"><button class="btn accent" id="readDone">${Progress.has(id + ':lectura') ? '✔ Lectura completada' : 'Marcar lectura como completada'}</button><button class="btn ghost" data-go="practica">Ir a la práctica →</button></div>`;
+  } else if (tab === 'practica') {
+    Tools[id](body); Auto.trackPractice(body, id);
+  } else {
+    body.innerHTML = `<p>Responde y luego presiona <strong>Calificar</strong>. Necesitas 70 % para aprobar. Mejor resultado: <strong>${Math.round(Store.get('quiz_' + id, 0) * 100)} %</strong></p><div id="qz"></div>`;
+    renderQuiz($('#qz', body), id, m.quiz, { progressId: id + ':quiz', reshuffle: () => shuffle(m.quiz), onGrade: () => updateTabChecks() });
+  }
+  const updateTabChecks = () => { $$('.tabs button', el).forEach(b => { const s = b.dataset.tab; const has = Progress.has(`${id}:${s}`); if (has && !b.querySelector('.chk')) b.insertAdjacentHTML('beforeend', '<span class="chk">✓</span>'); }); };
+  el.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-tab],[data-go]'); if (t) { location.hash = `#/${id}/${t.dataset.tab || t.dataset.go}`; return; }
+    if (e.target.id === 'readDone') { Progress.mark(id + ':lectura'); e.target.textContent = '✔ Lectura completada'; updateTabChecks(); toast('Lectura completada'); }
+    setTimeout(updateTabChecks, 50);
+  });
+};
+
+Pages.biblioteca = (el) => {
+  el.innerHTML = `<div class="kicker">Consulta</div><h1>📚 Literatura base</h1>
+  <p class="reading">Selección de referencias para la formulación de indicadores de gestión del desempeño con enfoque en el sector privado. Las obras marcadas con ★ son lectura central del curso. Las referencias siguen el formato APA (7.ª ed.).</p>
+  <div class="callout amber small"><strong>Ruta de lectura sugerida</strong>★ Beltrán Jaramillo (fundamentos y metodología) → ★ Doerr (OKR y CFR) → ★ Parmenter (KPI) → ★ Kaplan y Norton (CMI y mapas estratégicos) → Marr (catálogo de métricas) → Wheeler (interpretación) → Behn y Manheim (propósitos y efectos perversos).</div>
+  <input type="text" id="bq" placeholder="🔎 Buscar por autor, título o tema…" style="margin:10px 0 6px">
+  <div id="bl"></div>`;
+  const star = ['Beltrán', 'Doerr', 'Parmenter', 'Kaplan, R. S. y Norton, D. P. (1996)', 'Kaplan, R. S. y Norton, D. P. (2004)'];
+  const draw = (q = '') => {
+    q = q.toLowerCase();
+    $('#bl', el).innerHTML = BIBLIO.map(g => { const its = g.items.filter(x => (x.r + x.w).toLowerCase().includes(q)); return its.length ? `<h2>${g.g}</h2>${its.map(x => `<div class="ref">${star.some(s => x.r.startsWith(s)) ? '★ ' : ''}${x.r}${x.u ? ` <a href="${x.u}" target="_blank" rel="noopener">[enlace]</a>` : ''}<div class="why">→ ${x.w}</div></div>`).join('')}` : ''; }).join('') || '<p class="muted">Sin resultados.</p>';
+  };
+  $('#bq', el).oninput = (e) => draw(e.target.value); draw();
+};
+
+Pages.glosario = (el) => {
+  el.innerHTML = `<div class="kicker">Consulta</div><h1>🔤 Glosario</h1><input type="text" id="gq" placeholder="🔎 Buscar término…" style="margin:10px 0"><div id="gl" class="grid g2"></div>`;
+  const draw = (q = '') => { q = q.toLowerCase(); $('#gl', el).innerHTML = GLOSARIO.filter(([t, d]) => (t + d).toLowerCase().includes(q)).map(([t, d]) => `<div class="card"><strong>${t}</strong><p class="small" style="margin:.3em 0 0">${d}</p></div>`).join('') || '<p class="muted">Sin resultados.</p>'; };
+  $('#gq', el).oninput = (e) => draw(e.target.value); draw();
+};
+
+Pages.docente = (el) => {
+  el.innerHTML = `<div class="kicker">Consulta</div><h1>🧭 Guía docente</h1>
+  <div class="reading">
+  <h2>Secuencia sugerida (7 sesiones + taller)</h2>
+  <div class="table-wrap"><table>
+  <tr><th>Sesión</th><th>Módulo</th><th>Actividad en clase</th><th>Trabajo autónomo</th></tr>
+  <tr><td>1</td><td>1. Naturaleza</td><td>Línea de tiempo y debate: ¿qué se medía en tu empresa hace 10 años y qué se mide hoy?</td><td>Lectura + quiz M1</td></tr>
+  <tr><td>2</td><td>2. OKR</td><td>Clasificador objetivo/KR/tarea en parejas; redactar una OKR real del área de cada estudiante.</td><td>Constructor de OKR; quiz M2</td></tr>
+  <tr><td>3</td><td>3. Qué y para qué</td><td>Juego de roles de un check-in CFR con el planificador; árbol de alineación.</td><td>Quiz M3</td></tr>
+  <tr><td>4</td><td>4. KPI</td><td>Detectar errores SMART/CREMA; iniciar ficha técnica en el Diseñador.</td><td>Terminar 1 ficha; quiz M4</td></tr>
+  <tr><td>5</td><td>5. Calcular</td><td>Con estados financieros reales (p. ej., de una empresa listada o del Portal de Información Empresarial de la Supersociedades), calcular márgenes, ROE y liquidez.</td><td>Quiz M5</td></tr>
+  <tr><td>6</td><td>6. Contexto relacional</td><td>Caza de efectos perversos; practicar feedback SCI en tríos (observador incluido).</td><td>Quiz M6</td></tr>
+  <tr><td>7</td><td>7. Medir para liderar</td><td>Carta XmR con datos del caso; simulador de sensibilidad; mapa estratégico grupal.</td><td>Quiz M7; iniciar taller</td></tr>
+  <tr><td>8</td><td>Taller integrador</td><td>Presentación de mapas y fichas; retroalimentación entre equipos.</td><td>Entregar PDF del portafolio + evaluación final</td></tr>
+  </table></div>
+  <h2>Cómo recibir las entregas</h2>
+  <p>Cada estudiante imprime o guarda como PDF su <a href="#/portafolio">portafolio</a> (incluye fichas técnicas, OKR, mapa, notas del taller y resultados de quizzes) o exporta el respaldo JSON. No se requiere servidor ni cuentas de usuario.</p>
+  <h2>Rúbrica del taller</h2>
+  <div class="table-wrap"><table>
+  <tr><th>Criterio</th><th>Peso</th><th>Desempeño alto</th></tr>
+  <tr><td>Alineación estratégica</td><td>25 %</td><td>Los FCE, objetivos y KPI se derivan de la estrategia; el mapa tiene relaciones causa-efecto plausibles.</td></tr>
+  <tr><td>Calidad técnica de las fichas</td><td>25 %</td><td>Calidad ≥ 80 % en el diseñador; fórmulas inequívocas; línea base y metas justificadas.</td></tr>
+  <tr><td>Interpretación de datos</td><td>20 %</td><td>Distingue señal de ruido; relaciona capacidad del proceso con la meta.</td></tr>
+  <tr><td>Equilibrio y pareo</td><td>15 %</td><td>Combina adelantados/rezagados y pareados; anticipa efectos de Goodhart.</td></tr>
+  <tr><td>Plan CFR</td><td>15 %</td><td>Frecuencias, participantes, preguntas y reconocimiento concretos.</td></tr>
+  </table></div>
+  <h2>Automatizaciones disponibles</h2>
+  <ul>
+  <li><strong>Diseñador de KPI</strong>: 18 plantillas y autocompletado de código, unidad, umbrales, frecuencia de reporte, indicador pareado y descripción.</li>
+  <li><strong>Tablero automático</strong>: semáforo, tendencia, carta XmR y alertas (zona crítica, señales, meta inalcanzable, tres períodos empeorando, momento de reconocer). Importa mediciones por CSV (<code>código;período;numerador;denominador</code>).</li>
+  <li><strong>Integración</strong>: los KPI guardados se sugieren en el mapa estratégico y se importan con su último valor al índice de equipo.</li>
+  <li><strong>Taller</strong>: calificación estimada en tiempo real según la rúbrica, con sugerencias de mejora.</li>
+  <li><strong>Avance</strong>: las prácticas se registran solas al completar un clasificador o tras interactuar con las herramientas.</li>
+  <li><strong>Sin conexión</strong>: tras la primera visita, el sitio funciona offline y puede instalarse como aplicación desde el navegador.</li>
+  </ul>
+  <h2>Personalizar el contenido</h2>
+  <p>Todo el contenido está en archivos de texto del repositorio: lecturas y quizzes en <code>js/content.js</code>; prácticas en <code>js/tools.js</code>; laboratorio, caso y evaluación final en <code>js/lab.js</code>. Basta con editar el archivo en GitHub y guardar (commit): GitHub Pages publica el cambio en uno o dos minutos.</p>
+  </div>`;
+};
+
+const ROUTES = {
+  inicio: Pages.inicio, biblioteca: Pages.biblioteca, glosario: Pages.glosario, docente: Pages.docente,
+  disenador: Lab.designer, tablero: Auto.dashboard, taller: Lab.taller, portafolio: Lab.portfolio, evaluacion: Lab.evaluacion,
+};
+function route() {
+  const parts = (location.hash.replace(/^#\/?/, '') || 'inicio').split('/');
+  const r = parts[0];
+  const main = $('#main'); main.innerHTML = '';
+  const c = document.createElement('div'); main.appendChild(c);
+  if (MODULES[r]) Pages.module(c, r, parts[1]);
+  else (ROUTES[r] || Pages.inicio)(c);
+  $$('.sidebar a').forEach(a => a.classList.toggle('active', a.dataset.route === (MODULES[r] || ROUTES[r] ? r : 'inicio')));
+  $('#sidebar').classList.remove('open');
+  window.scrollTo(0, 0);
+  updateGlobalProgress();
+  document.title = (MODULES[r] ? `M${MODULES[r].num} · ${MODULES[r].title}` : ({ tablero: 'Tablero automático', disenador: 'Diseñador de KPI', taller: 'Taller integrador', portafolio: 'Mi portafolio', evaluacion: 'Evaluación final', biblioteca: 'Literatura base', glosario: 'Glosario', docente: 'Guía docente' }[r] || 'Inicio')) + ' · Indicadores de Gestión';
+}
+window.addEventListener('hashchange', route);
+$('#menuBtn').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
+route();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
