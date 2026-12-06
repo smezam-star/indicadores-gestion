@@ -127,7 +127,7 @@ Auto.dashboard = (el) => {
   };
   const card = (o) => {
     const { k, i, a } = o; const up = a.up;
-    const chart = a.s.values.length ? lineChart({ labels: a.s.labels, series: [{ data: a.s.values, color: '#1f6f78', pointColors: a.s.values.map(v => ({ g: '#2e9e5b', y: '#d99a0b', r: '#cf4436', n: '#999' }[Auto.status(k, v).c])) }], hlines: [...(isFinite(parseFloat(k.meta)) ? [{ y: parseFloat(k.meta), color: '#c98a0f', label: 'Meta' }] : []), ...(a.x ? [{ y: a.x.U, color: '#cf4436', label: '', dash: true }, { y: a.x.L, color: '#cf4436', label: '', dash: true }] : [])], h: 200, w: 560 }) : '';
+    const chart = a.s.values.length ? lineChart({ labels: a.s.labels, series: [{ data: a.s.values, color: '#1f5f8b', pointColors: a.s.values.map(v => ({ g: '#2e7d4f', y: '#c08a12', r: '#b33a3a', n: '#999' }[Auto.status(k, v).c])) }], hlines: [...(isFinite(parseFloat(k.meta)) ? [{ y: parseFloat(k.meta), color: '#b8912f', label: 'Meta' }] : []), ...(a.x ? [{ y: a.x.U, color: '#b33a3a', label: '', dash: true }, { y: a.x.L, color: '#b33a3a', label: '', dash: true }] : [])], h: 200, w: 560 }) : '';
     const arrow = isFinite(a.delta) ? (a.delta === 0 ? '→' : `<span style="color:${(a.delta > 0) === up ? 'var(--ok)' : 'var(--bad)'}" title="${(a.delta > 0) === up ? 'Mejoró' : 'Empeoró'} frente al período anterior">${a.delta > 0 ? '▲' : '▼'}</span>`) : '';
     return `<div class="card"><div class="flex-between"><div><span class="tag">${esc(k.persp || 'Sin perspectiva')}</span><span class="tag ${/Adelant/.test(k.temp || '') ? 'amber' : ''}">${/Adelant/.test(k.temp || '') ? 'Adelantado' : 'Rezagado'}</span></div>${semHTML(a.st)}</div>
       <h3 style="margin:8px 0 2px">${esc(k.codigo || '')} · ${esc(k.nombre)}</h3>
