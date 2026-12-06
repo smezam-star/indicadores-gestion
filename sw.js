@@ -1,6 +1,6 @@
 /* Funcionamiento sin conexión: red primero, copia local como respaldo */
-const CACHE = 'igp-v3';
-const FILES = ['./', './index.html', './css/styles.css', './js/core.js', './js/content.js', './js/tools.js', './js/lab.js', './js/auto.js', './js/app.js', './js/fx.js', './js/assistant.js', './manifest.webmanifest', './icon.svg'];
+const CACHE = 'igp-v4';
+const FILES = ['./', './index.html', './css/styles.css', './js/core.js', './js/content.js', './js/tools.js', './js/lab.js', './js/auto.js', './js/learn.js', './js/app.js', './js/fx.js', './js/assistant.js', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
