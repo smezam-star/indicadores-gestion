@@ -21,7 +21,7 @@ const CASE_HTML = `
 <p><strong>Nubalia Tostadores S.A.S.</strong> es una empresa familiar fundada en 2012 en Medellín. Compra café verde a 140 caficultores del suroeste antioqueño, lo tuesta en su planta de Itagüí y lo vende por tres canales: <strong>6 tiendas propias</strong> (bebidas y café empacado), <strong>tienda en línea</strong> con despachos a todo el país y <strong>clientes corporativos</strong> (oficinas y hoteles). Tiene 118 empleados y vendió cerca de $8.400 millones en 2025.</p>
 <p>La junta directiva aprobó para 2026 una estrategia de tres frentes: crecer en el canal en línea con un modelo de suscripción, fortalecer la experiencia en tiendas y proteger la rentabilidad, mientras se mantiene la relación de comercio justo con los caficultores.</p>
 </div>
-<div class="card" style="background:rgba(176,108,255,.10);border-color:rgba(176,108,255,.35)">
+<div class="card" style="background:var(--hl-l);border-color:#f3d69a">
 <h3>Situación que preocupa a la gerencia</h3>
 <ul class="small">
 <li>El canal en línea crece rápido, pero el <strong>OTIF</strong> cae y aumentan los reclamos.</li>
