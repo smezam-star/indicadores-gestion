@@ -9,33 +9,40 @@ Pages.inicio = (el) => {
     <svg class="layer l1" data-depth="26" viewBox="0 0 200 120" aria-hidden="true"><path d="M5 110 L45 70 L80 85 L120 40 L160 55 L195 10" stroke="#b8912f" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g fill="#e0c271"><circle cx="45" cy="70" r="5"/><circle cx="80" cy="85" r="5"/><circle cx="120" cy="40" r="5"/><circle cx="160" cy="55" r="5"/></g></svg><span class="layer l2" data-depth="14"></span><span class="layer l3" data-depth="-18"></span><span class="layer l4" data-depth="10"></span>
     <div class="kicker">Laboratorio interactivo · Sector privado</div>
     <h1>Formulación de indicadores para la gestión del desempeño</h1>
-    <p>Aprende a diseñar, calcular, interpretar y conversar con indicadores de gestión: desde la naturaleza de la medición hasta OKR, KPI, CFR, mapas estratégicos y tableros. Cada módulo combina <strong>lectura</strong>, <strong>práctica interactiva</strong> y <strong>autoevaluación</strong>.</p>
+    <p>Aprende a diseñar, calcular, interpretar y conversar con indicadores de gestión: desde la naturaleza de la medición hasta OKR, KPI, CFR, mapas estratégicos y tableros. Cada módulo avanza en pasos cortos: <strong>aprende</strong> una idea, <strong>compruébala</strong> al instante y <strong>practícala</strong> con herramientas reales.</p>
     <div class="btns"><a class="btn accent" href="#/m1">Comenzar el Módulo 1 →</a><a class="btn ghost" href="#/disenador">Ir directo al Diseñador de KPI</a></div>
   </section>
 
-  <h2>Propósito del curso</h2>
+  <section class="dash" id="homeDash"></section>
+
+  <section class="route-wrap">
+    <div class="route-head"><div><div class="kicker" style="color:var(--accent-d)">Tu ruta</div><h2 style="margin:.1em 0 0">Mapa estratégico del curso</h2></div>
+    <p class="small muted" style="max-width:460px;margin:0">Como en un mapa estratégico, cada módulo es la base del siguiente: de los fundamentos a la aplicación. El nodo que pulsa es tu <b>siguiente paso</b>; los anillos dorados marcan lectura, práctica y autoevaluación.</p></div>
+    <div id="routeMap"></div>
+    <div class="route-legend small"><span><i class="lg next"></i>Siguiente paso</span><span><i class="lg prog"></i>En curso</span><span><i class="lg done"></i>Completado</span><span><i class="lg"></i>Pendiente</span></div>
+  </section>
+
+  <div class="grid g2" style="margin-top:18px">
+    <a class="card link" href="#/tablero"><span class="mod-num">📊</span><h3 style="margin-top:8px">Tablero automático</h3><p class="small muted">Tus KPI se convierten en un tablero con semáforos, tendencias, señales estadísticas y alertas.</p></a>
+    <a class="card link" href="#/disenador"><span class="mod-num">🧪</span><h3 style="margin-top:8px">Diseñador de KPI</h3><p class="small muted">18 plantillas, autocompletado y ficha técnica evaluada con SMART y CREMA.</p></a>
+  </div>
+
+  <details class="acc" style="margin-top:22px"><summary>🎯 Propósito y resultados de aprendizaje del curso</summary>
   <p class="reading">Que puedas <strong>diseñar KPI</strong> que midan el grado de cumplimiento de las <strong>OKR</strong>, entendiendo que medir y evaluar el desempeño son acciones complementarias que suelen confundirse. Un tablero de “semáforos” no basta: los indicadores cobran sentido cuando sustentan <strong>Conversaciones, Feedback y Reconocimiento (CFR)</strong> que construyen una cultura de compromiso y decisiones oportunas.</p>
-
-  <h2>Resultados de aprendizaje</h2>
-  <div class="grid g3">
-    ${['Identificar la naturaleza de los indicadores para la gestión del desempeño.', 'Distinguir la importancia de las OKR para el liderazgo organizacional.', 'Analizar el proceso de diseño de los KPI.', 'Relacionar las métricas con la gestión del desempeño y el liderazgo.', 'Aplicar métricas para evaluar la gestión del desempeño en una organización.', 'Formular indicadores para la gestión del desempeño con foco en el liderazgo.'].map((t, i) => `<div class="card"><div class="mod-num" style="font-size:1.4rem">RA${i + 1}</div><p class="small" style="margin:4px 0 0">${t}</p></div>`).join('')}
-  </div>
-
-  <h2>Ruta de aprendizaje</h2>
-  <div class="grid g3">
-    ${Object.entries(MODULES).map(([id, m]) => { const n = modState(m.num); return `<a class="card link" href="#/${id}"><div class="flex-between"><span class="mod-num">${m.num}</span><span class="tag ${n === 3 ? 'green' : n ? 'amber' : ''}">${n}/3</span></div><h3 style="margin-top:8px">${m.title}</h3><p class="small muted">${m.sub}</p></a>`; }).join('')}
-    <a class="card link" href="#/tablero"><span class="mod-num">📊</span><h3 style="margin-top:8px">Tablero automático</h3><p class="small muted">Tus KPI se convierten en un tablero con semáforos, tendencias, señales estadísticas y alertas generadas automáticamente.</p></a>
-    <a class="card link" href="#/taller" style="background:var(--ink);color:#fff"><span class="mod-num" style="color:var(--accent)">☕</span><h3 style="color:#fff;margin-top:8px">Taller integrador</h3><p class="small" style="color:#cfd6e4">Aplica todo en el caso Café Andino S.A.S.: mapa estratégico, OKR, fichas de KPI, análisis de datos y plan CFR.</p></a>
-  </div>
+  <ol class="small">${['Identificar la naturaleza de los indicadores para la gestión del desempeño.', 'Distinguir la importancia de las OKR para el liderazgo organizacional.', 'Analizar el proceso de diseño de los KPI.', 'Relacionar las métricas con la gestión del desempeño y el liderazgo.', 'Aplicar métricas para evaluar la gestión del desempeño en una organización.', 'Formular indicadores para la gestión del desempeño con foco en el liderazgo.'].map(t => `<li>${t}</li>`).join('')}</ol></details>
 
   <h2>¿Cómo funciona?</h2>
   <div class="grid g4">
-    <div class="card"><h3>📖 Lee</h3><p class="small">Conceptos con base en la literatura de referencia (Kaplan y Norton, Doerr, Parmenter, Beltrán, entre otros).</p></div>
+    <div class="card"><h3>📖 Aprende en pasos</h3><p class="small">Una idea por pantalla, con comprobación rápida y lo avanzado en “Profundizar”. Pasa el mouse por los términos subrayados para ver su definición.</p></div>
     <div class="card"><h3>🖱️ Practica</h3><p class="small">Clasificadores, calculadoras, simuladores, constructores de OKR, fichas técnicas y mapas estratégicos.</p></div>
     <div class="card"><h3>✅ Evalúate</h3><p class="small">Quiz por módulo con retroalimentación inmediata y evaluación final con constancia.</p></div>
     <div class="card"><h3>🤖 Automatiza</h3><p class="small">Plantillas y autocompletado de KPI, tablero y alertas automáticas, calificación estimada del taller. Funciona sin conexión.</p></div>
   </div>
   <div class="callout small"><strong>Privacidad</strong>Esta página no tiene servidor ni recolecta datos: todo lo que escribes se guarda solo en tu navegador (localStorage). Si cambias de equipo, usa “Exportar respaldo” en tu portafolio.</div>`;
+  Learn.dashboard($('#homeDash', el));
+  const rm = $('#routeMap', el); Learn.map(rm);
+  const nx = Learn.nextRoute(); const cta = $('.hero .btn.accent', el);
+  if (nx && cta) { cta.href = '#/' + nx; cta.textContent = (Object.keys(p).length ? 'Continuar: ' : 'Comenzar: ') + (MODULES[nx] ? 'Módulo ' + MODULES[nx].num + ' · ' + Learn.SHORT[nx] : { disenador: 'Diseñador de KPI', taller: 'Taller integrador', evaluacion: 'Evaluación final' }[nx]) + ' →'; }
 };
 
 Pages.module = (el, id, tab) => {
@@ -45,11 +52,11 @@ Pages.module = (el, id, tab) => {
   el.innerHTML = `
   <section class="hero mod-hero"><span class="layer l2" data-depth="14"></span><span class="layer l3" data-depth="-18"></span><span class="layer l4" data-depth="10"></span>
   <div class="mod-head"><span class="mod-num" style="color:#e0c271">${m.num}</span><div><div class="kicker">Módulo ${m.num} de 7</div><h1 style="margin:0;color:#fff">${m.title}</h1><p style="margin:.3em 0 0;color:#d6deea">${m.sub}</p></div></div>
-  <div class="small" style="margin-top:10px">${m.outcomes.map(o => `<span class="tag" style="background:rgba(255,255,255,.12);color:#f3f5f8">🎯 ${o}</span>`).join(' ')}</div></section>
+  <div class="small" style="margin-top:10px"><span class="tag" style="background:rgba(184,145,47,.25);color:#f6e7bd">⏱ ${Learn.TIME[id]} min · ${Learn.steps(id).steps.length} pasos</span> ${m.outcomes.map(o => `<span class="tag" style="background:rgba(255,255,255,.12);color:#f3f5f8">🎯 ${o}</span>`).join(' ')}</div></section>
   <div class="tabs" role="tablist">
-    <button data-tab="lectura" class="${tab === 'lectura' ? 'active' : ''}">📖 Lectura${chk('lectura')}</button>
-    <button data-tab="practica" class="${tab === 'practica' ? 'active' : ''}">🖱️ Práctica${chk('practica')}</button>
-    <button data-tab="quiz" class="${tab === 'quiz' ? 'active' : ''}">✅ Autoevaluación${chk('quiz')}</button>
+    <button data-tab="lectura" class="${tab === 'lectura' ? 'active' : ''}">📖 Aprende${chk('lectura')}</button>
+    <button data-tab="practica" class="${tab === 'practica' ? 'active' : ''}">🖱️ Practica${chk('practica')}</button>
+    <button data-tab="quiz" class="${tab === 'quiz' ? 'active' : ''}">✅ Evalúate${chk('quiz')}</button>
   </div>
   <div id="tabBody"></div>
   <div class="next-row">
@@ -58,8 +65,9 @@ Pages.module = (el, id, tab) => {
   </div>`;
   const body = $('#tabBody', el);
   if (tab === 'lectura') {
-    body.innerHTML = `<article class="reading">${m.lectura}</article><div class="btns"><button class="btn accent" id="readDone">${Progress.has(id + ':lectura') ? '✔ Lectura completada' : 'Marcar lectura como completada'}</button><button class="btn ghost" data-go="practica">Ir a la práctica →</button></div>`;
+    Learn.lesson(body, id);
   } else if (tab === 'practica') {
+    body.insertAdjacentHTML('beforebegin', `<div class="callout small practice-tip"><strong>Cómo usar esta práctica</strong>Haz las actividades en orden; cada una aplica un paso de la lección. No necesitas terminarlas todas de una vez: tu avance se guarda solo.</div>`);
     Tools[id](body); Auto.trackPractice(body, id);
   } else {
     body.innerHTML = `<p>Responde y luego presiona <strong>Calificar</strong>. Necesitas 70 % para aprobar. Mejor resultado: <strong>${Math.round(Store.get('quiz_' + id, 0) * 100)} %</strong></p><div id="qz"></div>`;
