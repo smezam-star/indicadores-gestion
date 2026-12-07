@@ -319,7 +319,7 @@ Lab.taller = (el) => {
   <div id="tMap"></div>
 
   <h3>Paso 3 · OKR del trimestre</h3>
-  <p>Formula una OKR para el primer trimestre de 2026 con el <a href="#/m2">constructor de OKR (Módulo 2 → Práctica)</a> y guárdala. OKR guardadas: <strong>${okrs.length}</strong>.</p>
+  <p>Formula una OKR para el primer trimestre de 2026 con el <a href="#/m2">constructor de OKR (Práctica 2)</a> y guárdala. OKR guardadas: <strong>${okrs.length}</strong>.</p>
 
   <h3>Paso 4 · Fichas técnicas de KPI</h3>
   <p>Diseña al menos 3 KPI (uno de clientes, uno de procesos y uno de aprendizaje) en el <a href="#/disenador">Diseñador de KPI</a>. KPI guardados: <strong>${kpis.length}</strong> (con calidad ≥ 70 %: ${kpis.filter(k => k._score >= 0.7).length}).</p>
@@ -363,12 +363,12 @@ Lab.portfolio = (el) => {
   <h2>OKR (${okrs.length})</h2>
   ${okrs.length ? okrs.map((o, i) => `<div class="card" style="margin:8px 0"><div class="flex-between"><strong>🎯 ${esc(o.o)}</strong><span><span class="tag">${esc(o.tipo)}</span> <button class="btn ghost sm no-print" data-delo="${i}">Eliminar</button></span></div><ol class="small">${o.krs.map(k => `<li>${esc(k.t)} <span class="muted">(${esc(k.ini)} → ${esc(k.obj)}; actual ${esc(k.act)})</span></li>`).join('')}</ol></div>`).join('') : '<p class="muted">Aún no has guardado OKR. Ve al <a href="#/m2">Módulo 2</a>.</p>'}
   <h2>Mapa estratégico</h2>
-  ${smap ? `<div class="table-wrap"><table class="small"><tr><th>Perspectiva</th><th>Objetivos y KPI</th></tr>${PERSPS.map(([p, n]) => `<tr><td>${n}</td><td>${smap.objs.filter(o => o.p === p).map(o => `${esc(o.t)} <span class="muted">— ${esc(o.k || 'sin KPI')}</span>`).join('<br>') || '—'}</td></tr>`).join('')}</table></div><p class="small muted">${smap.links.length} relaciones causa-efecto.</p>` : '<p class="muted">Sin mapa. Constrúyelo en el Módulo 7 o en el taller.</p>'}
+  ${smap ? `<div class="table-wrap"><table class="small"><tr><th>Perspectiva</th><th>Objetivos y KPI</th></tr>${PERSPS.map(([p, n]) => `<tr><td>${n}</td><td>${smap.objs.filter(o => o.p === p).map(o => `${esc(o.t)} <span class="muted">— ${esc(o.k || 'sin KPI')}</span>`).join('<br>') || '—'}</td></tr>`).join('')}</table></div><p class="small muted">${smap.links.length} relaciones causa-efecto.</p>` : '<p class="muted">Sin mapa. Constrúyelo en la Práctica 7 o en el taller.</p>'}
   <h2>Notas del taller</h2>
   <div class="grid g3"><div class="card"><h3>FCE</h3><p class="small" style="white-space:pre-wrap">${esc(notes.fce || '—')}</p></div><div class="card"><h3>Análisis XmR</h3><p class="small" style="white-space:pre-wrap">${esc(notes.xmr || '—')}</p></div><div class="card"><h3>Plan CFR</h3><p class="small" style="white-space:pre-wrap">${esc(notes.cfr || '—')}</p></div></div>
   <h2>Taller: calificación automática</h2>${Auto.gradeHTML()}
   <h2>Avance y resultados</h2>
-  <div class="table-wrap"><table class="small"><tr><th>Módulo</th><th>Lectura</th><th>Práctica</th><th>Quiz (mejor)</th></tr>${[1, 2, 3, 4, 5, 6, 7].map(i => `<tr><td>${i}. ${MODULES['m' + i].title}</td><td>${Progress.has(`m${i}:lectura`) ? '✔' : '—'}</td><td>${Progress.has(`m${i}:practica`) ? '✔' : '—'}</td><td>${Math.round(Store.get('quiz_m' + i, 0) * 100)} %</td></tr>`).join('')}<tr><td>Evaluación final</td><td colspan="3">${Math.round(Store.get('quiz_final', 0) * 100)} %</td></tr></table></div>`;
+  <div class="table-wrap"><table class="small"><tr><th>Práctica</th><th>Actividades</th><th>Teoría (opcional)</th><th>Comprueba (mejor)</th></tr>${[1, 2, 3, 4, 5, 6, 7].map(i => `<tr><td>${i}. ${Practice.NAME['m' + i]}</td><td>${Progress.has(`m${i}:practica`) ? '✔' : '—'}</td><td>${Progress.has(`m${i}:lectura`) ? '✔' : '—'}</td><td>${Math.round(Store.get('quiz_m' + i, 0) * 100)} %</td></tr>`).join('')}<tr><td>Evaluación final</td><td colspan="3">${Math.round(Store.get('quiz_final', 0) * 100)} %</td></tr></table></div>`;
   el.oninput = (e) => { if (e.target.id === 'pName') Store.set('nombre', e.target.value); };
   el.onchange = (e) => {
     if (e.target.id === 'pImp' && e.target.files[0]) {
