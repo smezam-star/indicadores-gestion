@@ -36,7 +36,7 @@ const Progress = {
   has(id) { return !!this.get()[id]; },
   items() {
     const ids = [];
-    for (let i = 1; i <= 7; i++) ids.push(`m${i}:lectura`, `m${i}:practica`, `m${i}:quiz`);
+    for (let i = 1; i <= 7; i++) ids.push(`m${i}:practica`, `m${i}:quiz`);
     ids.push('disenador', 'taller', 'evaluacion');
     return ids;
   }
@@ -49,7 +49,7 @@ function updateGlobalProgress() {
   $$('.sidebar a[data-route]').forEach(a => {
     const r = a.dataset.route;
     let d = false;
-    if (/^m\d$/.test(r)) d = ['lectura', 'practica', 'quiz'].every(s => p[`${r}:${s}`]);
+    if (/^m\d$/.test(r)) d = ['practica', 'quiz'].every(s => p[`${r}:${s}`]);
     else d = !!p[r];
     a.classList.toggle('done', d);
   });
@@ -85,7 +85,7 @@ function renderQuiz(container, quizId, questions, opts = {}) {
       const pass = score >= (opts.pass ?? 0.7);
       if (pass && opts.progressId) Progress.mark(opts.progressId);
       if (pass && window.Learn) Learn.celebrate(); else if (!pass) document.dispatchEvent(new CustomEvent('learn-wrong'));
-      container.querySelector('.score-holder').innerHTML = `<div class="score-box">Resultado: <strong>${ok}/${questions.length}</strong> (${Math.round(score * 100)} %) · ${pass ? '✅ ¡Aprobado! Revisa las explicaciones para afianzar.' : '🔁 Te recomendamos repasar la lectura y reintentar (mínimo 70 %).'}</div>`;
+      container.querySelector('.score-holder').innerHTML = `<div class="score-box">Resultado: <strong>${ok}/${questions.length}</strong> (${Math.round(score * 100)} %) · ${pass ? '✅ ¡Aprobado! Revisa las explicaciones para afianzar.' : '🔁 Repasa la tarjeta clave de la práctica y reintenta (mínimo 70 %).'}</div>`;
       if (opts.onGrade) opts.onGrade(score, ok);
       container.querySelector('.score-holder').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
