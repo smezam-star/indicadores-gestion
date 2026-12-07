@@ -45,7 +45,7 @@ const Asistente = (() => {
   el.innerHTML = `
     <button class="asst-fab ping" id="asstFab" aria-label="Abrir asistente virtual" title="Asistente virtual">${AVATAR}<span class="dot"></span></button>
     <div class="asst-panel" id="asstPanel" role="dialog" aria-label="Asistente virtual">
-      <div class="asst-head">${AVATAR}<div><strong>Indi · Asistente de PULSO</strong><small>Respondo con el curso y fuentes académicas, siempre citadas</small></div><button id="asstClose" aria-label="Cerrar">✕</button></div>
+      <div class="asst-head">${AVATAR}<div><strong>Indi · Asistente del curso</strong><small>Respondo con el curso y fuentes académicas, siempre citadas</small></div><button id="asstClose" aria-label="Cerrar">✕</button></div>
       <div class="asst-body" id="asstBody" aria-live="polite"></div>
       <div class="asst-chips" id="asstChips"></div>
       <form class="asst-form" id="asstForm"><input type="text" id="asstIn" placeholder="Pregunta lo que quieras del curso…" autocomplete="off"><button>Enviar</button></form>
@@ -170,7 +170,7 @@ const Asistente = (() => {
   function toggle(v) {
     open = v ?? !open; $b('asstPanel').classList.toggle('open', open); document.querySelector('.asst-bubble')?.remove();
     $b('asstFab').classList.remove('ping');
-    if (open && !body.children.length) { say(`¡Hola! Soy <b>Indi</b>, tu asistente en PULSO. ${contextMsg()}`, 'bot', 200); chips(); }
+    if (open && !body.children.length) { say(`¡Hola! Soy <b>Indi</b>, tu asistente del curso. ${contextMsg()}`, 'bot', 200); chips(); }
     if (open) setTimeout(() => $b('asstIn').focus(), 50);
   }
   function onRoute() {
