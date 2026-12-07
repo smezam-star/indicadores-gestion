@@ -1,6 +1,6 @@
 {
-  "name": "PULSO · Indicadores de gestión",
-  "short_name": "PULSO",
+  "name": "Indicadores de Gestión Empresarial",
+  "short_name": "Indicadores",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
