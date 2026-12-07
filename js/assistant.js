@@ -131,7 +131,7 @@ const Asistente = (() => {
   /* ---- Recorrido guiado ---- */
   const TOUR = [
     { sel: '.sidebar', txt: 'Este es el <b>menú del curso</b>: 7 módulos, el laboratorio (diseñador, tablero, taller, portafolio, evaluación) y material de consulta. El ✓ verde marca lo completado.' },
-    { sel: '#routeMap', txt: 'Tu <b>mapa de ruta</b>: el nodo dorado que pulsa es tu siguiente paso. Haz clic en cualquier módulo para entrar.' },
+    { sel: '.quick-tools', txt: 'Las <b>herramientas de práctica</b>: diseña KPI, conviértelos en un tablero, resuelve el taller y presenta la evaluación final.' },
     { sel: '.progress-pill', txt: 'Tu <b>avance general</b>. Sube automáticamente al completar lecturas, prácticas y autoevaluaciones.' },
     { sel: '.hero, .mod-head, main h1', txt: 'Cada página empieza con su propósito. En los módulos verás tres pestañas: <b>Aprende</b> (pasos cortos), <b>Practica</b> y <b>Evalúate</b>.' },
     { sel: '#asstFab', txt: 'Y aquí estoy yo. Pregúntame lo que necesites en cualquier momento.' },
