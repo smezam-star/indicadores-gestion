@@ -479,3 +479,15 @@ details.deep .deep-h{color:var(--accent-d);border-color:var(--accent)}
 .vid-x{background:transparent;border:0;color:#eaf1ff;font-size:1.2rem;cursor:pointer;padding:4px 8px;border-radius:6px}.vid-x:hover{background:rgba(255,255,255,.1)}
 .vid-box video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 .vid-tr{padding:10px 16px 14px;color:#c9d6ee}.vid-tr summary{cursor:pointer;font-weight:600}.vid-tr p{margin-top:8px;line-height:1.5}.vid-tr a{color:#2fe0f5}
+
+/* Versión práctica: reto y tarjeta clave */
+.key-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(6,18,53,.08);margin:6px 0 14px;border:1px solid #e3e9f3}
+.key-reto{background:var(--deep);color:#eaf1ff;padding:16px 18px}
+.key-reto p{margin:.4em 0 0;font-size:1.02rem;line-height:1.45;font-weight:600}
+.key-body{padding:14px 18px}
+.key-body ul{margin:.4em 0 .6em;padding-left:1.1em}.key-body li{margin:.25em 0;line-height:1.45}
+.key-lbl{font:700 .72rem/1 var(--font, inherit);letter-spacing:.12em;text-transform:uppercase;color:var(--hl)}
+.key-reto .key-lbl{color:#ffb21a}
+.key-fx{display:flex;flex-wrap:wrap;gap:6px;margin:.2em 0 .6em}.key-fx .formula{margin:0;font-size:.86rem}
+.tabs button.tab-opt{opacity:.8}.tabs button.tab-opt small{font-weight:400}
+@media (max-width:700px){.key-card{grid-template-columns:1fr}}
