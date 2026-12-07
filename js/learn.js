@@ -151,7 +151,7 @@ Learn.lesson = (el, id) => {
 Learn.state = (id) => { const p = Progress.get(); const n = ['lectura', 'practica', 'quiz'].filter(s => p[`${id}:${s}`]).length; return n; };
 Learn.nextRoute = () => {
   const p = Progress.get();
-  for (let i = 1; i <= 7; i++) if (!['lectura', 'practica', 'quiz'].every(s => p[`m${i}:${s}`])) return 'm' + i;
+  for (let i = 1; i <= 7; i++) if (!['practica', 'quiz'].every(s => p[`m${i}:${s}`])) return 'm' + i;
   for (const r of ['disenador', 'taller', 'evaluacion']) if (!p[r]) return r;
   return null;
 };
@@ -273,9 +273,9 @@ Learn.SRC = {
 
 /* ===== Ventana explicativa de las actividades ===== */
 Learn.ACT = [
-  { re: /^Actividad 1 · Línea de tiempo/, t: 'Línea de tiempo de la medición', fin: 'Ubicar los principales aportes a la medición del desempeño y reconocer qué tipo de indicador nació en cada etapa.', pasos: ['Haz clic en cada hito de la línea.', 'Lee el aporte y la “medición típica” de esa época.', 'Pregúntate: ¿cuál de estas prácticas sigue viva en tu empresa?'], src: 'Taylor (1911); Shewhart (1931); Drucker (1954); Kaplan y Norton (1992).' },
-  { re: /^Actividad 2 · Del dato a la decisión/, t: 'Del dato a la decisión', fin: 'Distinguir un dato, un indicador, una meta y una línea base, porque se confunden con frecuencia en los informes.', pasos: ['Haz clic en una tarjeta.', 'Luego haz clic en la categoría que corresponde.', 'Si te equivocas, la tarjeta vibra: relee la definición de la categoría y vuelve a intentar.'], src: 'Beltrán Jaramillo (2000); Función Pública (2018).' },
-  { re: /^Actividad 3 · Calculadora de eficacia/, t: 'Calculadora de eficacia, eficiencia y efectividad', fin: 'Ver, con números, que cumplir una meta (eficacia) no es lo mismo que hacerlo con buen uso de recursos (eficiencia), y que la efectividad combina ambas cosas.',
+  { re: /^Actividad \d · Línea de tiempo/, t: 'Línea de tiempo de la medición', fin: 'Ubicar los principales aportes a la medición del desempeño y reconocer qué tipo de indicador nació en cada etapa.', pasos: ['Haz clic en cada hito de la línea.', 'Lee el aporte y la “medición típica” de esa época.', 'Pregúntate: ¿cuál de estas prácticas sigue viva en tu empresa?'], src: 'Taylor (1911); Shewhart (1931); Drucker (1954); Kaplan y Norton (1992).' },
+  { re: /^Actividad \d · Del dato a la decisión/, t: 'Del dato a la decisión', fin: 'Distinguir un dato, un indicador, una meta y una línea base, porque se confunden con frecuencia en los informes.', pasos: ['Haz clic en una tarjeta.', 'Luego haz clic en la categoría que corresponde.', 'Si te equivocas, la tarjeta vibra: relee la definición de la categoría y vuelve a intentar.'], src: 'Beltrán Jaramillo (2000); Función Pública (2018).' },
+  { re: /^Actividad \d · Calculadora de eficacia/, t: 'Calculadora de eficacia, eficiencia y efectividad', fin: 'Ver, con números, que cumplir una meta (eficacia) no es lo mismo que hacerlo con buen uso de recursos (eficiencia), y que la efectividad combina ambas cosas.',
     pasos: ['Escribe lo que se <b>programó</b> lograr y lo que realmente se <b>logró</b> (por ejemplo, unidades producidas o clientes atendidos).', 'Escribe el <b>costo</b> programado y el costo real, y el <b>tiempo</b> previsto y el real (en meses, semanas o días, la misma unidad en ambos).', 'Lee los tres resultados y su semáforo.', 'Cambia un solo dato a la vez (por ejemplo, sube el costo real) y observa cuál indicador se mueve.'],
     formulas: ['Eficacia = Resultado logrado ÷ Resultado programado', 'Eficiencia = [Logrado ÷ (Costo real × Tiempo real)] ÷ [Programado ÷ (Costo programado × Tiempo programado)]', 'Índice de efectividad (aproximación didáctica del curso) = promedio de eficacia y eficiencia, cada una con tope en 100 %'],
     ejemplo: 'Se programaron 1.000 unidades con $50 millones en 6 meses. Se lograron 920 unidades con $47 millones en 6 meses. Eficacia = 92 %. Eficiencia = (920 ÷ 282) ÷ (1.000 ÷ 300) ≈ 0,98: cada peso y cada mes rindieron un poco menos de lo planeado. Efectividad ≈ 95 %.',
