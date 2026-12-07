@@ -165,7 +165,7 @@ function route() {
   $('#sidebar').classList.remove('open');
   window.scrollTo(0, 0);
   updateGlobalProgress();
-  document.title = (MODULES[r] ? `M${MODULES[r].num} · ${MODULES[r].title}` : ({ tablero: 'Tablero automático', disenador: 'Diseñador de KPI', taller: 'Taller integrador', portafolio: 'Mi portafolio', evaluacion: 'Evaluación final', biblioteca: 'Literatura base', glosario: 'Glosario', docente: 'Guía docente' }[r] || 'Inicio')) + ' · Indicadores de Gestión Empresarial';
+  document.title = (MODULES[r] ? `Práctica ${MODULES[r].num} · ${Practice.NAME[r]}` : ({ tablero: 'Tablero automático', disenador: 'Diseñador de KPI', taller: 'Taller integrador', portafolio: 'Mi portafolio', evaluacion: 'Evaluación final', biblioteca: 'Literatura base', glosario: 'Glosario', docente: 'Guía docente' }[r] || 'Inicio')) + ' · Indicadores de Gestión Empresarial';
 }
 window.addEventListener('hashchange', route);
 $('#menuBtn').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
