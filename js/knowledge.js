@@ -10,7 +10,7 @@ const Know = (() => {
   function build() {
     docs = [];
     // 1) Glosario
-    GLOSARIO.forEach(([t, d]) => docs.push({ kind: 'glos', title: t, text: `${t}: ${d}`, href: '#/glosario', src: 'Glosario de PULSO' }));
+    GLOSARIO.forEach(([t, d]) => docs.push({ kind: 'glos', title: t, text: `${t}: ${d}`, href: '#/glosario', src: 'Glosario del curso' }));
     // 2) Lecturas por paso y párrafo
     Object.keys(MODULES).forEach(id => {
       const { steps } = Learn.steps(id);
