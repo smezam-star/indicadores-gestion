@@ -1,4 +1,4 @@
-# PULSO · Indicadores de gestión para empresas
+# Indicadores de Gestión Empresarial · Sector privado
 
 Plataforma web interactiva para aprender a **formular indicadores para la gestión del desempeño** (OKR, KPI, CFR, Cuadro de Mando Integral) con enfoque en el sector privado.
 
