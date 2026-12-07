@@ -26,7 +26,7 @@ Pages.inicio = (el) => {
     <div class="kicker">Indicadores de gestión · Sector privado</div>
     <h1>Indicadores que orientan decisiones</h1>
     <p>Diseña, calcula e interpreta indicadores con casos y herramientas de práctica: OKR, KPI, fichas técnicas, tableros y mapas estratégicos. Cada módulo avanza en pasos cortos: <strong>aprende</strong> una idea, <strong>compruébala</strong> al instante y <strong>practícala</strong> con herramientas reales.</p>
-    <div class="btns"><a class="btn accent" href="#/m1">Comenzar el Módulo 1 →</a><a class="btn ghost" href="#/disenador">Ir directo al Diseñador de KPI</a><button class="btn ghost" id="playIntro" type="button">▶ Ver resumen en video (1:20)</button></div>
+    <div class="btns"><a class="btn accent" href="#/m1">Comenzar el Módulo 1 →</a><a class="btn ghost" href="#/disenador">Ir directo al Diseñador de KPI</a><button class="btn ghost" id="playIntro" type="button">▶ Ver resumen en video (0:42)</button></div>
   </section>
 
   <h2>Herramientas de práctica</h2>
@@ -173,10 +173,10 @@ route();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 /* ===== Video resumen del curso (ventana emergente, sin reproducción automática al cargar) ===== */
-const INTRO_TRANSCRIPT = "Indicadores de gestión empresarial. Lo que una empresa no mide, difícilmente lo puede mejorar. Un indicador compara un resultado con una meta. Mide si logramos lo previsto, eficacia; a qué costo, eficiencia; y con qué impacto, efectividad. Todo parte de la estrategia. Con los OKR, cada objetivo se acompaña de tres a cinco resultados clave medibles, que se revisan cada trimestre. Los KPI vigilan lo crítico del día a día. Cada uno necesita una ficha técnica: fórmula, fuente de datos, frecuencia, meta, responsable y semáforo. Las métricas esenciales cubren cuatro frentes: finanzas, clientes, procesos internos y personas. Un tablero solo sirve si lleva a decisiones. Lee tendencias, no datos aislados, y combina indicadores de resultado con indicadores que anticipan. Diseña, calcula y decide con casos prácticos. Empieza por el módulo uno.";
+const INTRO_TRANSCRIPT = "Los indicadores de gestión le muestran a una empresa si de verdad avanza hacia sus metas. Cada indicador compara un resultado con su meta para medir la eficacia, la eficiencia y la efectividad. La estrategia se convierte en objetivos con resultados clave medibles que se revisan cada trimestre. Y cada KPI tiene su ficha técnica con fórmula, fuente, frecuencia, meta y responsable. Así se siguen las finanzas, los clientes, los procesos y las personas en un mismo tablero. Con las tendencias a la vista, las decisiones llegan a tiempo. Diseña, calcula y decide desde el módulo uno.";
 function openIntroVideo() {
   const ov = document.createElement('div'); ov.className = 'vid-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Video resumen del curso');
-  ov.innerHTML = `<div class="vid-box"><div class="vid-top"><b>Resumen del curso · 1:20</b><button class="vid-x" aria-label="Cerrar">✕</button></div>
+  ov.innerHTML = `<div class="vid-box"><div class="vid-top"><b>Resumen del curso · 0:42</b><button class="vid-x" aria-label="Cerrar">✕</button></div>
     <video src="media/resumen.mp4" controls autoplay playsinline preload="auto"></video>
     <details class="vid-tr"><summary>Transcripción</summary><p>${esc(INTRO_TRANSCRIPT)}</p><p class="small muted">Voz sintética. Basado en Kaplan y Norton (1992, 1996), Doerr (2018), Parmenter (2019), Marr (2012) y Función Pública (2018). Ver <a href="#/biblioteca">literatura base</a>.</p></details></div>`;
   const close = () => { const v = ov.querySelector('video'); v.pause(); ov.remove(); document.removeEventListener('keydown', onKey); };
