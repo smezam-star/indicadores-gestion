@@ -405,7 +405,7 @@ Lab.evaluacion = (el) => {
     const best = Store.get('quiz_final', 0); if (best < 0.7) return;
     const p = Progress.get(); const done = Progress.items().filter(i => p[i]).length;
     $('#evCert', el).innerHTML = `<div class="card" style="margin-top:24px;border:3px double var(--ink);text-align:center;padding:36px">
-      <div class="kicker">Constancia de participación</div><h2 style="margin-top:8px">PULSO · Indicadores de gestión para empresas</h2>
+      <div class="kicker">Constancia de participación</div><h2 style="margin-top:8px">Indicadores de Gestión Empresarial · Sector privado</h2>
       <p>Se deja constancia de que</p><h1 style="font-size:2rem">${esc(Store.get('nombre', '') || '(escribe tu nombre arriba)')}</h1>
       <p>aprobó la evaluación final con un resultado de <strong>${Math.round(best * 100)} %</strong> y completó ${done} de ${Progress.items().length} actividades del laboratorio.</p>
       <p class="small muted">${new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })} · Constancia de autoevaluación.</p>
