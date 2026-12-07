@@ -29,18 +29,12 @@ Pages.inicio = (el) => {
     <div class="btns"><a class="btn accent" href="#/m1">Comenzar el Módulo 1 →</a><a class="btn ghost" href="#/disenador">Ir directo al Diseñador de KPI</a></div>
   </section>
 
-  <section class="dash" id="homeDash"></section>
-
-  <section class="route-wrap">
-    <div class="route-head"><div><div class="kicker" style="color:var(--accent-d)">Tu ruta</div><h2 style="margin:.1em 0 0">Mapa estratégico del curso</h2></div>
-    <p class="small muted" style="max-width:460px;margin:0">Como en un mapa estratégico, cada módulo es la base del siguiente: de los fundamentos a la aplicación. El nodo que pulsa es tu <b>siguiente paso</b>; los anillos dorados marcan lectura, práctica y autoevaluación.</p></div>
-    <div id="routeMap"></div>
-    <div class="route-legend small"><span><i class="lg next"></i>Siguiente paso</span><span><i class="lg prog"></i>En curso</span><span><i class="lg done"></i>Completado</span><span><i class="lg"></i>Pendiente</span></div>
-  </section>
-
-  <div class="grid g2" style="margin-top:18px">
-    <a class="card link" href="#/tablero"><span class="mod-num">📊</span><h3 style="margin-top:8px">Tablero automático</h3><p class="small muted">Tus KPI se convierten en un tablero con semáforos, tendencias, señales estadísticas y alertas.</p></a>
+  <h2>Herramientas de práctica</h2>
+  <div class="grid g4 quick-tools">
     <a class="card link" href="#/disenador"><span class="mod-num">🧪</span><h3 style="margin-top:8px">Diseñador de KPI</h3><p class="small muted">18 plantillas, autocompletado y ficha técnica evaluada con SMART y CREMA.</p></a>
+    <a class="card link" href="#/tablero"><span class="mod-num">📊</span><h3 style="margin-top:8px">Tablero automático</h3><p class="small muted">Tus KPI se convierten en un tablero con semáforos, tendencias y alertas.</p></a>
+    <a class="card link" href="#/taller"><span class="mod-num">☕</span><h3 style="margin-top:8px">Taller integrador</h3><p class="small muted">Aplica todo el curso al caso ficticio Nubalia Tostadores S.A.S.</p></a>
+    <a class="card link" href="#/evaluacion"><span class="mod-num">🎓</span><h3 style="margin-top:8px">Evaluación final</h3><p class="small muted">Comprueba lo aprendido y obtén tu constancia.</p></a>
   </div>
 
   <details class="acc" style="margin-top:22px"><summary>🎯 Propósito y resultados de aprendizaje</summary>
@@ -55,8 +49,6 @@ Pages.inicio = (el) => {
     <div class="card"><h3>⚙️ Automatiza</h3><p class="small">Plantillas y autocompletado de KPI, tablero y alertas automáticas, calificación estimada del taller. Funciona sin conexión.</p></div>
   </div>
   <div class="callout small"><strong>Privacidad</strong>Esta página no tiene servidor ni recolecta datos: todo lo que escribes se guarda solo en tu navegador (localStorage). Si cambias de equipo, usa “Exportar respaldo” en tu portafolio.</div>`;
-  Learn.dashboard($('#homeDash', el));
-  const rm = $('#routeMap', el); Learn.map(rm);
   const nx = Learn.nextRoute(); const cta = $('.hero .btn.accent', el);
   if (nx && cta) { cta.href = '#/' + nx; cta.textContent = (Object.keys(p).length ? 'Continuar: ' : 'Comenzar: ') + (MODULES[nx] ? 'Módulo ' + MODULES[nx].num + ' · ' + Learn.SHORT[nx] : { disenador: 'Diseñador de KPI', taller: 'Taller integrador', evaluacion: 'Evaluación final' }[nx]) + ' →'; }
 };
