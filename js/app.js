@@ -26,7 +26,7 @@ Pages.inicio = (el) => {
     <div class="kicker">Indicadores de gestión · Sector privado</div>
     <h1>Indicadores que orientan decisiones</h1>
     <p>Diseña, calcula e interpreta indicadores con casos y herramientas de práctica: OKR, KPI, fichas técnicas, tableros y mapas estratégicos. Cada módulo avanza en pasos cortos: <strong>aprende</strong> una idea, <strong>compruébala</strong> al instante y <strong>practícala</strong> con herramientas reales.</p>
-    <div class="btns"><a class="btn accent" href="#/m1">Comenzar el Módulo 1 →</a><a class="btn ghost" href="#/disenador">Ir directo al Diseñador de KPI</a></div>
+    <div class="btns"><a class="btn accent" href="#/m1">Comenzar el Módulo 1 →</a><a class="btn ghost" href="#/disenador">Ir directo al Diseñador de KPI</a><button class="btn ghost" id="playIntro" type="button">▶ Ver resumen en video (1:20)</button></div>
   </section>
 
   <h2>Herramientas de práctica</h2>
@@ -49,6 +49,7 @@ Pages.inicio = (el) => {
     <div class="card"><h3>⚙️ Automatiza</h3><p class="small">Plantillas y autocompletado de KPI, tablero y alertas automáticas, calificación estimada del taller. Funciona sin conexión.</p></div>
   </div>
   <div class="callout small"><strong>Privacidad</strong>Esta página no tiene servidor ni recolecta datos: todo lo que escribes se guarda solo en tu navegador (localStorage). Si cambias de equipo, usa “Exportar respaldo” en tu portafolio.</div>`;
+  $('#playIntro', el).onclick = () => openIntroVideo();
   const nx = Learn.nextRoute(); const cta = $('.hero .btn.accent', el);
   if (nx && cta) { cta.href = '#/' + nx; cta.textContent = (Object.keys(p).length ? 'Continuar: ' : 'Comenzar: ') + (MODULES[nx] ? 'Módulo ' + MODULES[nx].num + ' · ' + Learn.SHORT[nx] : { disenador: 'Diseñador de KPI', taller: 'Taller integrador', evaluacion: 'Evaluación final' }[nx]) + ' →'; }
 };
@@ -170,3 +171,16 @@ window.addEventListener('hashchange', route);
 $('#menuBtn').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
 route();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* ===== Video resumen del curso (ventana emergente, sin reproducción automática al cargar) ===== */
+const INTRO_TRANSCRIPT = "Indicadores de gestión empresarial. Lo que una empresa no mide, difícilmente lo puede mejorar. Un indicador compara un resultado con una meta. Mide si logramos lo previsto, eficacia; a qué costo, eficiencia; y con qué impacto, efectividad. Todo parte de la estrategia. Con los OKR, cada objetivo se acompaña de tres a cinco resultados clave medibles, que se revisan cada trimestre. Los KPI vigilan lo crítico del día a día. Cada uno necesita una ficha técnica: fórmula, fuente de datos, frecuencia, meta, responsable y semáforo. Las métricas esenciales cubren cuatro frentes: finanzas, clientes, procesos internos y personas. Un tablero solo sirve si lleva a decisiones. Lee tendencias, no datos aislados, y combina indicadores de resultado con indicadores que anticipan. Diseña, calcula y decide con casos prácticos. Empieza por el módulo uno.";
+function openIntroVideo() {
+  const ov = document.createElement('div'); ov.className = 'vid-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Video resumen del curso');
+  ov.innerHTML = `<div class="vid-box"><div class="vid-top"><b>Resumen del curso · 1:20</b><button class="vid-x" aria-label="Cerrar">✕</button></div>
+    <video src="media/resumen.mp4" controls autoplay playsinline preload="auto"></video>
+    <details class="vid-tr"><summary>Transcripción</summary><p>${esc(INTRO_TRANSCRIPT)}</p><p class="small muted">Voz sintética. Basado en Kaplan y Norton (1992, 1996), Doerr (2018), Parmenter (2019), Marr (2012) y Función Pública (2018). Ver <a href="#/biblioteca">literatura base</a>.</p></details></div>`;
+  const close = () => { const v = ov.querySelector('video'); v.pause(); ov.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  ov.addEventListener('click', (e) => { if (e.target === ov || e.target.closest('.vid-x')) close(); if (e.target.closest('a[href^="#/"]')) close(); });
+  document.addEventListener('keydown', onKey); document.body.appendChild(ov); ov.querySelector('.vid-x').focus();
+}
