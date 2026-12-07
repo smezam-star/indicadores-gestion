@@ -23,7 +23,7 @@ Pages.inicio = (el) => {
       <g transform="translate(190 312)" fill="#2fe0f5" opacity=".8">${Array.from({length:28},(_, i)=>`<rect x="${i*6}" y="${-Math.round(4+Math.abs(Math.sin(i*1.3))*20)}" width="3" height="${Math.round(4+Math.abs(Math.sin(i*1.3))*20)}"/>`).join('')}</g>
       <g transform="translate(470 250)"><path d="M0 30 C10 0 20 40 30 18 S50 10 60 26 V40 H0Z" fill="#b06cff" opacity=".75"/></g>
     </svg><span class="layer l2" data-depth="14"></span><span class="layer l3" data-depth="-18"></span><span class="layer l4" data-depth="10"></span>
-    <div class="kicker">PULSO · Aprendizaje aplicado para la empresa</div>
+    <div class="kicker">Indicadores de gestión · Sector privado</div>
     <h1>Indicadores que orientan decisiones</h1>
     <p>Diseña, calcula e interpreta indicadores con casos y herramientas de práctica: OKR, KPI, fichas técnicas, tableros y mapas estratégicos. Cada módulo avanza en pasos cortos: <strong>aprende</strong> una idea, <strong>compruébala</strong> al instante y <strong>practícala</strong> con herramientas reales.</p>
     <div class="btns"><a class="btn accent" href="#/m1">Comenzar el Módulo 1 →</a><a class="btn ghost" href="#/disenador">Ir directo al Diseñador de KPI</a></div>
@@ -38,7 +38,7 @@ Pages.inicio = (el) => {
   </div>
 
   <details class="acc" style="margin-top:22px"><summary>🎯 Propósito y resultados de aprendizaje</summary>
-  <p class="reading">PULSO busca que construyas indicadores útiles para decidir: que nazcan de la estrategia, estén bien documentados, se calculen igual siempre y se lean con criterio estadístico. Un tablero por sí solo no mejora nada; el valor aparece cuando los datos alimentan conversaciones de seguimiento, retroalimentación y reconocimiento dentro de los equipos.</p>
+  <p class="reading">Este curso busca que construyas indicadores útiles para decidir: que nazcan de la estrategia, estén bien documentados, se calculen igual siempre y se lean con criterio estadístico. Un tablero por sí solo no mejora nada; el valor aparece cuando los datos alimentan conversaciones de seguimiento, retroalimentación y reconocimiento dentro de los equipos.</p>
   <ol class="small">${Object.values(MODULES).map(m => `<li>${m.outcomes[0]}</li>`).join('')}</ol></details>
 
   <h2>¿Cómo funciona?</h2>
@@ -164,7 +164,7 @@ function route() {
   $('#sidebar').classList.remove('open');
   window.scrollTo(0, 0);
   updateGlobalProgress();
-  document.title = (MODULES[r] ? `M${MODULES[r].num} · ${MODULES[r].title}` : ({ tablero: 'Tablero automático', disenador: 'Diseñador de KPI', taller: 'Taller integrador', portafolio: 'Mi portafolio', evaluacion: 'Evaluación final', biblioteca: 'Literatura base', glosario: 'Glosario', docente: 'Guía docente' }[r] || 'Inicio')) + ' · PULSO';
+  document.title = (MODULES[r] ? `M${MODULES[r].num} · ${MODULES[r].title}` : ({ tablero: 'Tablero automático', disenador: 'Diseñador de KPI', taller: 'Taller integrador', portafolio: 'Mi portafolio', evaluacion: 'Evaluación final', biblioteca: 'Literatura base', glosario: 'Glosario', docente: 'Guía docente' }[r] || 'Inicio')) + ' · Indicadores de Gestión Empresarial';
 }
 window.addEventListener('hashchange', route);
 $('#menuBtn').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
