@@ -16,16 +16,7 @@ const TIMELINE = [
 ];
 Tools.m1 = (el) => {
   el.innerHTML = `
-  <h2>Actividad 1 · Línea de tiempo: de Taylor a la Industria 4.0</h2>
-  <p class="muted small">Haz clic en cada hito para explorarlo.</p>
-  <div class="timeline">${TIMELINE.map((t, i) => `<div class="tl-item" data-i="${i}"><span class="dot"></span><div class="yr">${t.y}</div><div class="nm">${t.n}</div></div>`).join('')}</div>
-  <div class="card tl-detail" id="tlDetail"></div>
-
-  <h2>Actividad 2 · Del dato a la decisión</h2>
-  <p>Clasifica cada elemento según su naturaleza.</p>
-  <div id="sort1"></div>
-
-  <h2>Actividad 3 · Calculadora de eficacia, eficiencia y efectividad</h2>
+  <h2>Actividad 1 · Calculadora de eficacia, eficiencia y efectividad</h2>
   <p class="small muted">Compara lo programado con lo logrado. Usa el botón “¿Cómo se desarrolla?” para ver el propósito, las fórmulas y un ejemplo resuelto.</p>
   <div class="grid g2">
   <div class="card">
@@ -35,7 +26,17 @@ Tools.m1 = (el) => {
   </div>
   <div class="card" id="eOut"></div>
   </div>
-  ${doneBtn('m1:practica')}`;
+  ${doneBtn('m1:practica')}
+
+  <h2>Actividad 2 · Del dato a la decisión</h2>
+  <p>Clasifica cada elemento según su naturaleza.</p>
+  <div id="sort1"></div>
+
+  <h2>Actividad 3 · Línea de tiempo: de Taylor a la Industria 4.0 <small class="muted">(opcional)</small></h2>
+  <p class="muted small">Haz clic en cada hito para explorarlo.</p>
+  <div class="timeline">${TIMELINE.map((t, i) => `<div class="tl-item" data-i="${i}"><span class="dot"></span><div class="yr">${t.y}</div><div class="nm">${t.n}</div></div>`).join('')}</div>
+  <div class="card tl-detail" id="tlDetail"></div>
+`;
   const det = $('#tlDetail', el);
   const show = (i) => { $$('.tl-item', el).forEach((x, j) => x.classList.toggle('active', i === j)); const t = TIMELINE[i]; det.innerHTML = `<div class="kicker">${t.y}</div><h3>${t.t}</h3><p>${t.d}</p><span class="tag">Medición típica: ${t.k}</span>`; };
   $('.timeline', el).onclick = (e) => { const it = e.target.closest('.tl-item'); if (it) show(+it.dataset.i); };
