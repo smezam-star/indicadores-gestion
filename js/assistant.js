@@ -74,7 +74,7 @@ const Asistente = (() => {
     const n = nextStep();
     return `Llevas <b>${done} de ${ids.length}</b> actividades (${Math.round(done / ids.length * 100)} %). Tienes <b>${kpis}</b> KPI y <b>${okrs}</b> OKR guardados.<br>${n ? `👉 Te sugiero continuar con ${n.txt}: <a href="${n.href}">ir ahora</a>.` : '🎉 ¡Completaste todo el laboratorio! Imprime tu <a href="#/portafolio">portafolio</a> para entregarlo.'}`;
   }
-  function contextMsg() { const h = help(); return `Estás en <b>${h.t}</b>. ${h.d}<ul>${h.s.map(x => `<li>${x}</li>`).join('')}</ul>`; }
+  function contextMsg() { const h = help(); return `Página actual: <b>${h.t}</b>. ${h.d}<ul>${h.s.map(x => `<li>${x}</li>`).join('')}</ul>`; }
   function chips() {
     $b('asstChips').innerHTML = [['ctx', '¿Qué hago aquí?'], ['next', 'Siguiente paso'], ['prog', 'Mi avance'], ['tour', 'Recorrido guiado'], ['kpi', 'Crear un KPI'], ['term', '¿Qué es un KPI?'], ['web', '¿Cómo respondo?']].map(([k, l]) => `<button data-a="${k}">${l}</button>`).join('');
   }
@@ -103,7 +103,7 @@ const Asistente = (() => {
     const t = q.toLowerCase().trim();
     if (!t) return;
     lastQ = q;
-    if (/^(hola|buen(os|as)( d[ií]as| tardes| noches)?)\b/.test(t) && t.length < 25) return say('¡Hola! Soy Indi. Puedo explicarte la página en la que estás, recomendarte el siguiente paso, llevarte a una herramienta o buscar respuestas en el curso y en literatura académica publicada, siempre con su fuente.');
+    if (/^(hola|buen(os|as)( d[ií]as| tardes| noches)?)\b/.test(t) && t.length < 25) return say('Buen día. Soy Indi, asistente de consulta. Puedo explicar la página actual, indicar el siguiente paso, abrir una herramienta o buscar respuestas en el contenido del curso y en literatura académica publicada, siempre con su fuente.');
     if (/avance|progreso|c[oó]mo voy|qu[eé] me falta/.test(t)) return say(progressMsg());
     if (/siguiente paso|qu[eé] sigue|por d[oó]nde (empiezo|sigo)/.test(t)) { const n = nextStep(); return say(n ? `Te recomiendo ${n.txt}. <a href="${n.href}">Ir ahora →</a>` : progressMsg()); }
     if (/recorrido|tour/.test(t)) { tour(); return say('Iniciemos el recorrido guiado.'); }
@@ -170,7 +170,7 @@ const Asistente = (() => {
   function toggle(v) {
     open = v ?? !open; $b('asstPanel').classList.toggle('open', open); document.querySelector('.asst-bubble')?.remove();
     $b('asstFab').classList.remove('ping');
-    if (open && !body.children.length) { say(`¡Hola! Soy <b>Indi</b>, tu asistente del curso. ${contextMsg()}`, 'bot', 200); chips(); }
+    if (open && !body.children.length) { say(`<b>Indi</b> · asistente de consulta. ${contextMsg()}`, 'bot', 200); chips(); }
     if (open) setTimeout(() => $b('asstIn').focus(), 50);
   }
   function onRoute() {
@@ -178,7 +178,7 @@ const Asistente = (() => {
     endTour();
     if (open) { say(contextMsg(), 'bot', 250); return; }
     // Indi discreto: solo saluda una vez; luego aparece si hay inactividad o errores repetidos
-    if (r === 'inicio' && !seen.inicio && !Store.get('asst_toured', 0)) { seen.inicio = 1; Store.set('asst_seen', seen); setTimeout(() => bubble('👋 ¡Hola! Soy Indi. ¿Quieres un <b>recorrido guiado</b> breve? Haz clic aquí.'), 1200); }
+    if (r === 'inicio' && !seen.inicio && !Store.get('asst_toured', 0)) { seen.inicio = 1; Store.set('asst_seen', seen); setTimeout(() => bubble('¿Desea un <b>recorrido guiado</b> por el sitio? Seleccione aquí.'), 1200); }
     wrong = 0; armIdle();
   }
   let wrong = 0, idleT = null; const tipped = {};
