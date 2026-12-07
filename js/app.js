@@ -23,37 +23,25 @@ Pages.inicio = (el) => {
       <g transform="translate(190 312)" fill="#2fe0f5" opacity=".8">${Array.from({length:28},(_, i)=>`<rect x="${i*6}" y="${-Math.round(4+Math.abs(Math.sin(i*1.3))*20)}" width="3" height="${Math.round(4+Math.abs(Math.sin(i*1.3))*20)}"/>`).join('')}</g>
       <g transform="translate(470 250)"><path d="M0 30 C10 0 20 40 30 18 S50 10 60 26 V40 H0Z" fill="#b06cff" opacity=".75"/></g>
     </svg><span class="layer l2" data-depth="14"></span><span class="layer l3" data-depth="-18"></span><span class="layer l4" data-depth="10"></span>
-    <div class="kicker">Indicadores de gestión · Sector privado</div>
-    <h1>Aprende indicadores haciéndolos</h1>
-    <p>Siete prácticas y cuatro herramientas para <strong>diseñar</strong>, <strong>calcular</strong> e <strong>interpretar</strong> indicadores de gestión: OKR, KPI, fichas técnicas, métricas y tableros. Cada práctica empieza con un reto y una tarjeta con lo esencial; la teoría completa queda como consulta opcional.</p>
-    <div class="btns"><a class="btn accent" href="#/m1">Comenzar la Práctica 1 →</a><a class="btn ghost" href="#/disenador">Ir directo al Diseñador de KPI</a><button class="btn ghost" id="playIntro" type="button">▶ Ver resumen en video (0:42)</button></div>
+    <div class="kicker">Sector privado</div>
+    <h1>Indicadores de Gestión Empresarial</h1>
+    <div class="btns"><a class="btn accent" href="#/m1">Iniciar · Práctica 1</a><a class="btn ghost" href="#/disenador">Diseñador de KPI</a><button class="btn ghost" id="playIntro" type="button">▶ Video resumen (0:40)</button></div>
   </section>
 
-  <h2>Las 7 prácticas</h2>
-  <div class="grid g4 practice-list">${Object.keys(MODULES).map((k, i) => `<a class="card link" href="#/${k}"><span class="tag">Práctica ${i + 1}${['practica', 'quiz'].every(s => p[k + ':' + s]) ? ' · ✓' : ''}</span><h3 style="margin-top:8px">${Practice.NAME[k]}</h3><p class="small muted">${Practice.KEY[k].reto}</p></a>`).join('')}</div>
+  <h2>Prácticas</h2>
+  <div class="grid g4 practice-list">${Object.keys(MODULES).map((k, i) => `<a class="card link" href="#/${k}"><span class="tag">Práctica ${i + 1}${['practica', 'quiz'].every(s => p[k + ':' + s]) ? ' · Completada' : ''}</span><h3 style="margin-top:8px">${Practice.NAME[k]}</h3><p class="small muted">${Practice.TOPIC[k]}</p></a>`).join('')}</div>
 
-  <h2>Herramientas de práctica</h2>
+  <h2>Herramientas</h2>
   <div class="grid g4 quick-tools">
-    <a class="card link" href="#/disenador"><span class="mod-num">🧪</span><h3 style="margin-top:8px">Diseñador de KPI</h3><p class="small muted">18 plantillas, autocompletado y ficha técnica evaluada con SMART y CREMA.</p></a>
-    <a class="card link" href="#/tablero"><span class="mod-num">📊</span><h3 style="margin-top:8px">Tablero automático</h3><p class="small muted">Tus KPI se convierten en un tablero con semáforos, tendencias y alertas.</p></a>
-    <a class="card link" href="#/taller"><span class="mod-num">☕</span><h3 style="margin-top:8px">Taller integrador</h3><p class="small muted">Aplica todo el curso al caso ficticio Nubalia Tostadores S.A.S.</p></a>
-    <a class="card link" href="#/evaluacion"><span class="mod-num">🎓</span><h3 style="margin-top:8px">Evaluación final</h3><p class="small muted">Comprueba lo aprendido y obtén tu constancia.</p></a>
+    <a class="card link" href="#/disenador"><h3>Diseñador de KPI</h3><p class="small muted">Ficha técnica con plantillas y validación SMART y CREMA.</p></a>
+    <a class="card link" href="#/tablero"><h3>Tablero automático</h3><p class="small muted">Semáforos, tendencias y alertas a partir de los KPI registrados.</p></a>
+    <a class="card link" href="#/taller"><h3>Taller integrador</h3><p class="small muted">Caso aplicado: Nubalia Tostadores S.A.S. (empresa ficticia).</p></a>
+    <a class="card link" href="#/evaluacion"><h3>Evaluación final</h3><p class="small muted">Evaluación de cierre con constancia.</p></a>
   </div>
-
-  <details class="acc" style="margin-top:22px"><summary>🎯 Propósito y resultados de aprendizaje</summary>
-  <p class="reading">Este curso busca que construyas indicadores útiles para decidir: que nazcan de la estrategia, estén bien documentados, se calculen igual siempre y se lean con criterio estadístico. Un tablero por sí solo no mejora nada; el valor aparece cuando los datos alimentan conversaciones de seguimiento, retroalimentación y reconocimiento dentro de los equipos.</p>
-  <ol class="small">${Object.values(MODULES).map(m => `<li>${m.outcomes[0]}</li>`).join('')}</ol></details>
-
-  <h2>¿Cómo funciona cada práctica?</h2>
-  <div class="grid g3">
-    <div class="card"><h3>🎯 Reto y tarjeta clave</h3><p class="small">Qué vas a producir y lo esencial para hacerlo: ideas, fórmulas y fuentes en una sola tarjeta.</p></div>
-    <div class="card"><h3>🖱️ Manos a la obra</h3><p class="small">Calculadoras, clasificadores, constructores de OKR, fichas técnicas, simuladores y tableros. Cada actividad tiene su botón “¿Cómo se desarrolla?”.</p></div>
-    <div class="card"><h3>✅ Comprueba</h3><p class="small">Un cuestionario corto con retroalimentación inmediata. La teoría completa está disponible si la necesitas.</p></div>
-  </div>
-  <div class="callout small"><strong>Privacidad</strong>Esta página no tiene servidor ni recolecta datos: todo lo que escribes se guarda solo en tu navegador (localStorage). Si cambias de equipo, usa “Exportar respaldo” en tu portafolio.</div>`;
+  <div class="callout small"><strong>Privacidad</strong>Este sitio no tiene servidor ni recopila datos. La información registrada se almacena únicamente en el navegador. Para cambiar de equipo, utilice “Exportar respaldo” en Mi portafolio.</div>`;
   $('#playIntro', el).onclick = () => openIntroVideo();
   const nx = Learn.nextRoute(); const cta = $('.hero .btn.accent', el);
-  if (nx && cta) { cta.href = '#/' + nx; cta.textContent = (Object.keys(p).length ? 'Continuar: ' : 'Comenzar: ') + (MODULES[nx] ? 'Práctica ' + MODULES[nx].num + ' · ' + Practice.NAME[nx] : { disenador: 'Diseñador de KPI', taller: 'Taller integrador', evaluacion: 'Evaluación final' }[nx]) + ' →'; }
+  if (nx && cta) { cta.href = '#/' + nx; cta.textContent = (Object.keys(p).length ? 'Continuar · ' : 'Iniciar · ') + (MODULES[nx] ? 'Práctica ' + MODULES[nx].num + ' · ' + Practice.NAME[nx] : { disenador: 'Diseñador de KPI', taller: 'Taller integrador', evaluacion: 'Evaluación final' }[nx]); }
 };
 
 Pages.module = (el, id, tab) => {
@@ -64,9 +52,9 @@ Pages.module = (el, id, tab) => {
   <section class="hero mod-hero"><span class="layer l2" data-depth="14"></span><span class="layer l3" data-depth="-18"></span><span class="layer l4" data-depth="10"></span>
   <div class="mod-head"><span class="mod-num" style="color:var(--accent)">${m.num}</span><div><div class="kicker">Práctica ${m.num} de 7</div><h1 style="margin:0;color:#fff">${Practice.NAME[id]}</h1><p style="margin:.3em 0 0;color:#d6deea">${m.title}</p></div></div></section>
   <div class="tabs" role="tablist">
-    <button data-tab="practica" class="${tab === 'practica' ? 'active' : ''}">🖱️ Practica${chk('practica')}</button>
-    <button data-tab="quiz" class="${tab === 'quiz' ? 'active' : ''}">✅ Comprueba${chk('quiz')}</button>
-    <button data-tab="lectura" class="${tab === 'lectura' ? 'active' : ''} tab-opt">📖 Teoría <small>(opcional)</small>${chk('lectura')}</button>
+    <button data-tab="practica" class="${tab === 'practica' ? 'active' : ''}">Actividades${chk('practica')}</button>
+    <button data-tab="quiz" class="${tab === 'quiz' ? 'active' : ''}">Cuestionario${chk('quiz')}</button>
+    <button data-tab="lectura" class="${tab === 'lectura' ? 'active' : ''} tab-opt">Teoría${chk('lectura')}</button>
   </div>
   <div id="tabBody"></div>
   <div class="next-row">
@@ -77,10 +65,10 @@ Pages.module = (el, id, tab) => {
   if (tab === 'lectura') {
     Learn.lesson(body, id);
   } else if (tab === 'practica') {
-    body.insertAdjacentHTML('beforebegin', Practice.card(id) + `<div class="callout small practice-tip"><strong>Cómo usar esta práctica</strong>Haz las actividades en orden; si dudas, pulsa “¿Cómo se desarrolla?” en cada una. Tu avance se guarda solo.</div>`);
+    body.insertAdjacentHTML('beforebegin', Practice.card(id) + `<p class="small muted practice-tip">Cada actividad incluye una guía en “¿Cómo se desarrolla?”. El avance se guarda automáticamente en este navegador.</p>`);
     Tools[id](body); Auto.trackPractice(body, id); Learn.attachHelp(body);
   } else {
-    body.innerHTML = `<p>Comprueba lo que practicaste: responde y luego presiona <strong>Calificar</strong>. Necesitas 70 % para aprobar. Mejor resultado: <strong>${Math.round(Store.get('quiz_' + id, 0) * 100)} %</strong></p><div id="qz"></div>`;
+    body.innerHTML = `<p>Responda las preguntas y seleccione <strong>Calificar</strong>. Puntaje mínimo de aprobación: 70 %. Mejor resultado: <strong>${Math.round(Store.get('quiz_' + id, 0) * 100)} %</strong></p><div id="qz"></div>`;
     renderQuiz($('#qz', body), id, m.quiz, { progressId: id + ':quiz', reshuffle: () => shuffle(m.quiz), onGrade: () => updateTabChecks() });
   }
   const updateTabChecks = () => { $$('.tabs button', el).forEach(b => { const s = b.dataset.tab; const has = Progress.has(`${id}:${s}`); if (has && !b.querySelector('.chk')) b.insertAdjacentHTML('beforeend', '<span class="chk">✓</span>'); }); };
@@ -173,12 +161,12 @@ route();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 /* ===== Video resumen del curso (ventana emergente, sin reproducción automática al cargar) ===== */
-const INTRO_TRANSCRIPT = "Los indicadores de gestión le muestran a una empresa si de verdad avanza hacia sus metas. Cada indicador compara un resultado con su meta para medir la eficacia, la eficiencia y la efectividad. La estrategia se convierte en objetivos con resultados clave medibles que se revisan cada trimestre. Y cada KPI tiene su ficha técnica con fórmula, fuente, frecuencia, meta y responsable. Así se siguen las finanzas, los clientes, los procesos y las personas en un mismo tablero. Con las tendencias a la vista, las decisiones llegan a tiempo. Diseña, calcula y decide desde el módulo uno.";
+const INTRO_TRANSCRIPT = "Los indicadores de gestión muestran si una empresa avanza realmente hacia sus metas. Cada indicador compara un resultado con su meta para medir la eficacia, la eficiencia y la efectividad. La estrategia se traduce en objetivos con resultados clave medibles, que se revisan cada trimestre. Cada KPI cuenta con una ficha técnica: fórmula, fuente, frecuencia, meta y responsable. Así se siguen las finanzas, los clientes, los procesos y las personas en un mismo tablero. Con las tendencias a la vista, las decisiones llegan a tiempo. Indicadores de gestión empresarial: diseñar, calcular y decidir con datos.";
 function openIntroVideo() {
   const ov = document.createElement('div'); ov.className = 'vid-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Video resumen del curso');
-  ov.innerHTML = `<div class="vid-box"><div class="vid-top"><b>Resumen del curso · 0:42</b><button class="vid-x" aria-label="Cerrar">✕</button></div>
+  ov.innerHTML = `<div class="vid-box"><div class="vid-top"><b>Resumen · 0:40</b><button class="vid-x" aria-label="Cerrar">✕</button></div>
     <video src="media/resumen.mp4" controls autoplay playsinline preload="auto"></video>
-    <details class="vid-tr"><summary>Transcripción</summary><p>${esc(INTRO_TRANSCRIPT)}</p><p class="small muted">Voz sintética. Basado en Kaplan y Norton (1992, 1996), Doerr (2018), Parmenter (2019), Marr (2012) y Función Pública (2018). Ver <a href="#/biblioteca">literatura base</a>.</p></details></div>`;
+    <details class="vid-tr"><summary>Transcripción</summary><p>${esc(INTRO_TRANSCRIPT)}</p><p class="small muted">Voz sintética. Fuentes: Kaplan y Norton (1992, 1996), Doerr (2018), Parmenter (2019), Marr (2012) y Función Pública (2018). Ver <a href="#/biblioteca">literatura base</a>.</p></details></div>`;
   const close = () => { const v = ov.querySelector('video'); v.pause(); ov.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
   ov.addEventListener('click', (e) => { if (e.target === ov || e.target.closest('.vid-x')) close(); if (e.target.closest('a[href^="#/"]')) close(); });
