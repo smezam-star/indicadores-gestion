@@ -24,10 +24,13 @@ Pages.inicio = (el) => {
       <g transform="translate(470 250)"><path d="M0 30 C10 0 20 40 30 18 S50 10 60 26 V40 H0Z" fill="#b06cff" opacity=".75"/></g>
     </svg><span class="layer l2" data-depth="14"></span><span class="layer l3" data-depth="-18"></span><span class="layer l4" data-depth="10"></span>
     <div class="kicker">Indicadores de gestión · Sector privado</div>
-    <h1>Indicadores que orientan decisiones</h1>
-    <p>Diseña, calcula e interpreta indicadores con casos y herramientas de práctica: OKR, KPI, fichas técnicas, tableros y mapas estratégicos. Cada módulo avanza en pasos cortos: <strong>aprende</strong> una idea, <strong>compruébala</strong> al instante y <strong>practícala</strong> con herramientas reales.</p>
-    <div class="btns"><a class="btn accent" href="#/m1">Comenzar el Módulo 1 →</a><a class="btn ghost" href="#/disenador">Ir directo al Diseñador de KPI</a><button class="btn ghost" id="playIntro" type="button">▶ Ver resumen en video (0:42)</button></div>
+    <h1>Aprende indicadores haciéndolos</h1>
+    <p>Siete prácticas y cuatro herramientas para <strong>diseñar</strong>, <strong>calcular</strong> e <strong>interpretar</strong> indicadores de gestión: OKR, KPI, fichas técnicas, métricas y tableros. Cada práctica empieza con un reto y una tarjeta con lo esencial; la teoría completa queda como consulta opcional.</p>
+    <div class="btns"><a class="btn accent" href="#/m1">Comenzar la Práctica 1 →</a><a class="btn ghost" href="#/disenador">Ir directo al Diseñador de KPI</a><button class="btn ghost" id="playIntro" type="button">▶ Ver resumen en video (0:42)</button></div>
   </section>
+
+  <h2>Las 7 prácticas</h2>
+  <div class="grid g4 practice-list">${Object.keys(MODULES).map((k, i) => `<a class="card link" href="#/${k}"><span class="tag">Práctica ${i + 1}${['practica', 'quiz'].every(s => p[k + ':' + s]) ? ' · ✓' : ''}</span><h3 style="margin-top:8px">${Practice.NAME[k]}</h3><p class="small muted">${Practice.KEY[k].reto}</p></a>`).join('')}</div>
 
   <h2>Herramientas de práctica</h2>
   <div class="grid g4 quick-tools">
@@ -41,45 +44,43 @@ Pages.inicio = (el) => {
   <p class="reading">Este curso busca que construyas indicadores útiles para decidir: que nazcan de la estrategia, estén bien documentados, se calculen igual siempre y se lean con criterio estadístico. Un tablero por sí solo no mejora nada; el valor aparece cuando los datos alimentan conversaciones de seguimiento, retroalimentación y reconocimiento dentro de los equipos.</p>
   <ol class="small">${Object.values(MODULES).map(m => `<li>${m.outcomes[0]}</li>`).join('')}</ol></details>
 
-  <h2>¿Cómo funciona?</h2>
-  <div class="grid g4">
-    <div class="card"><h3>📖 Aprende en pasos</h3><p class="small">Una idea por pantalla, con comprobación rápida y lo avanzado en “Profundizar”. Pasa el mouse por los términos subrayados para ver su definición.</p></div>
-    <div class="card"><h3>🖱️ Practica</h3><p class="small">Clasificadores, calculadoras, simuladores, constructores de OKR, fichas técnicas y mapas estratégicos.</p></div>
-    <div class="card"><h3>✅ Evalúate</h3><p class="small">Quiz por módulo con retroalimentación inmediata y evaluación final con constancia.</p></div>
-    <div class="card"><h3>⚙️ Automatiza</h3><p class="small">Plantillas y autocompletado de KPI, tablero y alertas automáticas, calificación estimada del taller. Funciona sin conexión.</p></div>
+  <h2>¿Cómo funciona cada práctica?</h2>
+  <div class="grid g3">
+    <div class="card"><h3>🎯 Reto y tarjeta clave</h3><p class="small">Qué vas a producir y lo esencial para hacerlo: ideas, fórmulas y fuentes en una sola tarjeta.</p></div>
+    <div class="card"><h3>🖱️ Manos a la obra</h3><p class="small">Calculadoras, clasificadores, constructores de OKR, fichas técnicas, simuladores y tableros. Cada actividad tiene su botón “¿Cómo se desarrolla?”.</p></div>
+    <div class="card"><h3>✅ Comprueba</h3><p class="small">Un cuestionario corto con retroalimentación inmediata. La teoría completa está disponible si la necesitas.</p></div>
   </div>
   <div class="callout small"><strong>Privacidad</strong>Esta página no tiene servidor ni recolecta datos: todo lo que escribes se guarda solo en tu navegador (localStorage). Si cambias de equipo, usa “Exportar respaldo” en tu portafolio.</div>`;
   $('#playIntro', el).onclick = () => openIntroVideo();
   const nx = Learn.nextRoute(); const cta = $('.hero .btn.accent', el);
-  if (nx && cta) { cta.href = '#/' + nx; cta.textContent = (Object.keys(p).length ? 'Continuar: ' : 'Comenzar: ') + (MODULES[nx] ? 'Módulo ' + MODULES[nx].num + ' · ' + Learn.SHORT[nx] : { disenador: 'Diseñador de KPI', taller: 'Taller integrador', evaluacion: 'Evaluación final' }[nx]) + ' →'; }
+  if (nx && cta) { cta.href = '#/' + nx; cta.textContent = (Object.keys(p).length ? 'Continuar: ' : 'Comenzar: ') + (MODULES[nx] ? 'Práctica ' + MODULES[nx].num + ' · ' + Practice.NAME[nx] : { disenador: 'Diseñador de KPI', taller: 'Taller integrador', evaluacion: 'Evaluación final' }[nx]) + ' →'; }
 };
 
 Pages.module = (el, id, tab) => {
-  const m = MODULES[id]; tab = tab || 'lectura';
+  const m = MODULES[id]; tab = tab || 'practica';
   const keys = Object.keys(MODULES); const i = keys.indexOf(id);
   const chk = (s) => Progress.has(`${id}:${s}`) ? '<span class="chk">✓</span>' : '';
   el.innerHTML = `
   <section class="hero mod-hero"><span class="layer l2" data-depth="14"></span><span class="layer l3" data-depth="-18"></span><span class="layer l4" data-depth="10"></span>
-  <div class="mod-head"><span class="mod-num" style="color:var(--accent)">${m.num}</span><div><div class="kicker">Módulo ${m.num} de 7</div><h1 style="margin:0;color:#fff">${m.title}</h1><p style="margin:.3em 0 0;color:#d6deea">${m.sub}</p></div></div>
-  <div class="small" style="margin-top:10px"><span class="tag" style="background:rgba(47,224,245,.16);color:#bff6ff">${Learn.steps(id).steps.length} pasos</span> ${m.outcomes.map(o => `<span class="tag" style="background:rgba(255,255,255,.12);color:#f3f5f8">🎯 ${o}</span>`).join(' ')}</div></section>
+  <div class="mod-head"><span class="mod-num" style="color:var(--accent)">${m.num}</span><div><div class="kicker">Práctica ${m.num} de 7</div><h1 style="margin:0;color:#fff">${Practice.NAME[id]}</h1><p style="margin:.3em 0 0;color:#d6deea">${m.title}</p></div></div></section>
   <div class="tabs" role="tablist">
-    <button data-tab="lectura" class="${tab === 'lectura' ? 'active' : ''}">📖 Aprende${chk('lectura')}</button>
     <button data-tab="practica" class="${tab === 'practica' ? 'active' : ''}">🖱️ Practica${chk('practica')}</button>
-    <button data-tab="quiz" class="${tab === 'quiz' ? 'active' : ''}">✅ Evalúate${chk('quiz')}</button>
+    <button data-tab="quiz" class="${tab === 'quiz' ? 'active' : ''}">✅ Comprueba${chk('quiz')}</button>
+    <button data-tab="lectura" class="${tab === 'lectura' ? 'active' : ''} tab-opt">📖 Teoría <small>(opcional)</small>${chk('lectura')}</button>
   </div>
   <div id="tabBody"></div>
   <div class="next-row">
-    ${i > 0 ? `<a class="btn ghost" href="#/${keys[i - 1]}">← Módulo ${i}</a>` : '<span></span>'}
-    ${i < keys.length - 1 ? `<a class="btn" href="#/${keys[i + 1]}">Módulo ${i + 2} →</a>` : `<a class="btn accent" href="#/taller">Ir al taller integrador →</a>`}
+    ${i > 0 ? `<a class="btn ghost" href="#/${keys[i - 1]}">← Práctica ${i}</a>` : '<span></span>'}
+    ${i < keys.length - 1 ? `<a class="btn" href="#/${keys[i + 1]}">Práctica ${i + 2} →</a>` : `<a class="btn accent" href="#/taller">Ir al taller integrador →</a>`}
   </div>`;
   const body = $('#tabBody', el);
   if (tab === 'lectura') {
     Learn.lesson(body, id);
   } else if (tab === 'practica') {
-    body.insertAdjacentHTML('beforebegin', `<div class="callout small practice-tip"><strong>Cómo usar esta práctica</strong>Haz las actividades en orden; cada una aplica un paso de la lección. No necesitas terminarlas todas de una vez: tu avance se guarda solo.</div>`);
+    body.insertAdjacentHTML('beforebegin', Practice.card(id) + `<div class="callout small practice-tip"><strong>Cómo usar esta práctica</strong>Haz las actividades en orden; si dudas, pulsa “¿Cómo se desarrolla?” en cada una. Tu avance se guarda solo.</div>`);
     Tools[id](body); Auto.trackPractice(body, id); Learn.attachHelp(body);
   } else {
-    body.innerHTML = `<p>Responde y luego presiona <strong>Calificar</strong>. Necesitas 70 % para aprobar. Mejor resultado: <strong>${Math.round(Store.get('quiz_' + id, 0) * 100)} %</strong></p><div id="qz"></div>`;
+    body.innerHTML = `<p>Comprueba lo que practicaste: responde y luego presiona <strong>Calificar</strong>. Necesitas 70 % para aprobar. Mejor resultado: <strong>${Math.round(Store.get('quiz_' + id, 0) * 100)} %</strong></p><div id="qz"></div>`;
     renderQuiz($('#qz', body), id, m.quiz, { progressId: id + ':quiz', reshuffle: () => shuffle(m.quiz), onGrade: () => updateTabChecks() });
   }
   const updateTabChecks = () => { $$('.tabs button', el).forEach(b => { const s = b.dataset.tab; const has = Progress.has(`${id}:${s}`); if (has && !b.querySelector('.chk')) b.insertAdjacentHTML('beforeend', '<span class="chk">✓</span>'); }); };
@@ -113,17 +114,16 @@ Pages.glosario = (el) => {
 Pages.docente = (el) => {
   el.innerHTML = `<div class="kicker">Consulta</div><h1>🧭 Guía docente</h1>
   <div class="reading">
-  <h2>Secuencia sugerida (7 sesiones + taller)</h2>
+  <h2>Ruta práctica sugerida</h2>
+  <p>El curso está pensado para trabajarse haciendo: cada práctica abre con un reto y una tarjeta con lo esencial, y la teoría completa queda como consulta. Los tiempos son aproximados; ajústalos al grupo.</p>
   <div class="table-wrap"><table>
-  <tr><th>Sesión</th><th>Módulo</th><th>Actividad en clase</th><th>Trabajo autónomo</th></tr>
-  <tr><td>1</td><td>1. El sentido de medir</td><td>Línea de tiempo y debate: ¿qué se medía en tu empresa hace 10 años y qué se mide hoy?</td><td>Lectura + quiz M1</td></tr>
-  <tr><td>2</td><td>2. OKR</td><td>Clasificador objetivo/KR/tarea en parejas; redactar una OKR real del área de cada estudiante.</td><td>Constructor de OKR; quiz M2</td></tr>
-  <tr><td>3</td><td>3. Propósitos y CFR</td><td>Juego de roles de un check-in CFR con el planificador; árbol de alineación.</td><td>Quiz M3</td></tr>
-  <tr><td>4</td><td>4. KPI</td><td>Detectar errores SMART/CREMA; iniciar ficha técnica en el Diseñador.</td><td>Terminar 1 ficha; quiz M4</td></tr>
-  <tr><td>5</td><td>5. Métricas esenciales</td><td>Con estados financieros reales (p. ej., de una empresa listada o del Portal de Información Empresarial de la Supersociedades), calcular márgenes, ROE y liquidez.</td><td>Quiz M5</td></tr>
-  <tr><td>6</td><td>6. Personas y contexto</td><td>Caza de efectos perversos; practicar feedback SCI en tríos (observador incluido).</td><td>Quiz M6</td></tr>
-  <tr><td>7</td><td>7. Interpretar y decidir</td><td>Carta XmR con datos del caso; simulador de sensibilidad; mapa estratégico grupal.</td><td>Quiz M7; iniciar taller</td></tr>
-  <tr><td>8</td><td>Taller integrador</td><td>Presentación de mapas y fichas; retroalimentación entre equipos.</td><td>Entregar PDF del portafolio + evaluación final</td></tr>
+  <tr><th>Bloque</th><th>Prácticas y herramientas</th><th>Qué produce cada estudiante</th><th>Tiempo aprox.</th></tr>
+  <tr><td>1. Medir</td><td>Práctica 1 (calculadora de eficacia y eficiencia)</td><td>Eficacia y eficiencia de un proceso propio, interpretadas</td><td>25 min</td></tr>
+  <tr><td>2. De la estrategia a los objetivos</td><td>Prácticas 2 y 3 (constructor de OKR, planificador CFR, árbol de alineación)</td><td>Una OKR de su área con avance calculado y una conversación CFR preparada</td><td>50 min</td></tr>
+  <tr><td>3. Diseñar indicadores</td><td>Práctica 4 + Diseñador de KPI</td><td>Dos o tres fichas técnicas de KPI con calidad ≥ 80 %</td><td>60 min</td></tr>
+  <tr><td>4. Calcular y cuidar</td><td>Prácticas 5 y 6 (calculadora de métricas, indicadores pareados, feedback SCI)</td><td>Tres métricas calculadas con semáforo; un indicador pareado; un feedback SCI</td><td>45 min</td></tr>
+  <tr><td>5. Leer y decidir</td><td>Práctica 7 + Tablero automático</td><td>Tablero con sus KPI, una carta XmR interpretada y una decisión justificada</td><td>45 min</td></tr>
+  <tr><td>6. Integrar</td><td>Taller integrador (caso Nubalia) + Evaluación final</td><td>Taller resuelto en equipo, evaluación individual y portafolio en PDF</td><td>60–75 min</td></tr>
   </table></div>
   <h2>Cómo recibir las entregas</h2>
   <p>Cada estudiante imprime o guarda como PDF su <a href="#/portafolio">portafolio</a> (incluye fichas técnicas, OKR, mapa, notas del taller y resultados de quizzes) o exporta el respaldo JSON. No se requiere servidor ni cuentas de usuario.</p>
