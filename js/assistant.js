@@ -4,13 +4,13 @@ const Asistente = (() => {
 
   const HELP = {
     inicio: { t: 'la página de inicio', d: 'Aquí ves el propósito del curso, los resultados de aprendizaje y la ruta de 7 módulos.', s: ['Sigue el nodo dorado del mapa: es tu siguiente paso.', 'Tu tablero de aprendizaje muestra avance, dominio y KPI diseñados.', 'Los anillos de cada módulo marcan lectura, práctica y autoevaluación.'] },
-    m1: { t: 'el Módulo 1 · El sentido de medir', d: 'Aprendes qué es un indicador, de dónde viene la medición (Taylor → Industria 4.0) y la diferencia entre eficacia, eficiencia y efectividad.', s: ['Avanza por los pasos de <b>Aprende</b> y responde las comprobaciones rápidas.', 'En <b>Práctica</b> explora la línea de tiempo y usa la calculadora E/E/E.', 'Cierra con la <b>Autoevaluación</b> (mínimo 70 %).'] },
-    m2: { t: 'el Módulo 2 · OKR', d: 'Objetivo cualitativo + 2 a 5 resultados clave medibles, con valor inicial, objetivo y fecha.', s: ['En <b>Práctica</b>, clasifica objetivos, KR y tareas.', 'Usa el constructor: revisa en vivo la redacción y calcula el avance.', 'Guarda tu OKR en el portafolio: la pide el taller.'] },
-    m3: { t: 'el Módulo 3 · Propósitos y CFR', d: 'Propósitos de la medición (Behn), factores críticos de éxito y las CFR: conversaciones, feedback y reconocimiento.', s: ['Prueba el planificador de conversaciones CFR e imprime la agenda.', 'Completa el árbol de alineación empresa → área → equipo.'] },
-    m4: { t: 'el Módulo 4 · KPI', d: 'Tipos de Parmenter (KRI, RI, PI, KPI), adelantados vs. rezagados, criterios SMART y CREMA, y la ficha técnica.', s: ['Haz los clasificadores y el ejercicio “detecta el error”.', 'Luego ve al <a href="#/disenador">Diseñador de KPI</a> para crear tu primera ficha.'] },
-    m5: { t: 'el Módulo 5 · Métricas esenciales', d: 'Calculadora de 28 métricas financieras, operativas, comerciales, de marketing y TI, con semáforo.', s: ['Elige una familia arriba y una métrica a la izquierda.', 'Cambia los valores de ejemplo por los de tu empresa y define la meta.'] },
-    m6: { t: 'el Módulo 6 · Personas y contexto', d: 'Ley de Goodhart, indicadores pareados y feedback basado en datos (modelo SCI).', s: ['En el cazador de efectos perversos, piensa antes de abrir la respuesta.', 'Redacta un feedback SCI: el sistema te avisa si usas juicios sobre la persona.'] },
-    m7: { t: 'el Módulo 7 · Interpretar y decidir', d: 'Ruido vs. señal (carta XmR), sensibilidad y escenarios, mapa estratégico e índice de equipo.', s: ['Prueba los casos de ejemplo de la carta XmR.', 'Mueve los controles del simulador y mira el gráfico de tornado.', 'El índice de equipo puede importar tus KPI con su último valor.'] },
+    m1: { t: 'la Práctica 1 · Medir resultados y recursos', d: 'Aprendes qué es un indicador, de dónde viene la medición (Taylor → Industria 4.0) y la diferencia entre eficacia, eficiencia y efectividad.', s: ['Avanza por los pasos de <b>Aprende</b> y responde las comprobaciones rápidas.', 'En <b>Práctica</b> explora la línea de tiempo y usa la calculadora E/E/E.', 'Cierra con la <b>Autoevaluación</b> (mínimo 70 %).'] },
+    m2: { t: 'la Práctica 2 · Redactar OKR', d: 'Objetivo cualitativo + 2 a 5 resultados clave medibles, con valor inicial, objetivo y fecha.', s: ['En <b>Práctica</b>, clasifica objetivos, KR y tareas.', 'Usa el constructor: revisa en vivo la redacción y calcula el avance.', 'Guarda tu OKR en el portafolio: la pide el taller.'] },
+    m3: { t: 'la Práctica 3 · Conversar con datos (CFR)', d: 'Propósitos de la medición (Behn), factores críticos de éxito y las CFR: conversaciones, feedback y reconocimiento.', s: ['Prueba el planificador de conversaciones CFR e imprime la agenda.', 'Completa el árbol de alineación empresa → área → equipo.'] },
+    m4: { t: 'la Práctica 4 · Diseñar un KPI', d: 'Tipos de Parmenter (KRI, RI, PI, KPI), adelantados vs. rezagados, criterios SMART y CREMA, y la ficha técnica.', s: ['Haz los clasificadores y el ejercicio “detecta el error”.', 'Luego ve al <a href="#/disenador">Diseñador de KPI</a> para crear tu primera ficha.'] },
+    m5: { t: 'la Práctica 5 · Calcular métricas', d: 'Calculadora de 28 métricas financieras, operativas, comerciales, de marketing y TI, con semáforo.', s: ['Elige una familia arriba y una métrica a la izquierda.', 'Cambia los valores de ejemplo por los de tu empresa y define la meta.'] },
+    m6: { t: 'la Práctica 6 · Evitar efectos no deseados', d: 'Ley de Goodhart, indicadores pareados y feedback basado en datos (modelo SCI).', s: ['En el cazador de efectos perversos, piensa antes de abrir la respuesta.', 'Redacta un feedback SCI: el sistema te avisa si usas juicios sobre la persona.'] },
+    m7: { t: 'la Práctica 7 · Leer datos y decidir', d: 'Ruido vs. señal (carta XmR), sensibilidad y escenarios, mapa estratégico e índice de equipo.', s: ['Prueba los casos de ejemplo de la carta XmR.', 'Mueve los controles del simulador y mira el gráfico de tornado.', 'El índice de equipo puede importar tus KPI con su último valor.'] },
     disenador: { t: 'el Diseñador de KPI', d: 'Construyes un indicador en 7 pasos y obtienes su ficha técnica, evaluada con SMART y CREMA.', s: ['Puedes partir de una <b>plantilla</b>: elige una y ajústala.', 'El autocompletado sugiere código, umbrales y el indicador pareado.', 'En el paso 7 pega datos (incluso desde Excel) y guarda en tu portafolio.'] },
     tablero: { t: 'el Tablero automático', d: 'Se arma solo con tus KPI guardados y genera semáforos, tendencias y alertas.', s: ['Si aún no tienes KPI, pulsa “Generar KPI de demostración”.', 'Abre “Editar mediciones” en cada tarjeta para actualizar datos.', 'Lee las alertas: te dicen si la meta es alcanzable con el proceso actual.'] },
     taller: { t: 'el Taller integrador', d: 'Aplicas todo al caso Nubalia Tostadores S.A.S. y recibes una calificación estimada en tiempo real.', s: ['Sigue los 6 pasos en orden.', 'Pulsa “Verificar entregables” para ver qué te falta.', 'La tabla de resultado te da sugerencias para subir la nota.'] },
@@ -22,22 +22,22 @@ const Asistente = (() => {
   };
   const LABELS = { 'disenador': 'el Diseñador de KPI', 'taller': 'el Taller integrador', 'evaluacion': 'la Evaluación final' };
   const INTENTS = [
-    [/okr|resultado(s)? clave|objetivos? y resultados/i, 'm2', 'el Módulo 2 (OKR)'],
+    [/okr|resultado(s)? clave|objetivos? y resultados/i, 'm2', 'la Práctica 2 (Redactar OKR)'],
     [/ficha|dise[ñn]a(r)? (un )?kpi|crear (un )?(kpi|indicador)|plantilla/i, 'disenador', 'el Diseñador de KPI'],
     [/tablero|dashboard|alerta|sem[aá]foro/i, 'tablero', 'el Tablero automático'],
     [/taller|caf[eé] andino|caso/i, 'taller', 'el Taller integrador'],
     [/evaluaci[oó]n final|examen|constancia|certificad/i, 'evaluacion', 'la Evaluación final'],
     [/literatura|bibliograf|libro|autor|referencia|leer/i, 'biblioteca', 'la Literatura base'],
     [/portafolio|exportar|respaldo|pdf|imprimir/i, 'portafolio', 'tu Portafolio'],
-    [/xmr|carta de control|ruido|se[ñn]al|variaci[oó]n|sensibilidad|escenario|tornado|mapa estrat|cuadro de mando|balanced|equipo/i, 'm7', 'el Módulo 7 (Interpretar y decidir)'],
-    [/goodhart|perverso|pareado|feedback|sci|retroaliment/i, 'm6', 'el Módulo 6 (Personas y contexto)'],
-    [/cfr|conversaci|reconocimiento|para qu[eé] se mide|factor(es)? cr[ií]tico/i, 'm3', 'el Módulo 3'],
-    [/calcul|m[eé]trica|margen|roe|roa|oee|otif|nps|cac|ltv|churn|liquidez|punto de equilibrio/i, 'm5', 'el Módulo 5 (calculadora de métricas)'],
-    [/kpi|kri|smart|crema|adelantado|rezagado|parmenter/i, 'm4', 'el Módulo 4 (KPI)'],
-    [/taylor|historia|eficacia|eficiencia|efectividad|naturaleza/i, 'm1', 'el Módulo 1'],
+    [/xmr|carta de control|ruido|se[ñn]al|variaci[oó]n|sensibilidad|escenario|tornado|mapa estrat|cuadro de mando|balanced|equipo/i, 'm7', 'la Práctica 7 (Leer datos y decidir)'],
+    [/goodhart|perverso|pareado|feedback|sci|retroaliment/i, 'm6', 'la Práctica 6 (Evitar efectos no deseados)'],
+    [/cfr|conversaci|reconocimiento|para qu[eé] se mide|factor(es)? cr[ií]tico/i, 'm3', 'la Práctica 3'],
+    [/calcul|m[eé]trica|margen|roe|roa|oee|otif|nps|cac|ltv|churn|liquidez|punto de equilibrio/i, 'm5', 'la Práctica 5 (Calcular métricas)'],
+    [/kpi|kri|smart|crema|adelantado|rezagado|parmenter/i, 'm4', 'la Práctica 4 (Diseñar un KPI)'],
+    [/taylor|historia|eficacia|eficiencia|efectividad|naturaleza/i, 'm1', 'la Práctica 1'],
     [/glosario|t[eé]rmino/i, 'glosario', 'el Glosario'],
   ];
-  const STEP_NAMES = { lectura: 'la lectura', practica: 'la práctica', quiz: 'la autoevaluación' };
+  const STEP_NAMES = { lectura: 'la teoría', practica: 'las actividades', quiz: 'la comprobación' };
 
   let open = false, lastRoute = null;
   const seen = Store.get('asst_seen', {});
@@ -64,7 +64,7 @@ const Asistente = (() => {
   });
   function nextStep() {
     const p = Progress.get();
-    for (let i = 1; i <= 7; i++) for (const s of ['lectura', 'practica', 'quiz']) if (!p[`m${i}:${s}`]) return { href: `#/m${i}${s === 'lectura' ? '' : '/' + s}`, txt: `${STEP_NAMES[s]} del <b>Módulo ${i}</b> (${MODULES['m' + i].title})` };
+    for (let i = 1; i <= 7; i++) for (const s of ['practica', 'quiz']) if (!p[`m${i}:${s}`]) return { href: `#/m${i}/${s}`, txt: `${STEP_NAMES[s]} de la <b>Práctica ${i}</b> (${Practice.NAME['m' + i]})` };
     for (const r of ['disenador', 'taller', 'evaluacion']) if (!p[r]) return { href: '#/' + r, txt: LABELS[r] };
     return null;
   }
@@ -133,7 +133,7 @@ const Asistente = (() => {
     { sel: '.sidebar', txt: 'Este es el <b>menú del curso</b>: 7 módulos, el laboratorio (diseñador, tablero, taller, portafolio, evaluación) y material de consulta. El ✓ verde marca lo completado.' },
     { sel: '.quick-tools', txt: 'Las <b>herramientas de práctica</b>: diseña KPI, conviértelos en un tablero, resuelve el taller y presenta la evaluación final.' },
     { sel: '.progress-pill', txt: 'Tu <b>avance general</b>. Sube automáticamente al completar lecturas, prácticas y autoevaluaciones.' },
-    { sel: '.hero, .mod-head, main h1', txt: 'Cada página empieza con su propósito. En los módulos verás tres pestañas: <b>Aprende</b> (pasos cortos), <b>Practica</b> y <b>Evalúate</b>.' },
+    { sel: '.hero, .mod-head, main h1', txt: 'Cada práctica empieza con un <b>reto</b> y una tarjeta con lo esencial. Tiene tres pestañas: <b>Practica</b>, <b>Comprueba</b> y <b>Teoría completa</b> (opcional).' },
     { sel: '#asstFab', txt: 'Y aquí estoy yo. Pregúntame lo que necesites en cualquier momento.' },
   ];
   let tstep = -1, ring = null, card = null;
