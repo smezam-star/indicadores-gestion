@@ -491,3 +491,4 @@ details.deep .deep-h{color:var(--accent-d);border-color:var(--accent)}
 .key-fx{display:flex;flex-wrap:wrap;gap:6px;margin:.2em 0 .6em}.key-fx .formula{margin:0;font-size:.86rem}
 .tabs button.tab-opt{opacity:.8}.tabs button.tab-opt small{font-weight:400}
 @media (max-width:700px){.key-card{grid-template-columns:1fr}}
+@media (min-width:900px){.hero:not(.mod-hero) .btns,.hero:not(.mod-hero) h1{max-width:56%}.hero:not(.mod-hero){min-height:250px}}
