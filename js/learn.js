@@ -151,7 +151,7 @@ Learn.lesson = (el, id) => {
 Learn.state = (id) => { const p = Progress.get(); const n = ['lectura', 'practica', 'quiz'].filter(s => p[`${id}:${s}`]).length; return n; };
 Learn.nextRoute = () => {
   const p = Progress.get();
-  for (let i = 1; i <= 7; i++) if (!['practica', 'quiz'].every(s => p[`m${i}:${s}`])) return 'm' + i;
+  for (const k of Practice.ROUTE) if (!['practica', 'quiz'].every(s => p[`${k}:${s}`])) return k;
   for (const r of ['disenador', 'taller', 'evaluacion']) if (!p[r]) return r;
   return null;
 };
