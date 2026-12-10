@@ -142,7 +142,7 @@ Pages.docente = (el) => {
 };
 
 const ROUTES = {
-  inicio: Pages.inicio, biblioteca: Pages.biblioteca, glosario: Pages.glosario, docente: Pages.docente,
+  inicio: Pages.inicio, biblioteca: Pages.biblioteca, glosario: Pages.glosario,
   disenador: Lab.designer, tablero: Auto.dashboard, taller: Lab.taller, portafolio: Lab.portfolio, evaluacion: Lab.evaluacion,
 };
 function route() {
