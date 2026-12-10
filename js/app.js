@@ -29,7 +29,7 @@ Pages.inicio = (el) => {
   </section>
 
   <h2>Prácticas</h2>
-  <div class="grid g4 practice-list">${Object.keys(MODULES).map((k, i) => `<a class="card link" href="#/${k}"><span class="tag">Práctica ${i + 1}${['practica', 'quiz'].every(s => p[k + ':' + s]) ? ' · Completada' : ''}</span><h3 style="margin-top:8px">${Practice.NAME[k]}</h3><p class="small muted">${Practice.TOPIC[k]}</p></a>`).join('')}</div>
+  <div class="grid g4 practice-list">${Practice.ROUTE.map(k => `<a class="card link" href="#/${k}"><span class="tag">${Practice.label(k)}${['practica', 'quiz'].every(s => p[k + ':' + s]) ? ' · Completada' : ''}</span><h3 style="margin-top:8px">${Practice.NAME[k]}</h3><p class="small muted">${Practice.TOPIC[k]}</p></a>`).join('')}</div>
 
   <h2>Herramientas</h2>
   <div class="grid g4 quick-tools">
@@ -38,19 +38,22 @@ Pages.inicio = (el) => {
     <a class="card link" href="#/taller"><h3>Taller integrador</h3><p class="small muted">Caso aplicado: Nubalia Tostadores S.A.S. (empresa ficticia).</p></a>
     <a class="card link" href="#/evaluacion"><h3>Evaluación final</h3><p class="small muted">Evaluación de cierre con constancia.</p></a>
   </div>
+
+  <h2>Complementos <small class="muted" style="font-weight:400">(opcionales)</small></h2>
+  <div class="grid g4 practice-list comp-list">${Practice.COMP.map(k => `<a class="card link" href="#/${k}"><span class="tag" style="background:#eef1f6;color:#46536b">${Practice.label(k)}</span><h3 style="margin-top:8px">${Practice.NAME[k]}</h3><p class="small muted">${Practice.TOPIC[k]}</p></a>`).join('')}</div>
   <div class="callout small"><strong>Privacidad</strong>Este sitio no tiene servidor ni recopila datos. La información registrada se almacena únicamente en el navegador. Para cambiar de equipo, utilice “Exportar respaldo” en Mi portafolio.</div>`;
   $('#playIntro', el).onclick = () => openIntroVideo();
   const nx = Learn.nextRoute(); const cta = $('.hero .btn.accent', el);
-  if (nx && cta) { cta.href = '#/' + nx; cta.textContent = (Object.keys(p).length ? 'Continuar · ' : 'Iniciar · ') + (MODULES[nx] ? 'Práctica ' + MODULES[nx].num + ' · ' + Practice.NAME[nx] : { disenador: 'Diseñador de KPI', taller: 'Taller integrador', evaluacion: 'Evaluación final' }[nx]); }
+  if (nx && cta) { cta.href = '#/' + nx; cta.textContent = (Object.keys(p).length ? 'Continuar · ' : 'Iniciar · ') + (MODULES[nx] ? Practice.label(nx) + ' · ' + Practice.NAME[nx] : { disenador: 'Diseñador de KPI', taller: 'Taller integrador', evaluacion: 'Evaluación final' }[nx]); }
 };
 
 Pages.module = (el, id, tab) => {
   const m = MODULES[id]; tab = tab || 'practica';
-  const keys = Object.keys(MODULES); const i = keys.indexOf(id);
+  const keys = Practice.ALL; const i = keys.indexOf(id); const isC = Practice.isComp(id);
   const chk = (s) => Progress.has(`${id}:${s}`) ? '<span class="chk">✓</span>' : '';
   el.innerHTML = `
   <section class="hero mod-hero"><span class="layer l2" data-depth="14"></span><span class="layer l3" data-depth="-18"></span><span class="layer l4" data-depth="10"></span>
-  <div class="mod-head"><span class="mod-num" style="color:var(--accent)">${m.num}</span><div><div class="kicker">Práctica ${m.num} de 7</div><h1 style="margin:0;color:#fff">${Practice.NAME[id]}</h1><p style="margin:.3em 0 0;color:#d6deea">${m.title}</p></div></div></section>
+  <div class="mod-head"><span class="mod-num" style="color:var(--accent)">${m.num}</span><div><div class="kicker">${isC ? Practice.label(id) + ' · opcional' : Practice.label(id) + ' de ' + Practice.ROUTE.length}</div><h1 style="margin:0;color:#fff">${Practice.NAME[id]}</h1><p style="margin:.3em 0 0;color:#d6deea">${m.title}</p></div></div></section>
   <div class="tabs" role="tablist">
     <button data-tab="practica" class="${tab === 'practica' ? 'active' : ''}">Actividades${chk('practica')}</button>
     <button data-tab="quiz" class="${tab === 'quiz' ? 'active' : ''}">Cuestionario${chk('quiz')}</button>
@@ -58,8 +61,8 @@ Pages.module = (el, id, tab) => {
   </div>
   <div id="tabBody"></div>
   <div class="next-row">
-    ${i > 0 ? `<a class="btn ghost" href="#/${keys[i - 1]}">← Práctica ${i}</a>` : '<span></span>'}
-    ${i < keys.length - 1 ? `<a class="btn" href="#/${keys[i + 1]}">Práctica ${i + 2} →</a>` : `<a class="btn accent" href="#/taller">Ir al taller integrador →</a>`}
+    ${i > 0 && !isC ? `<a class="btn ghost" href="#/${keys[i - 1]}">← ${Practice.label(keys[i - 1])}</a>` : '<span></span>'}
+    ${isC ? `<a class="btn ghost" href="#/inicio">Volver al inicio</a>` : i < Practice.ROUTE.length - 1 ? `<a class="btn" href="#/${keys[i + 1]}">${Practice.label(keys[i + 1])} →</a>` : `<a class="btn accent" href="#/taller">Ir al taller integrador →</a>`}
   </div>`;
   const body = $('#tabBody', el);
   if (tab === 'lectura') {
@@ -153,7 +156,7 @@ function route() {
   $('#sidebar').classList.remove('open');
   window.scrollTo(0, 0);
   updateGlobalProgress();
-  document.title = (MODULES[r] ? `Práctica ${MODULES[r].num} · ${Practice.NAME[r]}` : ({ tablero: 'Tablero automático', disenador: 'Diseñador de KPI', taller: 'Taller integrador', portafolio: 'Mi portafolio', evaluacion: 'Evaluación final', biblioteca: 'Literatura base', glosario: 'Glosario', docente: 'Guía docente' }[r] || 'Inicio')) + ' · Indicadores de Gestión Empresarial';
+  document.title = (MODULES[r] ? `${Practice.label(r)} · ${Practice.NAME[r]}` : ({ tablero: 'Tablero automático', disenador: 'Diseñador de KPI', taller: 'Taller integrador', portafolio: 'Mi portafolio', evaluacion: 'Evaluación final', biblioteca: 'Literatura base', glosario: 'Glosario', docente: 'Guía docente' }[r] || 'Inicio')) + ' · Indicadores de Gestión Empresarial';
 }
 window.addEventListener('hashchange', route);
 $('#menuBtn').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
