@@ -209,7 +209,7 @@ Auto.gradeHTML = () => {
   const g = Auto.gradeTaller();
   return `<div class="card"><div class="flex-between"><h3 style="margin:0">Calificación automática estimada</h3><div style="text-align:right"><span class="kpi-big">${fmt(g.total, 0)}/100</span><div class="small muted">Nota estimada: <strong>${fmt(g.nota, 1)} / 5,0</strong></div></div></div>
   <div class="table-wrap"><table class="small"><tr><th>Criterio</th><th>Peso</th><th>Logro</th><th>Puntos</th><th>Sugerencia</th></tr>${g.rows.map(r => `<tr><td>${r.n}</td><td>${r.w} %</td><td><div class="meter" style="width:90px"><span style="width:${r.v * 100}%;background:${r.v >= .8 ? 'var(--ok)' : r.v >= .5 ? 'var(--warn)' : 'var(--bad)'}"></span></div></td><td>${fmt(r.v * r.w, 1)}</td><td>${r.tip}</td></tr>`).join('')}</table></div>
-  <p class="small muted">Estimación automática basada en la rúbrica (completitud, calidad de fichas y palabras clave). Los KPI de demostración no cuentan. La nota definitiva la asigna el docente.</p></div>`;
+  <p class="small muted">Estimación automática según la completitud de cada paso. Un paso idéntico al ejemplo cuenta la mitad. La nota definitiva la asigna el docente.</p></div>`;
 };
 
 /* ---------- Avance automático de las prácticas ---------- */
