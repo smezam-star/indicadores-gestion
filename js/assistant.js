@@ -18,7 +18,6 @@ const Asistente = (() => {
     evaluacion: { t: 'la Evaluación final', d: '15 preguntas al azar de todos los módulos; apruebas con 70 % y obtienes una constancia.', s: ['Escribe tu nombre completo antes de calificar.', 'Puedes reintentar: se guarda tu mejor resultado.'] },
     biblioteca: { t: 'la Literatura base', d: 'Referencias en APA con una nota de por qué leer cada una.', s: ['Las marcadas con ★ son lectura central.', 'Usa el buscador por autor o tema.'] },
     glosario: { t: 'el Glosario', d: 'Definiciones breves de los términos del curso.', s: ['También puedes preguntarme un término aquí mismo, por ejemplo “¿qué es OTIF?”.'] },
-    docente: { t: 'la Guía docente', d: 'Secuencia sugerida de sesiones, rúbrica y cómo editar el contenido.', s: ['La rúbrica es la misma que usa la calificación automática del taller.'] },
   };
   HELP.inicio = { t: 'la página de inicio', d: 'Presenta las siete prácticas de la ruta, las herramientas y los complementos opcionales.', s: ['Inicia por la Práctica 1 o continúa donde quedaste con el botón principal.', 'Las herramientas (Diseñador de KPI, Tablero, Taller y Evaluación) están en el menú lateral.'] };
   Practice.ALL.forEach(k => { HELP[k] = { t: `la ${Practice.label(k)} · ${Practice.NAME[k]}`, d: Practice.TOPIC[k] + '.', s: ['Lee el objetivo y los conceptos clave al inicio de la página.', 'Resuelve las actividades; cada una tiene su guía en “¿Cómo se desarrolla?”.', 'Responde el cuestionario para completar la práctica.'] }; });
