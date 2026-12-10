@@ -20,9 +20,16 @@ const Asistente = (() => {
     glosario: { t: 'el Glosario', d: 'Definiciones breves de los términos del curso.', s: ['También puedes preguntarme un término aquí mismo, por ejemplo “¿qué es OTIF?”.'] },
     docente: { t: 'la Guía docente', d: 'Secuencia sugerida de sesiones, rúbrica y cómo editar el contenido.', s: ['La rúbrica es la misma que usa la calificación automática del taller.'] },
   };
+  HELP.inicio = { t: 'la página de inicio', d: 'Presenta las siete prácticas de la ruta, las herramientas y los complementos opcionales.', s: ['Inicia por la Práctica 1 o continúa donde quedaste con el botón principal.', 'Las herramientas (Diseñador de KPI, Tablero, Taller y Evaluación) están en el menú lateral.'] };
+  Practice.ALL.forEach(k => { HELP[k] = { t: `la ${Practice.label(k)} · ${Practice.NAME[k]}`, d: Practice.TOPIC[k] + '.', s: ['Lee el objetivo y los conceptos clave al inicio de la página.', 'Resuelve las actividades; cada una tiene su guía en “¿Cómo se desarrolla?”.', 'Responde el cuestionario para completar la práctica.'] }; });
   const LABELS = { 'disenador': 'el Diseñador de KPI', 'taller': 'el Taller integrador', 'evaluacion': 'la Evaluación final' };
   const INTENTS = [
-    [/okr|resultado(s)? clave|objetivos? y resultados/i, 'm2', 'la Práctica 2 (Redactar OKR)'],
+    [/lean|desperdicio|valor agregado|productividad y/i, 'lean', 'la Práctica 1 (Productividad y desperdicios)'],
+    [/smart|metas? (del )?equipo/i, 'smart', 'la Práctica 3 (Metas SMART)'],
+    [/familia|qpc|calidad.*productividad|ausentismo|entregas perfectas/i, 'qpc', 'la Práctica 5 (Familias de indicadores)'],
+    [/gesti[oó]n visual|intervalo (corto|largo)|hoja de recolecci/i, 'visual', 'la Práctica 6 (Gestión visual)'],
+    [/despliegue|hoshin|cascada/i, 'desp', 'la Práctica 7 (Despliegue de metas)'],
+    [/okr|resultado(s)? clave|objetivos? y resultados/i, 'm2', 'el Complemento 1 (OKR)'],
     [/ficha|dise[ñn]a(r)? (un )?kpi|crear (un )?(kpi|indicador)|plantilla/i, 'disenador', 'el Diseñador de KPI'],
     [/tablero|dashboard|alerta|sem[aá]foro/i, 'tablero', 'el Tablero automático'],
     [/taller|caf[eé] andino|caso/i, 'taller', 'el Taller integrador'],
@@ -64,7 +71,7 @@ const Asistente = (() => {
   });
   function nextStep() {
     const p = Progress.get();
-    for (let i = 1; i <= 7; i++) for (const s of ['practica', 'quiz']) if (!p[`m${i}:${s}`]) return { href: `#/m${i}/${s}`, txt: `${STEP_NAMES[s]} de la <b>Práctica ${i}</b> (${Practice.NAME['m' + i]})` };
+    for (const k of Practice.ROUTE) for (const s of ['practica', 'quiz']) if (!p[`${k}:${s}`]) return { href: `#/${k}/${s}`, txt: `${STEP_NAMES[s]} de la <b>${Practice.label(k)}</b> (${Practice.NAME[k]})` };
     for (const r of ['disenador', 'taller', 'evaluacion']) if (!p[r]) return { href: '#/' + r, txt: LABELS[r] };
     return null;
   }
@@ -178,7 +185,7 @@ const Asistente = (() => {
     endTour();
     if (open) { say(contextMsg(), 'bot', 250); return; }
     // Indi discreto: solo saluda una vez; luego aparece si hay inactividad o errores repetidos
-    if (r === 'inicio' && !seen.inicio && !Store.get('asst_toured', 0)) { seen.inicio = 1; Store.set('asst_seen', seen); setTimeout(() => bubble('¿Desea un <b>recorrido guiado</b> por el sitio? Seleccione aquí.'), 1200); }
+    if (r === 'inicio' && !seen.inicio && !Store.get('asst_toured', 0)) { seen.inicio = 1; Store.set('asst_seen', seen); setTimeout(() => bubble('¿Desea un <b>recorrido guiado</b> por el sitio? Selecciona aquí.'), 1200); }
     wrong = 0; armIdle();
   }
   let wrong = 0, idleT = null; const tipped = {};
