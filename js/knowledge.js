@@ -19,7 +19,7 @@ const Know = (() => {
         const parts = [];
         tpl.content.querySelectorAll('p, li, .callout, .formula, td').forEach(n => { const t = n.textContent.replace(/\s+/g, ' ').trim(); if (t.length > 40 && !n.closest('li li')) parts.push(t); });
         if (!parts.length) parts.push(tpl.content.textContent.replace(/\s+/g, ' ').trim());
-        parts.forEach(p => docs.push({ kind: 'curso', mod: id, step: i, title: `Práctica ${MODULES[id].num} · ${st.title}`, text: p, ctx: st.title, src: (Learn.SRC[id] || [])[i] || '' }));
+        parts.forEach(p => docs.push({ kind: 'curso', mod: id, step: i, title: `${Practice.label(id)} · ${st.title}`, text: p, ctx: st.title, src: (Learn.SRC[id] || [])[i] || '' }));
       });
     });
     // 3) Bibliografía oficial del curso (referencias completas con enlace a la fuente original cuando existe)
