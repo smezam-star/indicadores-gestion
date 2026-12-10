@@ -36,7 +36,7 @@ const Progress = {
   has(id) { return !!this.get()[id]; },
   items() {
     const ids = [];
-    for (let i = 1; i <= 7; i++) ids.push(`m${i}:practica`, `m${i}:quiz`);
+    (typeof Practice !== 'undefined' ? Practice.ROUTE : ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7']).forEach(k => ids.push(`${k}:practica`, `${k}:quiz`));
     ids.push('disenador', 'taller', 'evaluacion');
     return ids;
   }
@@ -49,7 +49,7 @@ function updateGlobalProgress() {
   $$('.sidebar a[data-route]').forEach(a => {
     const r = a.dataset.route;
     let d = false;
-    if (/^m\d$/.test(r)) d = ['practica', 'quiz'].every(s => p[`${r}:${s}`]);
+    if (typeof MODULES !== 'undefined' && MODULES[r]) d = ['practica', 'quiz'].every(s => p[`${r}:${s}`]);
     else d = !!p[r];
     a.classList.toggle('done', d);
   });
