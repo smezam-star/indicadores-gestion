@@ -102,7 +102,7 @@ th{background:#f0ede6;font-weight:600}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 label{font-weight:600;font-size:.88rem;display:block;margin:10px 0 4px}
 .hint{font-weight:400;color:var(--muted);font-size:.8rem}
-input[type=text],input[type=number],textarea,select{width:100%;padding:9px 11px;border:1px solid #cfc9bc;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+input[type=text],input[type=date],input[type=number],textarea,select{width:100%;padding:9px 11px;border:1px solid #cfc9bc;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
 input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);border-color:var(--accent)}
 textarea{min-height:70px;resize:vertical}
 input[type=range]{width:100%;accent-color:var(--teal)}
@@ -492,3 +492,12 @@ details.deep .deep-h{color:var(--accent-d);border-color:var(--accent)}
 .tabs button.tab-opt{opacity:.8}.tabs button.tab-opt small{font-weight:400}
 @media (max-width:700px){.key-card{grid-template-columns:1fr}}
 @media (min-width:900px){.hero:not(.mod-hero) .btns,.hero:not(.mod-hero) h1{max-width:56%}.hero:not(.mod-hero){min-height:250px}}
+
+.calc2{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.crit5{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card.ok{border-color:#1fb46a;background:#f1fbf5}
+label.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0;cursor:pointer}label.check input{width:auto;margin-top:3px}
+.shake{animation:shk .35s}@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#visHoja table{width:100%}
+@media (max-width:760px){.calc2{grid-template-columns:minmax(0,1fr)}.pill-tabs{flex-wrap:wrap}}
+@media (max-width:600px){.stepper{flex-wrap:wrap}.row>div{min-width:0;max-width:100%}.row input,.row select{max-width:100%}}
