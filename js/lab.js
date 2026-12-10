@@ -368,7 +368,7 @@ Lab.portfolio = (el) => {
   <div class="grid g3"><div class="card"><h3>FCE</h3><p class="small" style="white-space:pre-wrap">${esc(notes.fce || '—')}</p></div><div class="card"><h3>Análisis XmR</h3><p class="small" style="white-space:pre-wrap">${esc(notes.xmr || '—')}</p></div><div class="card"><h3>Plan CFR</h3><p class="small" style="white-space:pre-wrap">${esc(notes.cfr || '—')}</p></div></div>
   <h2>Taller: calificación automática</h2>${Auto.gradeHTML()}
   <h2>Avance y resultados</h2>
-  <div class="table-wrap"><table class="small"><tr><th>Práctica</th><th>Actividades</th><th>Teoría (opcional)</th><th>Comprueba (mejor)</th></tr>${[1, 2, 3, 4, 5, 6, 7].map(i => `<tr><td>${i}. ${Practice.NAME['m' + i]}</td><td>${Progress.has(`m${i}:practica`) ? '✔' : '—'}</td><td>${Progress.has(`m${i}:lectura`) ? '✔' : '—'}</td><td>${Math.round(Store.get('quiz_m' + i, 0) * 100)} %</td></tr>`).join('')}<tr><td>Evaluación final</td><td colspan="3">${Math.round(Store.get('quiz_final', 0) * 100)} %</td></tr></table></div>`;
+  <div class="table-wrap"><table class="small"><tr><th>Práctica</th><th>Actividades</th><th>Teoría (opcional)</th><th>Comprueba (mejor)</th></tr>${Practice.ROUTE.map((k, i) => `<tr><td>${i + 1}. ${Practice.NAME[k]}</td><td>${Progress.has(`${k}:practica`) ? '✔' : '—'}</td><td>${Progress.has(`${k}:lectura`) ? '✔' : '—'}</td><td>${Math.round(Store.get('quiz_' + k, 0) * 100)} %</td></tr>`).join('')}<tr><td>Evaluación final</td><td colspan="3">${Math.round(Store.get('quiz_final', 0) * 100)} %</td></tr></table></div>`;
   el.oninput = (e) => { if (e.target.id === 'pName') Store.set('nombre', e.target.value); };
   el.onchange = (e) => {
     if (e.target.id === 'pImp' && e.target.files[0]) {
@@ -378,7 +378,7 @@ Lab.portfolio = (el) => {
   el.onclick = (e) => {
     if (e.target.id === 'pPrint') { $$('details', el).forEach(d => d.open = true); setTimeout(() => window.print(), 100); }
     if (e.target.id === 'pExp') download(`portafolio_indicadores_${(Store.get('nombre', '') || 'estudiante').replace(/\s+/g, '_')}.json`, JSON.stringify({ __igp: 1, fecha: new Date().toISOString(), data: Store.all() }, null, 2));
-    if (e.target.id === 'pCsv') { const cols = ['codigo', 'nombre', 'objetivo', 'persp', 'fce', 'desc', 'num', 'den', 'mult', 'unidad', 'sentido', 'base', 'meta', 'metaf', 'verde', 'rojo', 'frecm', 'fuente', 'respa', 'pareado']; download('mis_kpi.csv', '﻿' + [cols.join(';'), ...kpis.map(k => cols.map(c => `"${String(k[c] ?? '').replace(/"/g, '""')}"`).join(';'))].join('\n'), 'text/csv'); }
+    if (e.target.id === 'pCsv') { const cols = ['codigo', 'nombre', 'objetivo', 'persp', 'fce', 'desc', 'num', 'den', 'mult', 'unidad', 'sentido', 'base', 'meta', 'metaf', 'verde', 'rojo', 'frecm', 'fuente', 'respa', 'pareado', 'familia', 'proc', 'exhib']; download('mis_kpi.csv', '﻿' + [cols.join(';'), ...kpis.map(k => cols.map(c => `"${String(k[c] ?? '').replace(/"/g, '""')}"`).join(';'))].join('\n'), 'text/csv'); }
     if (e.target.id === 'pReset' && confirmLite('¿Borrar TODO tu avance, KPI, OKR y notas de este navegador? Esta acción no se puede deshacer.')) { Object.keys(Store.all()).forEach(k => Store.del(k)); toast('Datos borrados'); Lab.portfolio(el); updateGlobalProgress(); }
     if (e.target.dataset.delk != null && confirmLite('¿Eliminar este KPI?')) { kpis.splice(+e.target.dataset.delk, 1); Store.set('kpis', kpis); Lab.portfolio(el); }
     if (e.target.dataset.delo != null && confirmLite('¿Eliminar esta OKR?')) { okrs.splice(+e.target.dataset.delo, 1); Store.set('okrs', okrs); Lab.portfolio(el); }
