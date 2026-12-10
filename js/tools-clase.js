@@ -322,7 +322,7 @@ Tools.desp = (el) => {
     ['pue', 'Puesto de trabajo', 'Acción del puesto', 'Verificar el pedido con lector antes de sellar', 'Indicador y meta', 'Pedidos verificados: 100 % por turno'],
   ].map(([k, n, l1, p1, l2, p2]) => `<div class="card"><span class="tag">${n}</span><label>${l1}</label><textarea rows="2" data-d="${k}1" placeholder="${p1}">${esc(saved[k + '1'] || '')}</textarea><label>${l2}</label><textarea rows="2" data-d="${k}2" placeholder="${p2}">${esc(saved[k + '2'] || '')}</textarea></div>`).join('')}</div>
   <div class="result" id="dRes"></div>
-  <p class="small">Para construir el mapa estratégico completo, usa el <a href="#/taller">Taller integrador</a> (paso 2).</p>
+  <p class="small">El paso 5 del <a href="#/taller">Taller integrador</a> aplica este despliegue al caso Nubalia.</p>
   ${doneBtn('desp:practica')}`;
   renderSorter($('#sortD', el), {
     bins: [{ id: 'e', name: 'Estrategia', desc: 'CMI y mapa estratégico' }, { id: 'o', name: 'Operación', desc: 'planes de mejora y KPI de corto plazo' }, { id: 'p', name: 'Puesto de trabajo', desc: 'problemas del día a día' }],
